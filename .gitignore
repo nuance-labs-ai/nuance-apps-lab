@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.log
+.DS_Store
+# Every app builds its page into its own public/ with vite.
+apps/*/public/
+# Each app's runtime data.
+apps/*/data/

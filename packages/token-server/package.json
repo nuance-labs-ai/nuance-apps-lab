@@ -1,0 +1,16 @@
+{
+  "name": "@nuance-app-library/token-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference code: mint Nuance session tokens from your own server, safely",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./static": "./src/static.js",
+    "./debug": "./src/debug.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

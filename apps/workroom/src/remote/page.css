@@ -1,0 +1,227 @@
+/* The canvas in the hand: one column that fills the device's screen. The instruments' tabs and the way back to
+   following the big screen on top, the instrument in front below them, and a line on what she is doing at the
+   foot. The device's own safe areas are kept clear. */
+
+html,
+body.remote-page {
+  block-size: 100%;
+}
+
+/* The page fills what can be seen of the screen: with the device's keyboard up that is less than the screen,
+   and page.js says how much and from where. */
+body.remote-page {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: var(--seen-top, 0px);
+  display: flex;
+  flex-direction: column;
+  block-size: var(--seen-height, 100dvh);
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface-1);
+  color: var(--text-1);
+  /* The instruments set their own sizes from the room's width on the big screen: here the surface is the room. */
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.remote-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: calc(var(--sp-2) + env(safe-area-inset-top, 0px)) calc(var(--sp-3) + env(safe-area-inset-right, 0px)) var(--sp-2) calc(var(--sp-3) + env(safe-area-inset-left, 0px));
+  border-block-end: 1px solid var(--line-1);
+}
+
+.remote-tabs {
+  min-inline-size: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* A finger needs more room than a pointer. */
+.remote-tabs button,
+.remote-follow {
+  min-block-size: 36px;
+  padding-inline: var(--sp-3);
+  font-size: var(--fs-lg);
+  white-space: nowrap;
+}
+
+.remote-follow {
+  flex: none;
+  border: 1px solid var(--line-2);
+}
+
+/* Following: the front goes with the big screen's. Her colour says the two are joined. */
+.remote-follow[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--violet-surface);
+  color: var(--text-1);
+}
+
+.remote-surface {
+  position: relative;
+  flex: 1 1 0;
+  min-block-size: 0;
+  /* Clear of the device's own areas at its sides, as the bars above and under it are. */
+  margin: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+  overflow: hidden;
+  background: var(--surface-2);
+  /* The instruments ask this room by name how wide and how high it is, and set themselves out for its shape. */
+  container: hand / size;
+}
+
+.remote-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-block-size: 36px;
+  padding: var(--sp-2) calc(var(--sp-3) + env(safe-area-inset-right, 0px)) calc(var(--sp-2) + env(safe-area-inset-bottom, 0px)) calc(var(--sp-3) + env(safe-area-inset-left, 0px));
+  border-block-start: 1px solid var(--line-1);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+
+/* Two lines at the most: a narrow screen has no room for more, and what she is doing is said in a few words. */
+.remote-says {
+  display: -webkit-box;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* The light: her colour and breathing while she works, still while the work is held, grey with no call. */
+.remote-page[data-state="open"][data-work="running"] .remote-foot .dot {
+  background: var(--violet);
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.remote-page[data-state="open"][data-work="running"] .remote-says {
+  color: var(--text-1);
+}
+
+.remote-page[data-state="lost"] .remote-foot .dot,
+.remote-page[data-state="full"] .remote-foot .dot,
+.remote-page[data-state="away"] .remote-foot .dot,
+.remote-page[data-state="closed"] .remote-foot .dot {
+  background: var(--orange, var(--text-3));
+}
+
+/* A line about a change of the person's own stands out from what she is doing, and is read to its end: beside
+   the three buttons on a narrow screen it takes the rows it needs. */
+.remote-page[data-notice] .remote-says {
+  color: var(--text-1);
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+}
+
+/* A page in a frame on the canvas (the code's preview) keeps its presses to itself, and the page would not
+   hear that the person had put a finger on the canvas. So while they follow, a frame takes no press: the
+   press lands on the canvas, takes the view as any other does, and the frame is theirs from the next one.
+   Marked important because it holds whatever the instrument says of its frame. */
+.remote-page[data-following="true"] .remote-surface iframe {
+  pointer-events: none !important;
+}
+
+/* What is not current is drawn back a little, so that it is not taken for the canvas as it is. */
+.remote-page[data-state="away"] .remote-surface,
+.remote-page[data-state="closed"] .remote-surface,
+.remote-page[data-state="full"] .remote-surface,
+.remote-page[data-state="lost"] .remote-surface {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .remote-page[data-state="open"][data-work="running"] .remote-foot .dot {
+    animation: none;
+  }
+}
+
+/* Under a finger the tabs and the way back to following are 40px high. */
+@media (pointer: coarse) {
+  .remote-tabs button,
+  .remote-follow {
+    min-block-size: 40px;
+  }
+}
+
+/* The narrowest phones: the four tabs and Follow fit across. The line at the foot is narrow beside the three
+   buttons: what stands there takes three rows, and a line about a change of the person's own the rows it needs. */
+@media (max-width: 359px) {
+  .remote-top {
+    gap: var(--sp-1);
+    padding-right: calc(var(--sp-2) + env(safe-area-inset-right, 0px));
+    padding-left: calc(var(--sp-2) + env(safe-area-inset-left, 0px));
+  }
+
+  .remote-tabs button,
+  .remote-follow {
+    padding-inline: var(--sp-2);
+    font-size: var(--fs-md);
+  }
+
+  .remote-says {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .remote-page[data-notice] .remote-says {
+    display: block;
+    -webkit-line-clamp: none;
+    line-clamp: none;
+  }
+}
+
+/* A low screen (a phone on its side): the bar over the canvas takes less of the height. */
+@media (max-height: 420px) {
+  .remote-top {
+    padding-top: calc(var(--sp-1) + env(safe-area-inset-top, 0px));
+    padding-bottom: var(--sp-1);
+  }
+}
+
+/* Taking back and putting back: there only where the canvas may be changed here. */
+.remote-steps {
+  flex: none;
+  display: none;
+  gap: var(--sp-1);
+}
+
+.remote-page[data-edit="true"] .remote-steps {
+  display: flex;
+}
+
+.remote-steps .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+}
+
+.remote-steps svg {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (pointer: coarse) {
+  .remote-steps .btn {
+    min-inline-size: 44px;
+    min-block-size: 40px;
+  }
+}

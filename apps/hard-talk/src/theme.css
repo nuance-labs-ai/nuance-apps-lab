@@ -1,0 +1,1131 @@
+/*
+ * Rehearse in Cupertino 7 (the Dyad design system v4: iOS 7 flatness, thin Helvetica, hairlines instead of
+ * chrome, tinted fills instead of solid blocks), with olive as its one tint and a trace of olive in its greys.
+ * Red means two things here, as in the system: the recording dot on her clock, and End. Face to face: her
+ * picture with her words and the one action under it, the cards on her right; on a phone, her picture on top
+ * and the action fixed in thumb reach.
+ */
+:root {
+  /* --- Grounds and ink: the C7 light set, its cool greys turned a touch toward olive -------------------- */
+  --bg: #efefe8;
+  --surface-1: #f7f7f2;
+  --surface-2: #ffffff;
+  --surface-3: #e5e5dc;
+  --surface-3-hover: #d2d2c7;
+  --line-1: rgba(0, 0, 0, 0.1);
+  --line-2: #c8c8bd;
+  --text-1: #000000;
+  /* 4.59:1 on --bg, 5.3:1 on --surface-2; on --surface-3 a label is --text-1, as in the system. */
+  --text-2: #6c6c63;
+  --text-3: #8c8c82;
+
+  /* --- The tint: olive, where Cupertino 7 has its blue --------------------------------------------------- */
+  /* For rings, edges and marks (3:1 and up); text and filled buttons use the two shades below it. */
+  --accent: #6b7f22;
+  /* A filled button: its label is the page ground, 5.4:1 (white is 6.3:1). */
+  --accent-strong: #56671a;
+  --accent-surface: rgba(107, 127, 34, 0.12);
+  /* Small text in the tint: 7:1 on --surface-2, 6.1:1 on --bg and on --accent-surface. */
+  --accent-text: #4f5f16;
+  --link: #4f5f16;
+
+  /* --- Semantics, as Cupertino 7 names them ------------------------------------------------------------- */
+  /* Red: the recording dot and End, nothing else. */
+  --red: #ff3b30;
+  --red-strong: #c0362c;
+  --red-deep: #a32c24;
+  --red-surface: rgba(255, 59, 48, 0.12);
+  --red-text: #c0362c;
+  /* Amber: what needs the person (a start that failed, a silent mic, the last minute). */
+  --amber: #ff9500;
+  --amber-surface: rgba(255, 149, 0, 0.14);
+  --amber-text: #8f5600;
+  /* Green: what went right (their own words, a call that got there). */
+  --green: #4cd964;
+  --green-surface: rgba(76, 217, 100, 0.16);
+  --green-line: #2f9e46;
+  --green-text: #1e7f36;
+  /* Gold: in between (partway there, a middling push-back). Derived: C7 yellow #FFCC00 at 0.16 for its fill. */
+  --gold: #cc9f00;
+  --gold-surface: rgba(255, 204, 0, 0.16);
+  --gold-text: #8f6a00;
+  /* Violet is her voice (the agent's hue in the system); the person's own lines carry the olive tint. */
+  --violet: #8e44e0;
+  --violet-surface: rgba(142, 68, 224, 0.14);
+  --violet-text: #6a2fb8;
+
+  /* --- Over her video: the sanctioned translucency -------------------------------------------------------- */
+  --pill-scrim: rgba(28, 28, 34, 0.72);
+  --material: rgba(255, 255, 255, 0.72);
+  --blur-panel: saturate(180%) blur(20px);
+  /* Her video's own grey, so her still and her video share a ground. */
+  --her-ground: linear-gradient(180deg, #76757d, #8b8a90);
+
+  /* --- Type: the C7 voice. Helvetica Neue where the system has it; Hanken Grotesk, loaded, everywhere else. */
+  --font-ui: "Helvetica Neue", Helvetica, "Hanken Grotesk", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --w-light: 300;
+  --w-regular: 400;
+  --w-medium: 500;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 14px;
+  --fs-xl: 16px;
+  --fs-2xl: 18px;
+  /* The iOS 7 title sizes, for a page that is read at arm's length rather than a dense console. */
+  --fs-title-3: 20px;
+  --fs-title-2: 22px;
+  --fs-title-1: 28px;
+  --fs-large: 34px;
+  --tracking-caps: 0.06em;
+
+  /* --- Space, shape, motion ------------------------------------------------------------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.18);
+  --dur: 180ms;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Derived: the meter's knob is a physical thing, so it settles a hair past its mark and back. */
+  --ease-settle: cubic-bezier(0.34, 1.24, 0.64, 1);
+
+  /* --- What this page needs that the system does not name, each from the system's own values ----------- */
+  /* Ink on her video's scrims: white, and white at 0.82 for the quieter half of her nameplate. */
+  --on-scrim: #ffffff;
+  --on-scrim-2: rgba(255, 255, 255, 0.82);
+  /* A label on red (End): white, 5.5:1 on --red-strong. */
+  --on-red: #ffffff;
+  /* The caution colour as a solid plate over her video (a tint washes out over moving pictures). */
+  --amber-scrim: rgba(143, 86, 0, 0.86);
+  /* The meter's knob. */
+  --knob: #ffffff;
+  /* Radii for the card, the conversation tiles and her frame; larger where the corner is the continuous one. */
+  --r-card: var(--r-lg);
+  --r-tile: var(--r-lg);
+  --r-frame: var(--r-lg);
+
+  /*
+   * Her frame's size comes from the screen alone, never from what is under it: the block under her
+   * keeps one height in every state, so her words wrapping or the call starting never moves her.
+   * The frame and the cards on her right are one group, centred, with one gap between them.
+   */
+  --vh: 100vh;
+  --header-h: 68px;
+  --under-h: 200px;
+  /* The room's bottom edge, kept clear for the developer panel's tab only while it is open (?dev=1). */
+  --room-pb: 24px;
+  --col-gap: 32px;
+  /* The cards keep their full width and give way only when a narrow window needs the room. */
+  --side-w: clamp(320px, calc(100vw - 576px), 440px);
+  /* Her live video's shape until it says otherwise (app.js sets these from the video). */
+  --aspect: 704 / 640;
+  --ratio: 1.1;
+  --frame-h: calc(var(--vh) - var(--header-h) - 12px - var(--room-pb) - 16px - var(--under-h));
+  --stage-w: max(240px, min(calc(var(--frame-h) * var(--ratio)), calc(100vw - 64px - var(--col-gap) - var(--side-w))));
+  --col-w: max(var(--stage-w), 480px);
+  color-scheme: light;
+}
+/* The Cupertino 7 dark set, following the OS, with the same olive turn: the tint brightens, and a filled
+   button's label becomes the dark page ground (8.9:1). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151612;
+    --surface-1: #1b1c17;
+    --surface-2: #1e1f1a;
+    --surface-3: #393a33;
+    --surface-3-hover: #47483f;
+    --line-1: rgba(255, 255, 240, 0.08);
+    --line-2: rgba(255, 255, 240, 0.22);
+    --text-1: rgba(255, 255, 250, 0.93);
+    --text-2: rgba(240, 240, 225, 0.6);
+    --text-3: rgba(240, 240, 225, 0.48);
+    --accent: #a9bf4f;
+    --accent-strong: #a9bf4f;
+    --accent-surface: rgba(169, 191, 79, 0.22);
+    --accent-text: #c4d47e;
+    --link: #c4d47e;
+    --red: #ff453a;
+    --red-strong: #d93a30;
+    --red-deep: #b8322a;
+    --red-surface: rgba(255, 69, 58, 0.18);
+    --red-text: #ff8a82;
+    --amber: #ff9f0a;
+    --amber-surface: rgba(255, 159, 10, 0.16);
+    --amber-text: #ffb340;
+    --green: #30d158;
+    --green-surface: rgba(48, 209, 88, 0.18);
+    --green-line: #30d158;
+    --green-text: #6bdb8d;
+    --gold: #ffd60a;
+    --gold-surface: rgba(255, 214, 10, 0.16);
+    --gold-text: #ffd60a;
+    --violet: #bf5af2;
+    --violet-surface: rgba(191, 90, 242, 0.2);
+    --violet-text: #dcaef8;
+    --material: rgba(44, 44, 40, 0.62);
+    --shadow-pop: 0 12px 34px rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+}
+@supports (height: 100dvh) {
+  :root { --vh: 100dvh; }
+}
+/* The continuous corner of iOS 7, where the browser draws it; drawn a little larger, the curve being tighter. */
+@supports (corner-shape: squircle) {
+  :root {
+    --r-card: 20px;
+    --r-tile: 20px;
+    --r-frame: 22px;
+  }
+  #stage, #frame-box::before, .card, .scenario, .scenario::before, .scenario::after, #caption-card { corner-shape: squircle; }
+}
+
+/* ───────────────────────────── base ───────────────────────────── */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  height: 100%;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+/* The iOS 7 voice: Helvetica at 300 for what is read, 500 for what is pressed. */
+body {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text-1);
+  font: var(--w-light) var(--fs-xl)/1.5 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+h1, h2, h3, p { margin: 0; }
+:root:has(#dev-panel) { --room-pb: 48px; }
+/* Read by a screen reader, not shown. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+/* The system's focus: a 2px tint ring, drawn everywhere, never suppressed. */
+:where(button, input, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.label {
+  font-size: 12px;
+  font-weight: var(--w-medium);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+/* A card, as Cupertino 7 draws one: the content ground, a hairline, no shadow. */
+.card {
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+}
+
+/* ───────────────────────────── header ───────────────────────────── */
+
+#top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  /* As wide as the group below, so the brand starts where her frame does at any width. */
+  width: 100%;
+  max-width: calc(var(--col-w) + var(--col-gap) + var(--side-w) + 64px);
+  margin: 0 auto;
+  min-height: var(--header-h);
+  padding: env(safe-area-inset-top) 32px 0;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mark { flex: none; width: 30px; height: 30px; border-radius: 7px; }
+@supports (corner-shape: squircle) { .mark { border-radius: 12px; corner-shape: squircle; } }
+.brand h1 { font: var(--w-medium) var(--fs-title-3)/1 var(--font-ui); letter-spacing: -0.01em; }
+.with { color: var(--text-2); font-size: var(--fs-lg); padding-top: 2px; }
+
+/* ───────────────────────────── the room ───────────────────────────── */
+
+#room {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: var(--col-w) var(--side-w);
+  justify-content: center;
+  column-gap: var(--col-gap);
+  padding: 12px 32px var(--room-pb);
+}
+
+/* ───────────────────────────── her ───────────────────────────── */
+
+/* Her on the left, the cards on her right; the page reads the cards first (choose, then start). */
+#stage-col { grid-column: 1; grid-row: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+
+#frame-box {
+  flex: none;
+  display: grid;
+  justify-items: center;
+}
+#stage {
+  container: stage / inline-size;
+  grid-area: 1 / 1;
+  z-index: 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: var(--aspect);
+  width: var(--stage-w);
+  max-width: 100%;
+  border-radius: var(--r-frame);
+  background: var(--her-ground);
+  box-shadow: 0 0 0 1px var(--line-1);
+  animation: settle 400ms var(--ease) both;
+}
+@keyframes settle {
+  from { opacity: 0; }
+}
+/* Her office covers the frame, out of focus; her still stands in it where her video will, at its shape. */
+#office, #still, #video, #keyed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 500ms ease;
+}
+#office { object-fit: cover; }
+/* Never cover: the notice that she is an AI is part of her picture and stays whole. */
+#still, #video { object-fit: contain; }
+#still, #video, #keyed { opacity: 0; }
+/* Her live picture and her still differ in pose, so the hand-over between them is short: no double outline. */
+#keyed { transition-duration: 300ms; }
+#still.in { opacity: 1; }
+/* Over the green, her room is the canvas's, once a frame of hers has proved green; her video itself never shows. */
+#stage.playing[data-key="green"] #keyed { opacity: 1; }
+/* Not over the green: her video as it comes, on the ground matched to her own backdrop. Any other state keeps
+   her video hidden, since over the green it is a green box. */
+#stage.has-video.playing:is(:not([data-key]), [data-key="plain"]) #video { opacity: 1; }
+#stage.has-video.playing:is(:not([data-key]), [data-key="plain"]) :is(#office, #still) { opacity: 0; }
+
+/* Chips on her top edge: who she is playing, and how long you have been talking. One row: who she plays
+   gives way (its role cut short) before it can reach the clock. */
+.chips {
+  position: absolute;
+  inset: 16px 16px auto;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  /* Over her video: the system's scrim, its one sanctioned translucency. */
+  background: var(--pill-scrim);
+  color: var(--on-scrim);
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+#plate-name { flex: none; font-weight: var(--w-medium); }
+@container stage (max-width: 300px) {
+  #plate-role { display: none; }
+}
+#plate-role { color: var(--on-scrim-2); overflow: hidden; text-overflow: ellipsis; }
+#plate-role::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 8px 0 2px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+#clock { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; font-weight: var(--w-medium); animation: fade-in 250ms var(--ease); }
+/* The last two minutes of a capped session: the clock counts what is left, on the caution colour. */
+#clock[data-ending] { background: var(--amber-scrim); }
+/* Red means recording: the session is recorded from her first words. A signal, so it never fades. */
+#clock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+
+/*
+ * While she is on her way a halo breathes around the frame, so a wait never
+ * looks stuck. It is a layer of its own under the frame, painted once, and
+ * only its opacity moves.
+ */
+#frame-box::before {
+  content: "";
+  grid-area: 1 / 1;
+  aspect-ratio: var(--aspect);
+  width: var(--stage-w);
+  max-width: 100%;
+  border-radius: var(--r-frame);
+  box-shadow: 0 0 0 6px var(--accent-surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+body[data-state="connecting"] #frame-box::before { animation: breathe 1.8s ease-in-out infinite; }
+@keyframes breathe {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* Under her, never over her: the line that says what is happening, her words, the action. */
+#under {
+  flex: none;
+  /* Her column's width (her frame's, never under 480px so End, the typed turn and Send keep their room),
+     and one height in every state, so nothing here can move her. */
+  width: 100%;
+  height: var(--under-h);
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+/* Never squeezed: a line that wraps takes its room rather than running under her words. */
+#status { flex: none; min-height: 1.5em; color: var(--text-2); font-size: 14px; text-wrap: balance; }
+/* Something went wrong, or needs the person: a caution, in amber with its sign, not one more grey line. */
+#status[data-tone="problem"] { color: var(--amber-text); font-weight: var(--w-medium); }
+#status[data-tone="problem"]::before { content: "▲ "; }
+
+/* Her words, on a card with a wave that moves while she speaks. */
+#caption-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 90px;
+  padding: 16px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-tile);
+  background: var(--surface-2);
+  text-align: left;
+  animation: arrive 320ms var(--ease);
+}
+body[data-state="idle"] #caption-card { display: none; }
+.wave { flex: none; display: flex; align-items: center; gap: 3px; height: 28px; }
+.wave i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--text-3);
+  transform: scaleY(0.3);
+  transition: transform 250ms var(--ease), background-color 250ms ease;
+}
+body[data-speaking] .wave i { background: var(--violet); animation: speak 900ms ease-in-out infinite; }
+body[data-speaking] .wave i:nth-child(2) { animation-delay: -700ms; }
+body[data-speaking] .wave i:nth-child(3) { animation-delay: -300ms; }
+body[data-speaking] .wave i:nth-child(4) { animation-delay: -500ms; }
+body[data-speaking] .wave i:nth-child(5) { animation-delay: -150ms; }
+@keyframes speak {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(0.95); }
+}
+/* Two lines at most: a longer line keeps its latest words in view, and the full turn is in What was said. */
+#captions {
+  flex: 1;
+  min-width: 0;
+  max-height: 2.8em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font: var(--w-regular) var(--fs-title-3)/1.4 var(--font-ui);
+  color: var(--text-1);
+  text-wrap: pretty;
+}
+/* While the person talks, their words are on the card, quieter than hers, so they see she hears them. */
+.you-badge {
+  display: none;
+  flex: none;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--accent-surface);
+  color: var(--accent-text);
+  font: var(--w-medium) var(--fs-sm)/1 var(--font-ui);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+#captions[data-tail] {
+  -webkit-mask-image: linear-gradient(transparent, #000 0.9em);
+  mask-image: linear-gradient(transparent, #000 0.9em);
+}
+#caption-card[data-who="you"] .wave { display: none; }
+#caption-card[data-who="you"] .you-badge { display: inline-flex; }
+#caption-card[data-who="you"] #captions { font: var(--w-light) var(--fs-2xl)/1.4 var(--font-ui); color: var(--text-2); }
+/* Until her first words: what happens next, in the space her words will take. */
+#captions:empty::before { content: "She speaks first, then it’s your turn."; color: var(--text-2); }
+
+#call-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+body:not([data-state="idle"]) #call-bar { margin-top: auto; }
+#controls { flex: 1 1 auto; min-width: 0; }
+#controls:has(> #say[hidden]) { display: none; }
+/* The one action: filled tint to start, quiet while she is on her way, red to end. */
+#toggle {
+  flex: none;
+  min-width: 240px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: var(--accent-strong);
+  color: var(--bg);
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+#toggle[data-state="connecting"] { border-color: var(--line-2); background: var(--surface-3); color: var(--text-1); }
+#toggle[data-state="live"] { min-width: 0; background: var(--red-strong); color: var(--on-red); }
+/* Start, and on a phone the debrief button beside End; on a desktop they sit in the call bar as they are. */
+#call-actions { display: contents; }
+#ask-bar { display: none; }
+#toggle:disabled { opacity: 0.6; cursor: progress; }
+#fine { color: var(--text-2); font-size: 13px; text-wrap: balance; }
+body:not([data-state="idle"]) #fine { display: none; }
+
+/* The typed turn, in the bar with End. */
+#say { display: flex; gap: 8px; width: 100%; }
+/* A field as the system draws one; focused, its edge turns to the tint with a soft ring of it. */
+#say-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font: inherit;
+  font-size: var(--fs-xl);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+#say-text::placeholder { color: var(--text-2); opacity: 1; }
+#say-text:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-surface); }
+#say-send {
+  flex: none;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--accent-strong);
+  color: var(--bg);
+  font-weight: var(--w-medium);
+  transition: background-color var(--dur) var(--ease);
+}
+#say-text:disabled, #say-send:disabled { opacity: 0.5; }
+
+/* ───────────────────────────── the side ───────────────────────────── */
+
+#side {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  /* Room for focus rings and shadows inside the scroller; its last card still ends on the room's edge. */
+  margin: -8px -12px;
+  padding: 8px 12px;
+}
+
+/* Two tones, as a sentence: the point in ink, the rest in grey. */
+#intro h2 {
+  font: var(--w-light) var(--fs-large)/1.12 var(--font-ui);
+  letter-spacing: -0.02em;
+  color: var(--text-2);
+  text-wrap: balance;
+}
+#intro h2 b { font-weight: 500; color: var(--text-1); }
+#intro p { margin-top: 12px; max-width: 40ch; color: var(--text-2); font-size: 16px; line-height: 1.55; }
+body:not([data-state="idle"]) #intro { display: none; }
+#intro { animation: arrive 500ms var(--ease) 60ms both; }
+#picker .field { animation: arrive 500ms var(--ease) both; }
+#picker .field:nth-child(1) { animation-delay: 120ms; }
+#picker .field:nth-child(2) { animation-delay: 180ms; }
+#side:has(#debrief:not([hidden])) #intro { display: none; }
+
+#picker { display: flex; flex-direction: column; gap: 24px; }
+#picker .label { color: var(--text-2); }
+.field { display: flex; flex-direction: column; gap: 12px; }
+
+/* The conversations: cards with a hairline; the picked one wears the tint's 2px ring and its mark turns olive. */
+#scenarios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.scenario {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 176px;
+  padding: 20px 20px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-tile);
+  background: var(--surface-2);
+  text-align: left;
+  transition: background-color var(--dur) var(--ease);
+}
+/* The picked ring is a layer of its own that fades in, drawn with box-shadow (the system's selection, never an outline). */
+.scenario::before,
+.scenario::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.scenario::before { display: none; }
+.scenario::after { box-shadow: 0 0 0 2px var(--accent); }
+.scenario[aria-checked="true"]::before,
+.scenario[aria-checked="true"]::after { opacity: 1; }
+.scenario .say { font: var(--w-light) var(--fs-xl)/1.4 var(--font-ui); color: var(--text-2); text-wrap: pretty; }
+.scenario .say b { font-weight: 500; color: var(--text-1); }
+.scenario .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.scenario .glyph { flex: none; width: 26px; height: 26px; color: var(--text-3); transition: color 200ms ease; }
+.scenario .glyph circle { transform-box: fill-box; transform-origin: center; }
+.scenario .who { min-width: 0; color: var(--text-2); font-size: 12px; font-weight: 500; text-align: right; }
+
+.scenario[aria-checked="true"] .glyph { color: var(--accent); }
+
+
+/* Gentle or Tough: the iOS 7 segmented control, a tint outline whose chosen half fills; a choice changes at once. */
+.levels {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 320px;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.level {
+  min-height: 40px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent-text);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+}
+.level + .level { border-left: 1px solid var(--accent); }
+.level[aria-checked="true"] { background: var(--accent-strong); color: var(--bg); }
+#level-blurb { min-height: 1.5em; color: var(--text-2); font-size: 14px; }
+
+/* ───────────────────────────── cards ───────────────────────────── */
+
+#scene, #debrief { flex: none; padding: 24px; }
+
+/* The other person, and how hard they are pushing back. */
+/*
+ * One card giving way to another in the same place (motion.js swap): the leaving card, a picture the browser
+ * takes, lifts away; the arriving one rises in. The rest of the page is not part of it: it stays live (her
+ * video keeps playing) and takes clicks throughout.
+ */
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+::view-transition-old(card-out) { animation: lift-away 260ms var(--ease) both; }
+::view-transition-new(card-in) { animation: rise-in 380ms var(--ease) both; }
+::view-transition-group(card-out), ::view-transition-group(card-in) { animation: none; }
+@keyframes lift-away {
+  to { opacity: 0; transform: translateY(-14px) scale(0.98); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+/* The ring a card shows for a moment when she changed it (motion.js pulse), in the colour of the change. */
+#scene, #debrief { position: relative; }
+#scene::after, #debrief::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--pulse, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.scene-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+#scene-who { margin-top: 4px; font: var(--w-light) var(--fs-title-1)/1.1 var(--font-ui); letter-spacing: -0.01em; }
+#scene-role { margin-top: 4px; color: var(--text-2); font-size: 14px; }
+.mood {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.mood::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+/* The badge's colour is the meter's at the same reading: how hard they push back, never the mood's word. */
+.mood[data-band="agree"] { background: var(--green-surface); color: var(--green-text); }
+.mood[data-band="mid"] { background: var(--gold-surface); color: var(--gold-text); }
+.mood[data-band="push"] { background: var(--amber-surface); color: var(--amber-text); }
+
+#meter { margin: 24px 0 2px; }
+.meter-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green-line), var(--gold) 50%, var(--amber));
+  container-type: inline-size;
+}
+#meter-fill {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--tension, 5) * 10% - 12px);
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: var(--knob);
+  box-shadow: 0 0 0 1px var(--line-1), 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: left 560ms var(--ease-settle), opacity var(--dur) var(--ease);
+}
+/* Where container units exist, the knob moves by transform alone: no layout per frame. */
+@supports (width: 1cqw) {
+  #meter-fill {
+    left: -12px;
+    transform: translateX(calc(var(--tension, 5) * 10cqw));
+    transition: transform 560ms var(--ease-settle), opacity var(--dur) var(--ease);
+  }
+}
+/* No reading yet: no knob, rather than one that looks like a reading. */
+#meter[data-reading="none"] #meter-fill { opacity: 0; }
+.meter-ends { display: flex; justify-content: space-between; margin-top: 8px; color: var(--text-2); font-size: 13px; }
+
+/* The path so far: the last four beats, never a scroll inside a card. */
+#beats { list-style: none; margin: 16px 0 0; padding: 0; }
+#beats:empty { display: none; }
+#beats li:nth-last-child(n+5) { display: none; }
+#beats li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0 5px 20px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+#beats li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+#beats li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 21px;
+  bottom: -9px;
+  width: 1px;
+  background: var(--line-2);
+}
+#beats li[data-band="agree"]::before { background: var(--green-line); }
+#beats li[data-band="push"]::before { background: var(--amber); }
+#beats li b { flex: none; color: var(--text-1); font-weight: var(--w-medium); }
+/* A new beat drops in from the meter above it, the reading it came from. */
+#beats li:last-child { animation: beat-in 360ms var(--ease) both; }
+@keyframes beat-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+#last-tip {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--gold-surface);
+  color: var(--gold-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-1);
+}
+.hint p { color: var(--text-2); font-size: 14px; }
+.hint b { color: var(--text-1); font-weight: var(--w-medium); }
+#ask-debrief {
+  flex: none;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--accent-strong);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: var(--w-medium);
+  transition: background-color 150ms ease, opacity 150ms ease, transform var(--dur) var(--ease);
+}
+#ask-debrief:disabled { opacity: 0.55; }
+
+/* Saving the card is for after the call: while she is still talking, the debrief is for reading. */
+body[data-state="live"] #debrief .share { display: none; }
+/* The debrief: what they will keep, so it comes first. */
+#debrief { order: -1; }
+.debrief-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.outcome { flex: none; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: var(--w-medium); white-space: nowrap; background: var(--amber-surface); color: var(--amber-text); }
+.outcome[data-outcome="got_it"] { background: var(--green-surface); color: var(--green-text); }
+.outcome[data-outcome="partway"] { background: var(--gold-surface); color: var(--gold-text); }
+#heard-count { color: var(--text-2); font-size: 12px; font-weight: var(--w-medium); letter-spacing: 0.06em; text-transform: uppercase; }
+#headline { margin-top: 16px; font: var(--w-light) var(--fs-title-2)/1.3 var(--font-ui); letter-spacing: -0.01em; text-wrap: balance; }
+#debrief .label { margin: 24px 0 12px; }
+#went-well, #try-next { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+#went-well li, #try-next li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 2px solid var(--green-line);
+  font-size: 15px;
+}
+#try-next li { border-left-color: var(--gold); }
+.quote { font: italic var(--w-light) var(--fs-xl)/1.45 var(--font-ui); color: var(--text-1); }
+/* The tag sits under its quote, the same way every time, whatever the quote's length. */
+.quote::after {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font: var(--w-medium) 13px/22px var(--font-ui);
+  font-style: normal;
+  white-space: nowrap;
+}
+.quote.heard::after { content: "✓ Your words"; background: var(--green-surface); color: var(--green-text); }
+.quote.paraphrase::after { content: "Paraphrased"; background: var(--line-1); color: var(--text-2); }
+/* A line to change: its quote is theirs, which is all the tag says. */
+.quote.said.heard::after { content: "You said this"; background: var(--line-1); color: var(--text-2); }
+.why { color: var(--text-2); font-size: 14px; }
+
+.share {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line-1);
+}
+#share-preview {
+  flex: none;
+  width: 72px;
+  height: 90px;
+  border-radius: 10px;
+  background: var(--line-1);
+  box-shadow: 0 0 0 1px var(--line-1);
+}
+.share-do { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-2); font-size: 14px; line-height: 1.35; cursor: pointer; }
+.check input {
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1.5px solid var(--line-2);
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.check input::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3 6.6 10.8 12 5.2' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3 6.6 10.8 12 5.2' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.check input:checked { border-color: var(--accent-strong); background: var(--accent-strong); }
+.check input:checked::after { opacity: 1; transform: none; }
+#share-btn {
+  flex: none;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--accent-strong);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: var(--w-medium);
+  transition: background-color 150ms ease, transform var(--dur) var(--ease);
+}
+/* Saved: the button says so for a moment. */
+
+
+/* What was said: a card, only once there is something in it. The label stays put above the lines. */
+/* As tall as its lines, until the column runs out; then the lines scroll under the label. */
+#transcript-card {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 4px;
+}
+#transcript-card > .label { flex: none; }
+#transcript {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  scrollbar-width: thin;
+  /* Lines fade at both edges as they scroll; the 12px padding keeps the first and newest lines clear of it. */
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--fade-top), #000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--fade-top), #000 calc(100% - 12px), transparent);
+}
+/* Never squeezed below two lines by the cards above it: the column scrolls first. */
+@media (min-width: 900px) {
+  #transcript { min-height: 3.4em; }
+}
+/* The top fade deepens to more than a line once lines scroll under the label, so a cut line never reads. */
+@property --fade-top { syntax: "<length>"; inherits: false; initial-value: 12px; }
+@keyframes fade-top { from { --fade-top: 0px; } to { --fade-top: 40px; } }
+@supports (animation-timeline: scroll()) {
+  #transcript { animation: fade-top linear both; animation-timeline: scroll(self); animation-range: 0px 40px; }
+}
+.line { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
+.line .who { padding-top: 2px; color: var(--violet-text); font-size: var(--fs-sm); font-weight: var(--w-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+.line.you .who { color: var(--accent-text); }
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* ───────────────────────────── states of a press ───────────────────────────── */
+
+:is(#toggle, #share-btn, #ask-debrief, #say-send, #ask-bar, .level):active:not(:disabled) { filter: brightness(0.9); }
+.scenario:active { filter: brightness(0.97); }
+
+/* Hover, only where a pointer hovers: a step darker on the filled tint (a lighter step would lose its
+   contrast), a lighter ground on the quiet ones. */
+@media (hover: hover) and (pointer: fine) {
+  :is(#toggle:not([data-state]), #toggle[data-state="idle"], #share-btn, #ask-debrief, #say-send):hover:not(:disabled) { filter: brightness(0.93); }
+  #toggle[data-state="connecting"]:hover:not(:disabled) { background: var(--surface-3-hover); }
+  #toggle[data-state="live"]:hover:not(:disabled) { background: var(--red-deep); }
+  .scenario:hover:not([aria-checked="true"]) { background: var(--surface-1); }
+  .level:hover:not([aria-checked="true"]) { background: var(--accent-surface); }
+}
+
+/* A short laptop screen: the headline and the choices fit without scrolling; the lede gives way. */
+@media (min-width: 900px) and (max-height: 820px) {
+  #intro p { display: none; }
+  .scenario { min-height: 150px; }
+}
+/* A short laptop window: the first screen still ends on its last control, with nothing cut. */
+@media (min-width: 900px) and (max-height: 700px) {
+  #intro h2 { font-size: 32px; }
+  #side, #picker { gap: 18px; }
+  .scenario { min-height: 0; gap: 10px; padding: 16px 18px 14px; }
+  .scenario .say { font-size: 16px; }
+}
+/* A window too short for her video to fill her column: the frame fills the column anyway, on her own ground,
+   so the brand, her frame and the card under her share one left edge and the gap to the cards stays one gap. */
+@media (min-width: 900px) {
+  #stage, #frame-box::before {
+    aspect-ratio: auto;
+    width: var(--col-w);
+    height: calc(var(--stage-w) / var(--ratio));
+  }
+}
+
+/* ───────────────────────────── phones ───────────────────────────── */
+
+/* One column: her picture on top, the page scrolls down only, the action fixed at the bottom. */
+@media (max-width: 899px) {
+  html, body { height: auto; }
+  body { min-height: 100%; }
+  #top { min-height: 58px; padding: env(safe-area-inset-top) 16px 0; }
+  .brand h1 { font-size: 24px; }
+  .with { font-size: 14px; }
+
+  /* One column as wide as her frame (a square up to 56% of the screen's height), so on a tablet
+     every block shares her edges; never narrower than 480px, for a phone on its side. */
+  #room {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: max(calc(56svh * var(--ratio) + 32px), 480px);
+    padding: 8px 16px calc(108px + env(safe-area-inset-bottom));
+  }
+  #top { max-width: max(calc(56svh * var(--ratio) + 32px), 480px); }
+  #stage-col { order: -1; }
+  #frame-box { place-items: center; }
+  /* Full width, on the same 16px gutters as everything under her (a tall video is capped by height). */
+  #stage, #frame-box::before {
+    width: min(100%, calc(56vh * var(--ratio)));
+    width: min(100%, calc(56svh * var(--ratio)));
+  }
+  .chips { inset: 12px 12px auto; }
+  .chip { padding: 6px 12px; font-size: 13px; }
+  #under { height: auto; margin-top: 12px; gap: 8px; }
+  /* In a call, two lines of room for the status, centred: a line that wraps here does not move her words. */
+  body:not([data-state="idle"]) #status { min-height: 3em; display: grid; place-items: center; }
+  #caption-card { height: 78px; padding: 12px 16px; }
+  #captions { font-size: 18px; }
+  /* Start is fixed to the screen, so the row holds only the typed turn, and no gap while that is shut. */
+  #call-bar { display: contents; }
+  #controls { width: 100%; }
+  /* In thumb reach, over a bar of the system's material: Start; in a call "How did I do?" first and larger, then End. */
+  #call-actions {
+    position: fixed;
+    z-index: 20;
+    left: 16px;
+    right: 16px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 8px;
+    /* The column's width, so its edges are the column's. */
+    max-width: calc(max(56svh * var(--ratio) + 32px, 480px) - 32px);
+    margin: 0 auto;
+  }
+  #toggle { flex: 1 1 0; min-width: 0; padding: 0 14px; white-space: nowrap; }
+  body[data-state="live"] #toggle { font-size: 16px; }
+  #ask-bar:not([hidden]) {
+    flex: 1.3 1 0;
+    display: block;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--accent-strong);
+    color: var(--bg);
+    font-size: 16px;
+    font-weight: var(--w-medium);
+    white-space: nowrap;
+  }
+  #ask-bar:disabled { opacity: 0.55; }
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: 19;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(84px + env(safe-area-inset-bottom));
+    /* A bar that floats over the page: the system's material, its one other translucency. */
+    border-top: 1px solid var(--line-1);
+    background: var(--material);
+    -webkit-backdrop-filter: var(--blur-panel);
+    backdrop-filter: var(--blur-panel);
+    pointer-events: none;
+  }
+  /* The developer panel (?dev=1) docks along the bottom edge on a phone: the bar sits above it. */
+  body:has(#dev-panel) #call-actions { bottom: calc(58px + env(safe-area-inset-bottom)); }
+  body:has(#dev-panel)::after { height: calc(128px + env(safe-area-inset-bottom)); }
+
+  #side { overflow: visible; margin: 0; padding: 0; gap: 20px; }
+  #picker { gap: 20px; }
+  #intro h2 { font-size: 30px; }
+  #intro p { margin-top: 10px; font-size: 15px; line-height: 1.45; }
+  .levels { max-width: none; }
+  .level { min-height: 44px; }
+  #ask-debrief { min-height: 44px; }
+  /* The page already scrolls: the lines are part of it, never a box that keeps the thumb. */
+  #transcript-card { flex: none; min-height: 0; }
+  #transcript { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; animation: none; }
+}
+
+/* A phone on its side: too short for a bar over the page, so Start and End sit in the flow under her. */
+@media (max-width: 899px) and (max-height: 500px) {
+  #call-actions { position: static; max-width: none; margin: 0; width: 100%; }
+  body::after { display: none; }
+  #room { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
+
+/* A phone: the conversations as a row to swipe, the next one peeking in. A tablet keeps the grid. */
+@media (max-width: 599px) {
+  #scenarios {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    margin: -4px -16px -20px;
+    padding: 4px 16px 24px;
+    scrollbar-width: none;
+  }
+  #scenarios::-webkit-scrollbar { display: none; }
+  .scenario { scroll-snap-align: start; min-height: 168px; }
+}
+
+/* Only fades when motion is turned down: nothing slides, scales or loops; the recording dot holds steady. */
+@media (prefers-reduced-motion: reduce) {
+  #stage { animation: fade-in 200ms ease-out both; }
+  #intro, #picker .field, #beats li:last-child, #caption-card { animation-name: fade-in; animation-duration: 200ms; animation-delay: 0ms; }
+  body[data-state="connecting"] #frame-box::before { animation: none; opacity: 0.6; }
+  body[data-speaking] .wave i { animation: none; transform: scaleY(0.6); }
+  .wave i { transition: background-color 250ms ease; }
+  #meter-fill { transition: opacity 300ms ease; }
+  .check input::after { transition: none; }
+}

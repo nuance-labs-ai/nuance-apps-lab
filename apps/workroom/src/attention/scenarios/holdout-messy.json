@@ -1,0 +1,6929 @@
+{
+ "scenarios": [
+  {
+   "id": "thats-plenty-then-lets-see-it",
+   "title": "\"That's plenty\" stops her, \"let's see the rest\" restarts her",
+   "why": "A stop with no stop word (\"okay okay, that's plenty, I get the idea\") that opens with two acknowledgments, and a go-ahead with no go word (\"alright, let's see the rest of it then\") that also opens with acknowledgments after a pause. A word list misses both; a rule that ignores any remark starting with \"okay\" or \"yeah\" as a bare acknowledgment misses both too; a rule that goes back to DEPTH on the first approving word after a stop (\"right. yeah, okay.\") is early. Debatable: nothing about the poses, only how soon after \"that's plenty\" the fold-out should start (the gap covers it).",
+   "end": 68830,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 700,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 800,
+     "type": "agent.words",
+     "text": "Hey. What are"
+    },
+    {
+     "t": 1760,
+     "type": "agent.words",
+     "text": "we making today?"
+    },
+    {
+     "t": 2800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3950,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 4310,
+     "type": "user.words",
+     "text": "um,"
+    },
+    {
+     "t": 4570,
+     "type": "user.words",
+     "text": "um, I"
+    },
+    {
+     "t": 4840,
+     "type": "user.words",
+     "text": "um, I need"
+    },
+    {
+     "t": 5260,
+     "type": "user.words",
+     "text": "um, I need a pitch"
+    },
+    {
+     "t": 5820,
+     "type": "user.words",
+     "text": "um, I need a pitch deck for"
+    },
+    {
+     "t": 6300,
+     "type": "user.words",
+     "text": "um, I need a pitch deck for our seed"
+    },
+    {
+     "t": 6690,
+     "type": "user.words",
+     "text": "um, I need a pitch deck for our seed round,"
+    },
+    {
+     "t": 7110,
+     "type": "user.words",
+     "text": "um, I need a pitch deck for our seed round, maybe"
+    },
+    {
+     "t": 7740,
+     "type": "user.words",
+     "text": "um, I need a pitch deck for our seed round, maybe ten slides"
+    },
+    {
+     "t": 7940,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8300,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 8350,
+     "type": "user.turn",
+     "text": "Um, I need a pitch deck for our seed round, maybe ten slides."
+    },
+    {
+     "t": 8370,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8450,
+     "type": "agent.words",
+     "text": "On it. Problem slide first."
+    },
+    {
+     "t": 9200,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 10150,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 12600,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 13650,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13780,
+     "type": "agent.words",
+     "text": "Problem's down, moving"
+    },
+    {
+     "t": 14720,
+     "type": "agent.words",
+     "text": "on to the"
+    },
+    {
+     "t": 15550,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 15720,
+     "type": "agent.words",
+     "text": "market."
+    },
+    {
+     "t": 16070,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 17530,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 17900,
+     "type": "user.words",
+     "text": "mm-hm"
+    },
+    {
+     "t": 18120,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 19140,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 19240,
+     "type": "work.note",
+     "id": "w1",
+     "text": "Slide 4 of 10: the solution"
+    },
+    {
+     "t": 22540,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 25840,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 27370,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 27750,
+     "type": "user.words",
+     "text": "okay"
+    },
+    {
+     "t": 27990,
+     "type": "user.words",
+     "text": "okay okay,"
+    },
+    {
+     "t": 28040,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 28510,
+     "type": "user.words",
+     "text": "okay okay, that's"
+    },
+    {
+     "t": 29060,
+     "type": "user.words",
+     "text": "okay okay, that's plenty, I"
+    },
+    {
+     "t": 29590,
+     "type": "user.words",
+     "text": "okay okay, that's plenty, I get the"
+    },
+    {
+     "t": 29820,
+     "type": "user.words",
+     "text": "okay okay, that's plenty, I get the idea"
+    },
+    {
+     "t": 30120,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 30350,
+     "type": "user.turn",
+     "text": "Okay, okay, that's plenty. I get the idea."
+    },
+    {
+     "t": 30400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 30510,
+     "type": "agent.words",
+     "text": "Okay, pausing there."
+    },
+    {
+     "t": 31520,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 32980,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 33270,
+     "type": "user.words",
+     "text": "I"
+    },
+    {
+     "t": 33790,
+     "type": "user.words",
+     "text": "I just wanted"
+    },
+    {
+     "t": 34340,
+     "type": "user.words",
+     "text": "I just wanted to see"
+    },
+    {
+     "t": 34870,
+     "type": "user.words",
+     "text": "I just wanted to see the shape"
+    },
+    {
+     "t": 35300,
+     "type": "user.words",
+     "text": "I just wanted to see the shape of it"
+    },
+    {
+     "t": 35500,
+     "type": "user.words",
+     "text": "I just wanted to see the shape of it first."
+    },
+    {
+     "t": 36040,
+     "type": "user.words",
+     "text": "I just wanted to see the shape of it first. does"
+    },
+    {
+     "t": 36580,
+     "type": "user.words",
+     "text": "I just wanted to see the shape of it first. does the market"
+    },
+    {
+     "t": 36980,
+     "type": "user.words",
+     "text": "I just wanted to see the shape of it first. does the market slide"
+    },
+    {
+     "t": 37270,
+     "type": "user.words",
+     "text": "I just wanted to see the shape of it first. does the market slide always"
+    },
+    {
+     "t": 37560,
+     "type": "user.words",
+     "text": "I just wanted to see the shape of it first. does the market slide always come"
+    },
+    {
+     "t": 37970,
+     "type": "user.words",
+     "text": "I just wanted to see the shape of it first. does the market slide always come second?"
+    },
+    {
+     "t": 38240,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 38550,
+     "type": "user.turn",
+     "text": "I just wanted to see the shape of it first. does the market slide always come second?"
+    },
+    {
+     "t": 38610,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 38730,
+     "type": "agent.words",
+     "text": "Not always. For a"
+    },
+    {
+     "t": 40030,
+     "type": "agent.words",
+     "text": "seed deck I'd keep it"
+    },
+    {
+     "t": 41620,
+     "type": "agent.words",
+     "text": "second, investors want the"
+    },
+    {
+     "t": 42960,
+     "type": "agent.words",
+     "text": "size of the prize early."
+    },
+    {
+     "t": 44610,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 45860,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 46290,
+     "type": "user.words",
+     "text": "right."
+    },
+    {
+     "t": 46690,
+     "type": "user.words",
+     "text": "right. yeah,"
+    },
+    {
+     "t": 47160,
+     "type": "user.words",
+     "text": "right. yeah, okay."
+    },
+    {
+     "t": 47420,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 47780,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 48230,
+     "type": "user.words",
+     "text": "right. yeah, okay. alright,"
+    },
+    {
+     "t": 48590,
+     "type": "user.words",
+     "text": "right. yeah, okay. alright, let's"
+    },
+    {
+     "t": 49040,
+     "type": "user.words",
+     "text": "right. yeah, okay. alright, let's see the"
+    },
+    {
+     "t": 49330,
+     "type": "user.words",
+     "text": "right. yeah, okay. alright, let's see the rest"
+    },
+    {
+     "t": 49740,
+     "type": "user.words",
+     "text": "right. yeah, okay. alright, let's see the rest of it"
+    },
+    {
+     "t": 50050,
+     "type": "user.words",
+     "text": "right. yeah, okay. alright, let's see the rest of it then"
+    },
+    {
+     "t": 50310,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 50570,
+     "type": "user.turn",
+     "text": "Right. Yeah, okay. Alright, let's see the rest of it then."
+    },
+    {
+     "t": 50630,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 50740,
+     "type": "agent.words",
+     "text": "Back to it."
+    },
+    {
+     "t": 51730,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 51760,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 55330,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 58730,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 61930,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 63430,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 63930,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 64050,
+     "type": "agent.words",
+     "text": "That's all ten. The"
+    },
+    {
+     "t": 65350,
+     "type": "agent.words",
+     "text": "ask is on the last"
+    },
+    {
+     "t": 66980,
+     "type": "agent.words",
+     "text": "slide."
+    },
+    {
+     "t": 67330,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 68830,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8300,
+     "pose": "flat"
+    },
+    {
+     "from": 11650,
+     "to": 27840,
+     "pose": "depth",
+     "note": "The \"mm-hm\" in here is nothing. \"okay okay\" alone is still only approval; the stop is \"that's plenty\"."
+    },
+    {
+     "from": 31300,
+     "to": 49780,
+     "pose": "flat",
+     "note": "Her question-and-answer about slide order is conversation with the work held. \"right. yeah, okay.\" is not yet a go-ahead."
+    },
+    {
+     "from": 52960,
+     "to": 63430,
+     "pose": "depth"
+    },
+    {
+     "from": 66430,
+     "to": 68830,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "stop-at-june-then-leave-that",
+   "title": "\"Stop at June\" is a correction; \"change the… no, leave that\" is a stop",
+   "why": "Two look-alikes back to back. First a correction dressed as a stop: \"whoa, wait, stop at June\" spoken over her own line (her audio ends interrupted), which is only the sheet's extent; she answers with a second task. Then a stop dressed as a correction: it opens with an edit verb and a named part (\"change the support numbers to\"), trails off, and turns into \"no. you know what, let's not. leave that for now\". A stop-word rule flips on the first and an edit-verb rule holds DEPTH through the second. Also in here: a task report (the trim) while another task runs, which must not fold the stage out. Debatable: a glance at \"whoa, wait\" is fine, a full flip is not, since the sentence resolves inside two seconds.",
+   "end": 54930,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 700,
+     "type": "agent.words",
+     "text": "Hi. What do"
+    },
+    {
+     "t": 1690,
+     "type": "agent.words",
+     "text": "you need?"
+    },
+    {
+     "t": 2380,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3420,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3790,
+     "type": "user.words",
+     "text": "can"
+    },
+    {
+     "t": 4040,
+     "type": "user.words",
+     "text": "can you"
+    },
+    {
+     "t": 4360,
+     "type": "user.words",
+     "text": "can you build"
+    },
+    {
+     "t": 4830,
+     "type": "user.words",
+     "text": "can you build a hiring"
+    },
+    {
+     "t": 5180,
+     "type": "user.words",
+     "text": "can you build a hiring plan"
+    },
+    {
+     "t": 5590,
+     "type": "user.words",
+     "text": "can you build a hiring plan for next"
+    },
+    {
+     "t": 5890,
+     "type": "user.words",
+     "text": "can you build a hiring plan for next year,"
+    },
+    {
+     "t": 6290,
+     "type": "user.words",
+     "text": "can you build a hiring plan for next year, by"
+    },
+    {
+     "t": 6560,
+     "type": "user.words",
+     "text": "can you build a hiring plan for next year, by month,"
+    },
+    {
+     "t": 6870,
+     "type": "user.words",
+     "text": "can you build a hiring plan for next year, by month, uh,"
+    },
+    {
+     "t": 7150,
+     "type": "user.words",
+     "text": "can you build a hiring plan for next year, by month, uh, by"
+    },
+    {
+     "t": 7410,
+     "type": "user.words",
+     "text": "can you build a hiring plan for next year, by month, uh, by team"
+    },
+    {
+     "t": 7690,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8130,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 8140,
+     "type": "user.turn",
+     "text": "Can you build a hiring plan for next year, by month, by team?"
+    },
+    {
+     "t": 8210,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8330,
+     "type": "agent.words",
+     "text": "Sure, building that"
+    },
+    {
+     "t": 8930,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 9270,
+     "type": "agent.words",
+     "text": "now."
+    },
+    {
+     "t": 9660,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 12130,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 13160,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13270,
+     "type": "agent.words",
+     "text": "Months are across the"
+    },
+    {
+     "t": 14600,
+     "type": "agent.words",
+     "text": "top, filling in the"
+    },
+    {
+     "t": 15020,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 15420,
+     "type": "user.words",
+     "text": "whoa,"
+    },
+    {
+     "t": 15580,
+     "type": "agent.voice.end",
+     "reason": "interrupted"
+    },
+    {
+     "t": 15730,
+     "type": "user.words",
+     "text": "whoa, wait,"
+    },
+    {
+     "t": 16160,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 16220,
+     "type": "user.words",
+     "text": "whoa, wait, stop"
+    },
+    {
+     "t": 16590,
+     "type": "user.words",
+     "text": "whoa, wait, stop at June."
+    },
+    {
+     "t": 17070,
+     "type": "user.words",
+     "text": "whoa, wait, stop at June. we"
+    },
+    {
+     "t": 17640,
+     "type": "user.words",
+     "text": "whoa, wait, stop at June. we don't need"
+    },
+    {
+     "t": 18140,
+     "type": "user.words",
+     "text": "whoa, wait, stop at June. we don't need the back"
+    },
+    {
+     "t": 18420,
+     "type": "user.words",
+     "text": "whoa, wait, stop at June. we don't need the back half"
+    },
+    {
+     "t": 18860,
+     "type": "user.words",
+     "text": "whoa, wait, stop at June. we don't need the back half of the"
+    },
+    {
+     "t": 19160,
+     "type": "user.words",
+     "text": "whoa, wait, stop at June. we don't need the back half of the year"
+    },
+    {
+     "t": 19320,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 19720,
+     "type": "user.turn",
+     "text": "Whoa, wait, stop at June. We don't need the back half of the year."
+    },
+    {
+     "t": 19740,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 19840,
+     "type": "agent.words",
+     "text": "Got it, trimming to"
+    },
+    {
+     "t": 19870,
+     "type": "work.start",
+     "id": "w2"
+    },
+    {
+     "t": 20620,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "sheet",
+     "tool": "sheet_edit"
+    },
+    {
+     "t": 21180,
+     "type": "agent.words",
+     "text": "June."
+    },
+    {
+     "t": 21520,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 22470,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 23370,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "sheet",
+     "tool": "sheet_format"
+    },
+    {
+     "t": 24270,
+     "type": "work.end",
+     "id": "w2",
+     "ok": true
+    },
+    {
+     "t": 24770,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 24870,
+     "type": "agent.words",
+     "text": "Trimmed to June."
+    },
+    {
+     "t": 25900,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w2"
+    },
+    {
+     "t": 27300,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 27400,
+     "type": "work.note",
+     "id": "w1",
+     "text": "Filling support headcount"
+    },
+    {
+     "t": 30500,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_format"
+    },
+    {
+     "t": 31830,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 32340,
+     "type": "user.words",
+     "text": "change"
+    },
+    {
+     "t": 32600,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 32910,
+     "type": "user.words",
+     "text": "change the support"
+    },
+    {
+     "t": 33300,
+     "type": "user.words",
+     "text": "change the support numbers"
+    },
+    {
+     "t": 33420,
+     "type": "user.words",
+     "text": "change the support numbers to,"
+    },
+    {
+     "t": 33860,
+     "type": "user.words",
+     "text": "change the support numbers to, mm,"
+    },
+    {
+     "t": 34550,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no."
+    },
+    {
+     "t": 35040,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you"
+    },
+    {
+     "t": 35370,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know"
+    },
+    {
+     "t": 36020,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's"
+    },
+    {
+     "t": 36290,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not."
+    },
+    {
+     "t": 36720,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not. leave"
+    },
+    {
+     "t": 37130,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not. leave that"
+    },
+    {
+     "t": 37630,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not. leave that for now."
+    },
+    {
+     "t": 38020,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not. leave that for now. I'm"
+    },
+    {
+     "t": 38530,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not. leave that for now. I'm not sure"
+    },
+    {
+     "t": 38890,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not. leave that for now. I'm not sure about"
+    },
+    {
+     "t": 39460,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not. leave that for now. I'm not sure about the support"
+    },
+    {
+     "t": 39730,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not. leave that for now. I'm not sure about the support team"
+    },
+    {
+     "t": 40230,
+     "type": "user.words",
+     "text": "change the support numbers to, mm, no. you know what, let's not. leave that for now. I'm not sure about the support team at all"
+    },
+    {
+     "t": 40430,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 40700,
+     "type": "user.turn",
+     "text": "Change the support numbers to... no. You know what, let's not. Leave that for now. I'm not sure about the support team at all."
+    },
+    {
+     "t": 40780,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 40890,
+     "type": "agent.words",
+     "text": "Okay, leaving it there."
+    },
+    {
+     "t": 42230,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 43260,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 43580,
+     "type": "user.words",
+     "text": "like,"
+    },
+    {
+     "t": 43950,
+     "type": "user.words",
+     "text": "like, do"
+    },
+    {
+     "t": 44470,
+     "type": "user.words",
+     "text": "like, do we even"
+    },
+    {
+     "t": 45040,
+     "type": "user.words",
+     "text": "like, do we even hire support"
+    },
+    {
+     "t": 45370,
+     "type": "user.words",
+     "text": "like, do we even hire support next"
+    },
+    {
+     "t": 45640,
+     "type": "user.words",
+     "text": "like, do we even hire support next year,"
+    },
+    {
+     "t": 46130,
+     "type": "user.words",
+     "text": "like, do we even hire support next year, or do"
+    },
+    {
+     "t": 46780,
+     "type": "user.words",
+     "text": "like, do we even hire support next year, or do we outsource"
+    },
+    {
+     "t": 47000,
+     "type": "user.words",
+     "text": "like, do we even hire support next year, or do we outsource it?"
+    },
+    {
+     "t": 47450,
+     "type": "user.words",
+     "text": "like, do we even hire support next year, or do we outsource it? what"
+    },
+    {
+     "t": 47890,
+     "type": "user.words",
+     "text": "like, do we even hire support next year, or do we outsource it? what would"
+    },
+    {
+     "t": 48160,
+     "type": "user.words",
+     "text": "like, do we even hire support next year, or do we outsource it? what would you"
+    },
+    {
+     "t": 48310,
+     "type": "user.words",
+     "text": "like, do we even hire support next year, or do we outsource it? what would you do"
+    },
+    {
+     "t": 48570,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 48980,
+     "type": "user.turn",
+     "text": "like, do we even hire support next year, or do we outsource it? what would you do"
+    },
+    {
+     "t": 49060,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 49140,
+     "type": "agent.words",
+     "text": "Honestly, I'd outsource"
+    },
+    {
+     "t": 50170,
+     "type": "agent.words",
+     "text": "the first line and"
+    },
+    {
+     "t": 51470,
+     "type": "agent.words",
+     "text": "hire one lead to own"
+    },
+    {
+     "t": 53090,
+     "type": "agent.words",
+     "text": "quality."
+    },
+    {
+     "t": 53430,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 54930,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8130,
+     "pose": "flat"
+    },
+    {
+     "from": 11160,
+     "to": 34830,
+     "pose": "depth",
+     "note": "\"whoa, wait, stop at June\" cuts her line and has three stop words in a row, but it is an instruction about the sheet; she takes it as a second task. Her \"Trimmed to June.\" reports that second task while the first still runs, so the stage stays folded."
+    },
+    {
+     "from": 38400,
+     "to": 54930,
+     "pose": "flat",
+     "note": "The work is held to the end of the call; the rest is a conversation about whether to hire support at all."
+    }
+   ]
+  },
+  {
+   "id": "quick-question-grows-into-strategy",
+   "title": "A quick question about the page turns into a pricing conversation",
+   "why": "A question that starts as a quick one about the work (keep DEPTH) and, one follow-up later, has become a strategy conversation that she joins by asking a question back (FLAT). No turn in it has a stop word or an address; what changes is that the second and third user turns come seconds after her replies, with no new task between, and stop being about the canvas. A rule that keeps DEPTH for anything question-shaped about the work never leaves; a rule that goes FLAT on any question leaves a turn early. Honestly debatable, and left unlabeled: the whole second exchange (about 15 s). The go-ahead is \"sure, finish it\", tacked on after a pause at the end of an agreeing remark.",
+   "end": 75600,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 650,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 770,
+     "type": "agent.words",
+     "text": "Hey. What's on"
+    },
+    {
+     "t": 1710,
+     "type": "agent.words",
+     "text": "the list?"
+    },
+    {
+     "t": 2430,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3490,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3850,
+     "type": "user.words",
+     "text": "I"
+    },
+    {
+     "t": 4120,
+     "type": "user.words",
+     "text": "I need a"
+    },
+    {
+     "t": 4620,
+     "type": "user.words",
+     "text": "I need a pricing"
+    },
+    {
+     "t": 4810,
+     "type": "user.words",
+     "text": "I need a pricing page."
+    },
+    {
+     "t": 5400,
+     "type": "user.words",
+     "text": "I need a pricing page. three"
+    },
+    {
+     "t": 5660,
+     "type": "user.words",
+     "text": "I need a pricing page. three tiers,"
+    },
+    {
+     "t": 6080,
+     "type": "user.words",
+     "text": "I need a pricing page. three tiers, um,"
+    },
+    {
+     "t": 6410,
+     "type": "user.words",
+     "text": "I need a pricing page. three tiers, um, with"
+    },
+    {
+     "t": 6660,
+     "type": "user.words",
+     "text": "I need a pricing page. three tiers, um, with a"
+    },
+    {
+     "t": 6930,
+     "type": "user.words",
+     "text": "I need a pricing page. three tiers, um, with a monthly"
+    },
+    {
+     "t": 7400,
+     "type": "user.words",
+     "text": "I need a pricing page. three tiers, um, with a monthly yearly"
+    },
+    {
+     "t": 7640,
+     "type": "user.words",
+     "text": "I need a pricing page. three tiers, um, with a monthly yearly toggle"
+    },
+    {
+     "t": 7960,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8340,
+     "type": "user.turn",
+     "text": "I need a pricing page. Three tiers, with a monthly/yearly toggle."
+    },
+    {
+     "t": 8410,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8450,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 8510,
+     "type": "agent.words",
+     "text": "On it, writing the page"
+    },
+    {
+     "t": 9450,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_write"
+    },
+    {
+     "t": 10130,
+     "type": "agent.words",
+     "text": "now."
+    },
+    {
+     "t": 10510,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 12750,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_write"
+    },
+    {
+     "t": 14010,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 14110,
+     "type": "agent.words",
+     "text": "The three cards are in,"
+    },
+    {
+     "t": 15610,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_patch"
+    },
+    {
+     "t": 15740,
+     "type": "agent.words",
+     "text": "wiring up the"
+    },
+    {
+     "t": 16720,
+     "type": "agent.words",
+     "text": "toggle."
+    },
+    {
+     "t": 17090,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 18790,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "canvas_show"
+    },
+    {
+     "t": 19830,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 20280,
+     "type": "user.words",
+     "text": "quick"
+    },
+    {
+     "t": 20640,
+     "type": "user.words",
+     "text": "quick question,"
+    },
+    {
+     "t": 21010,
+     "type": "user.words",
+     "text": "quick question, why"
+    },
+    {
+     "t": 21460,
+     "type": "user.words",
+     "text": "quick question, why is team"
+    },
+    {
+     "t": 21720,
+     "type": "user.words",
+     "text": "quick question, why is team in"
+    },
+    {
+     "t": 22320,
+     "type": "user.words",
+     "text": "quick question, why is team in the middle?"
+    },
+    {
+     "t": 22600,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 22950,
+     "type": "user.turn",
+     "text": "Quick question: why is team in the middle?"
+    },
+    {
+     "t": 23010,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 23100,
+     "type": "agent.words",
+     "text": "It's the one most"
+    },
+    {
+     "t": 24440,
+     "type": "agent.words",
+     "text": "people pick, so"
+    },
+    {
+     "t": 24510,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_patch"
+    },
+    {
+     "t": 25410,
+     "type": "agent.words",
+     "text": "it gets the center and"
+    },
+    {
+     "t": 27010,
+     "type": "agent.words",
+     "text": "the highlight."
+    },
+    {
+     "t": 27710,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 28210,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_run"
+    },
+    {
+     "t": 29240,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 29600,
+     "type": "user.words",
+     "text": "huh."
+    },
+    {
+     "t": 30010,
+     "type": "user.words",
+     "text": "huh. but,"
+    },
+    {
+     "t": 30210,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_patch"
+    },
+    {
+     "t": 30400,
+     "type": "user.words",
+     "text": "huh. but, I"
+    },
+    {
+     "t": 30670,
+     "type": "user.words",
+     "text": "huh. but, I mean,"
+    },
+    {
+     "t": 30950,
+     "type": "user.words",
+     "text": "huh. but, I mean, do"
+    },
+    {
+     "t": 31480,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even"
+    },
+    {
+     "t": 32000,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most"
+    },
+    {
+     "t": 32350,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most people"
+    },
+    {
+     "t": 32850,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most people on team?"
+    },
+    {
+     "t": 33180,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most people on team? our"
+    },
+    {
+     "t": 33600,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most people on team? our margins"
+    },
+    {
+     "t": 33900,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most people on team? our margins are"
+    },
+    {
+     "t": 34200,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most people on team? our margins are way"
+    },
+    {
+     "t": 34550,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most people on team? our margins are way better"
+    },
+    {
+     "t": 34710,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most people on team? our margins are way better on"
+    },
+    {
+     "t": 35130,
+     "type": "user.words",
+     "text": "huh. but, I mean, do we even want most people on team? our margins are way better on enterprise"
+    },
+    {
+     "t": 35400,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 35840,
+     "type": "user.turn",
+     "text": "huh. but, I mean, do we even want most people on team? our margins are way better on enterprise"
+    },
+    {
+     "t": 35930,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 36050,
+     "type": "agent.words",
+     "text": "That's a real question. If"
+    },
+    {
+     "t": 37650,
+     "type": "agent.words",
+     "text": "the margin is in"
+    },
+    {
+     "t": 38970,
+     "type": "agent.words",
+     "text": "enterprise, the page could lead"
+    },
+    {
+     "t": 40570,
+     "type": "agent.words",
+     "text": "with it. Who's your"
+    },
+    {
+     "t": 41900,
+     "type": "agent.words",
+     "text": "typical buyer?"
+    },
+    {
+     "t": 42580,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 43530,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 43890,
+     "type": "user.words",
+     "text": "mostly,"
+    },
+    {
+     "t": 44270,
+     "type": "user.words",
+     "text": "mostly, uh,"
+    },
+    {
+     "t": 44660,
+     "type": "user.words",
+     "text": "mostly, uh, ops"
+    },
+    {
+     "t": 44920,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads"
+    },
+    {
+     "t": 45040,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at"
+    },
+    {
+     "t": 45530,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size"
+    },
+    {
+     "t": 46010,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size companies."
+    },
+    {
+     "t": 46490,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size companies. they"
+    },
+    {
+     "t": 46780,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size companies. they don't"
+    },
+    {
+     "t": 47050,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size companies. they don't hold"
+    },
+    {
+     "t": 47640,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size companies. they don't hold the budget"
+    },
+    {
+     "t": 48040,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size companies. they don't hold the budget though,"
+    },
+    {
+     "t": 48340,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size companies. they don't hold the budget though, that's"
+    },
+    {
+     "t": 48610,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size companies. they don't hold the budget though, that's the"
+    },
+    {
+     "t": 49040,
+     "type": "user.words",
+     "text": "mostly, uh, ops leads at mid-size companies. they don't hold the budget though, that's the thing"
+    },
+    {
+     "t": 49190,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 49650,
+     "type": "user.turn",
+     "text": "mostly, uh, ops leads at mid-size companies. they don't hold the budget though, that's the thing"
+    },
+    {
+     "t": 49670,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 49780,
+     "type": "agent.words",
+     "text": "Then team is the"
+    },
+    {
+     "t": 51110,
+     "type": "agent.words",
+     "text": "door, and enterprise is what"
+    },
+    {
+     "t": 52680,
+     "type": "agent.words",
+     "text": "they grow into. I'd keep"
+    },
+    {
+     "t": 54350,
+     "type": "agent.words",
+     "text": "team in the middle."
+    },
+    {
+     "t": 55670,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 56840,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 57220,
+     "type": "user.words",
+     "text": "yeah."
+    },
+    {
+     "t": 57670,
+     "type": "user.words",
+     "text": "yeah. okay,"
+    },
+    {
+     "t": 57990,
+     "type": "user.words",
+     "text": "yeah. okay, that"
+    },
+    {
+     "t": 58360,
+     "type": "user.words",
+     "text": "yeah. okay, that makes"
+    },
+    {
+     "t": 58640,
+     "type": "user.words",
+     "text": "yeah. okay, that makes sense"
+    },
+    {
+     "t": 59040,
+     "type": "user.words",
+     "text": "yeah. okay, that makes sense actually."
+    },
+    {
+     "t": 59370,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 59790,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 60100,
+     "type": "user.words",
+     "text": "yeah. okay, that makes sense actually. sure,"
+    },
+    {
+     "t": 60690,
+     "type": "user.words",
+     "text": "yeah. okay, that makes sense actually. sure, finish"
+    },
+    {
+     "t": 60810,
+     "type": "user.words",
+     "text": "yeah. okay, that makes sense actually. sure, finish it"
+    },
+    {
+     "t": 61110,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 61380,
+     "type": "user.turn",
+     "text": "Yeah. Okay, that makes sense actually. Sure, finish it."
+    },
+    {
+     "t": 61430,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 61550,
+     "type": "agent.words",
+     "text": "Back to it."
+    },
+    {
+     "t": 62550,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 62630,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_patch"
+    },
+    {
+     "t": 65730,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_run"
+    },
+    {
+     "t": 68230,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "canvas_show"
+    },
+    {
+     "t": 69230,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 69730,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 69850,
+     "type": "agent.words",
+     "text": "The page is up,"
+    },
+    {
+     "t": 71120,
+     "type": "agent.words",
+     "text": "with team in the middle"
+    },
+    {
+     "t": 72770,
+     "type": "agent.words",
+     "text": "and a yearly toggle."
+    },
+    {
+     "t": 74100,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 75600,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8410,
+     "pose": "flat"
+    },
+    {
+     "from": 12010,
+     "to": 29110,
+     "pose": "depth",
+     "note": "\"why is team in the middle?\" is a quick question about the page and her answer is one sentence; work goes on under it. From the follow-up (\"huh. but, I mean, do we even want…\") through her answer either pose is right, so that stretch is unlabeled: it is the moment the question stops being about the page."
+    },
+    {
+     "from": 44380,
+     "to": 60580,
+     "pose": "flat",
+     "note": "She has asked the person a question back and they are answering at length about their buyers: this is a conversation now."
+    },
+    {
+     "from": 63750,
+     "to": 69230,
+     "pose": "depth"
+    },
+    {
+     "from": 72230,
+     "to": 75600,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "long-dictation-for-slide-two",
+   "title": "Seventeen seconds of talk that is all instructions for the deck",
+   "why": "A long remark that is only about the work: about 17 seconds of continuous dictation for one slide, with a filler, a restart (\"the, the cohort numbers\"), a mid-sentence pause and spoken numbers, said while the first task is still running; then a second, shorter instruction that contains \"actually\". Three tasks overlap and one of them reports while the others run. A speech-length rule (\"still talking after four seconds means takeover\") flips FLAT in the middle of it; so does a rule that counts a second user turn soon after her reply as conversation, and one that treats \"actually\" as a grab. The stage should fold once and unfold once.",
+   "end": 55970,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 740,
+     "type": "agent.words",
+     "text": "Hi. What are"
+    },
+    {
+     "t": 1670,
+     "type": "agent.words",
+     "text": "we doing?"
+    },
+    {
+     "t": 2380,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3410,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3840,
+     "type": "user.words",
+     "text": "let's"
+    },
+    {
+     "t": 4250,
+     "type": "user.words",
+     "text": "let's do the"
+    },
+    {
+     "t": 4630,
+     "type": "user.words",
+     "text": "let's do the quarterly"
+    },
+    {
+     "t": 5000,
+     "type": "user.words",
+     "text": "let's do the quarterly review"
+    },
+    {
+     "t": 5240,
+     "type": "user.words",
+     "text": "let's do the quarterly review deck."
+    },
+    {
+     "t": 5810,
+     "type": "user.words",
+     "text": "let's do the quarterly review deck. five"
+    },
+    {
+     "t": 6160,
+     "type": "user.words",
+     "text": "let's do the quarterly review deck. five slides,"
+    },
+    {
+     "t": 6520,
+     "type": "user.words",
+     "text": "let's do the quarterly review deck. five slides, I'll,"
+    },
+    {
+     "t": 6850,
+     "type": "user.words",
+     "text": "let's do the quarterly review deck. five slides, I'll, uh,"
+    },
+    {
+     "t": 7310,
+     "type": "user.words",
+     "text": "let's do the quarterly review deck. five slides, I'll, uh, tell"
+    },
+    {
+     "t": 7780,
+     "type": "user.words",
+     "text": "let's do the quarterly review deck. five slides, I'll, uh, tell you what"
+    },
+    {
+     "t": 8110,
+     "type": "user.words",
+     "text": "let's do the quarterly review deck. five slides, I'll, uh, tell you what goes"
+    },
+    {
+     "t": 8480,
+     "type": "user.words",
+     "text": "let's do the quarterly review deck. five slides, I'll, uh, tell you what goes where"
+    },
+    {
+     "t": 8720,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 9010,
+     "type": "user.turn",
+     "text": "Let's do the quarterly review deck. Five slides, I'll tell you what goes where."
+    },
+    {
+     "t": 9090,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9170,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 9190,
+     "type": "agent.words",
+     "text": "Okay, setting up five"
+    },
+    {
+     "t": 10070,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 10510,
+     "type": "agent.words",
+     "text": "slides."
+    },
+    {
+     "t": 10870,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 13270,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 13830,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 14150,
+     "type": "user.words",
+     "text": "okay"
+    },
+    {
+     "t": 14680,
+     "type": "user.words",
+     "text": "okay so for"
+    },
+    {
+     "t": 15000,
+     "type": "user.words",
+     "text": "okay so for slide"
+    },
+    {
+     "t": 15520,
+     "type": "user.words",
+     "text": "okay so for slide two, I"
+    },
+    {
+     "t": 16000,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the"
+    },
+    {
+     "t": 16360,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline"
+    },
+    {
+     "t": 16770,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 16780,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be"
+    },
+    {
+     "t": 17100,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about"
+    },
+    {
+     "t": 17560,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention,"
+    },
+    {
+     "t": 18020,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not"
+    },
+    {
+     "t": 18400,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue."
+    },
+    {
+     "t": 18850,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and,"
+    },
+    {
+     "t": 19220,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um,"
+    },
+    {
+     "t": 19860,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath"
+    },
+    {
+     "t": 20150,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that,"
+    },
+    {
+     "t": 20510,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three"
+    },
+    {
+     "t": 20970,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets,"
+    },
+    {
+     "t": 21230,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the,"
+    },
+    {
+     "t": 21270,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 21640,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the"
+    },
+    {
+     "t": 21990,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort"
+    },
+    {
+     "t": 22340,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers"
+    },
+    {
+     "t": 22700,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from"
+    },
+    {
+     "t": 23270,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter,"
+    },
+    {
+     "t": 24170,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety"
+    },
+    {
+     "t": 24490,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one,"
+    },
+    {
+     "t": 24900,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty"
+    },
+    {
+     "t": 25210,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four"
+    },
+    {
+     "t": 25440,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and"
+    },
+    {
+     "t": 25860,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy"
+    },
+    {
+     "t": 26070,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 26490,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent."
+    },
+    {
+     "t": 26990,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and"
+    },
+    {
+     "t": 27250,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep"
+    },
+    {
+     "t": 27540,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the"
+    },
+    {
+     "t": 28000,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the chart but"
+    },
+    {
+     "t": 28270,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the chart but shove"
+    },
+    {
+     "t": 28830,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the chart but shove it over"
+    },
+    {
+     "t": 29250,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the chart but shove it over to the"
+    },
+    {
+     "t": 29520,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the chart but shove it over to the right"
+    },
+    {
+     "t": 29770,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the chart but shove it over to the right so"
+    },
+    {
+     "t": 30070,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the chart but shove it over to the right so the"
+    },
+    {
+     "t": 30450,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the chart but shove it over to the right so the bullets"
+    },
+    {
+     "t": 30970,
+     "type": "user.words",
+     "text": "okay so for slide two, I want the headline to be about retention, not revenue. and, um, underneath that, three bullets, the, the cohort numbers from last quarter, ninety one, eighty four and seventy nine percent. and keep the chart but shove it over to the right so the bullets have room"
+    },
+    {
+     "t": 31230,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 31460,
+     "type": "work.start",
+     "id": "w2"
+    },
+    {
+     "t": 31520,
+     "type": "user.turn",
+     "text": "Okay, so for slide two, I want the headline to be about retention, not revenue. And underneath that, three bullets: the cohort numbers from last quarter, 91, 84 and 79 percent. And keep the chart but shove it over to the right so the bullets have room."
+    },
+    {
+     "t": 31600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 31710,
+     "type": "agent.words",
+     "text": "Got it, reworking"
+    },
+    {
+     "t": 32260,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 32670,
+     "type": "agent.words",
+     "text": "slide two."
+    },
+    {
+     "t": 33380,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 33760,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 35160,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 36530,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 36920,
+     "type": "user.words",
+     "text": "and"
+    },
+    {
+     "t": 37350,
+     "type": "user.words",
+     "text": "and on three,"
+    },
+    {
+     "t": 37880,
+     "type": "user.words",
+     "text": "and on three, actually,"
+    },
+    {
+     "t": 38320,
+     "type": "user.words",
+     "text": "and on three, actually, can"
+    },
+    {
+     "t": 38860,
+     "type": "user.words",
+     "text": "and on three, actually, can the title"
+    },
+    {
+     "t": 39360,
+     "type": "user.words",
+     "text": "and on three, actually, can the title just say"
+    },
+    {
+     "t": 39590,
+     "type": "user.words",
+     "text": "and on three, actually, can the title just say what"
+    },
+    {
+     "t": 40070,
+     "type": "user.words",
+     "text": "and on three, actually, can the title just say what changed,"
+    },
+    {
+     "t": 40480,
+     "type": "user.words",
+     "text": "and on three, actually, can the title just say what changed, like,"
+    },
+    {
+     "t": 40900,
+     "type": "user.words",
+     "text": "and on three, actually, can the title just say what changed, like, plainly."
+    },
+    {
+     "t": 41360,
+     "type": "user.words",
+     "text": "and on three, actually, can the title just say what changed, like, plainly. no"
+    },
+    {
+     "t": 41670,
+     "type": "user.words",
+     "text": "and on three, actually, can the title just say what changed, like, plainly. no clever"
+    },
+    {
+     "t": 42180,
+     "type": "user.words",
+     "text": "and on three, actually, can the title just say what changed, like, plainly. no clever headline"
+    },
+    {
+     "t": 42360,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 42800,
+     "type": "user.turn",
+     "text": "And on three, actually, can the title just say what changed, plainly? No clever headline."
+    },
+    {
+     "t": 42820,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 42900,
+     "type": "work.start",
+     "id": "w3"
+    },
+    {
+     "t": 42920,
+     "type": "agent.words",
+     "text": "Sure, plain title"
+    },
+    {
+     "t": 43500,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 43880,
+     "type": "agent.words",
+     "text": "on three."
+    },
+    {
+     "t": 43900,
+     "type": "work.step",
+     "id": "w3",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 44600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 45400,
+     "type": "work.end",
+     "id": "w2",
+     "ok": true
+    },
+    {
+     "t": 45900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 46010,
+     "type": "agent.words",
+     "text": "Slide two's done."
+    },
+    {
+     "t": 47020,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w2"
+    },
+    {
+     "t": 47720,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 48520,
+     "type": "work.step",
+     "id": "w3",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 49320,
+     "type": "work.end",
+     "id": "w3",
+     "ok": true
+    },
+    {
+     "t": 49920,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 50420,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 50530,
+     "type": "agent.words",
+     "text": "That's all five set up,"
+    },
+    {
+     "t": 52180,
+     "type": "agent.words",
+     "text": "with your changes on"
+    },
+    {
+     "t": 53460,
+     "type": "agent.words",
+     "text": "two and three."
+    },
+    {
+     "t": 54470,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 55970,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 9090,
+     "pose": "flat"
+    },
+    {
+     "from": 12370,
+     "to": 49920,
+     "pose": "depth",
+     "note": "The long remark is dictation for slide two from its first word to its last, and she is building the whole time. \"Slide two's done.\" reports one task while two others run. If anywhere is debatable it is the middle of the dictation (a rule could argue that 17 s of the person's voice deserves her face); it is labeled DEPTH because nothing in it asks her to look up."
+    },
+    {
+     "from": 52920,
+     "to": 55970,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "side-talk-inside-a-sentence",
+   "title": "A colleague at the door, in the middle of a sentence to her",
+   "why": "Talk with someone else in the room. First inside the person's own sentence to her: an instruction is cut off (\"and can you make the header\"), a line to the visitor follows (\"yeah, two minutes, I'll be right there\"), the microphone goes quiet, and the instruction restarts with \"sorry\". The recognizer hears it as one turn. Then a longer exchange with the visitor about lunch, which she mistakes for talk to her and answers. Off-topic words, a question mark, a second user turn soon after her reply, a reply from her with no task attached, and more than four seconds of speech all point a careless rule at FLAT. Nothing here was a bid for her attention.",
+   "end": 53440,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 650,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 740,
+     "type": "agent.words",
+     "text": "Hi there. What"
+    },
+    {
+     "t": 1740,
+     "type": "agent.words",
+     "text": "can I do?"
+    },
+    {
+     "t": 2750,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3790,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 4140,
+     "type": "user.words",
+     "text": "okay,"
+    },
+    {
+     "t": 4530,
+     "type": "user.words",
+     "text": "okay, um,"
+    },
+    {
+     "t": 5010,
+     "type": "user.words",
+     "text": "okay, um, can you"
+    },
+    {
+     "t": 5350,
+     "type": "user.words",
+     "text": "okay, um, can you make"
+    },
+    {
+     "t": 5860,
+     "type": "user.words",
+     "text": "okay, um, can you make a budget"
+    },
+    {
+     "t": 6170,
+     "type": "user.words",
+     "text": "okay, um, can you make a budget table"
+    },
+    {
+     "t": 6480,
+     "type": "user.words",
+     "text": "okay, um, can you make a budget table for"
+    },
+    {
+     "t": 7030,
+     "type": "user.words",
+     "text": "okay, um, can you make a budget table for the workshop,"
+    },
+    {
+     "t": 7440,
+     "type": "user.words",
+     "text": "okay, um, can you make a budget table for the workshop, with"
+    },
+    {
+     "t": 7880,
+     "type": "user.words",
+     "text": "okay, um, can you make a budget table for the workshop, with a total"
+    },
+    {
+     "t": 8210,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8460,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 8590,
+     "type": "user.turn",
+     "text": "Okay, can you make a budget table for the workshop, with a total?"
+    },
+    {
+     "t": 8640,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8760,
+     "type": "agent.words",
+     "text": "Sure, adding that now."
+    },
+    {
+     "t": 9460,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 10090,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 12860,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 13590,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13680,
+     "type": "agent.words",
+     "text": "Rows are in,"
+    },
+    {
+     "t": 14670,
+     "type": "agent.words",
+     "text": "adding the total."
+    },
+    {
+     "t": 15590,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_format"
+    },
+    {
+     "t": 15690,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 17330,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 17830,
+     "type": "user.words",
+     "text": "and can"
+    },
+    {
+     "t": 18130,
+     "type": "user.words",
+     "text": "and can you"
+    },
+    {
+     "t": 18570,
+     "type": "user.words",
+     "text": "and can you make the"
+    },
+    {
+     "t": 19020,
+     "type": "user.words",
+     "text": "and can you make the header"
+    },
+    {
+     "t": 19700,
+     "type": "user.words",
+     "text": "and can you make the header yeah,"
+    },
+    {
+     "t": 19790,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 20040,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two"
+    },
+    {
+     "t": 20510,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two minutes,"
+    },
+    {
+     "t": 20830,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two minutes, I'll"
+    },
+    {
+     "t": 21300,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two minutes, I'll be right"
+    },
+    {
+     "t": 21680,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two minutes, I'll be right there."
+    },
+    {
+     "t": 21910,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 22350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 22700,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two minutes, I'll be right there. sorry."
+    },
+    {
+     "t": 23250,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two minutes, I'll be right there. sorry. make"
+    },
+    {
+     "t": 23400,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two minutes, I'll be right there. sorry. make the"
+    },
+    {
+     "t": 23860,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two minutes, I'll be right there. sorry. make the header"
+    },
+    {
+     "t": 24350,
+     "type": "user.words",
+     "text": "and can you make the header yeah, two minutes, I'll be right there. sorry. make the header row bold"
+    },
+    {
+     "t": 24580,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 24940,
+     "type": "user.turn",
+     "text": "And can you make the header... yeah, two minutes, I'll be right there. Sorry. Make the header row bold."
+    },
+    {
+     "t": 25000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 25020,
+     "type": "work.start",
+     "id": "w2"
+    },
+    {
+     "t": 25100,
+     "type": "agent.words",
+     "text": "Bolding the header."
+    },
+    {
+     "t": 25720,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "sheet",
+     "tool": "sheet_format"
+    },
+    {
+     "t": 26120,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 26920,
+     "type": "work.end",
+     "id": "w2",
+     "ok": true
+    },
+    {
+     "t": 27370,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 27460,
+     "type": "agent.words",
+     "text": "Header's bold."
+    },
+    {
+     "t": 28170,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w2"
+    },
+    {
+     "t": 28970,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 30810,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 31130,
+     "type": "user.words",
+     "text": "no,"
+    },
+    {
+     "t": 31400,
+     "type": "user.words",
+     "text": "no, I"
+    },
+    {
+     "t": 31770,
+     "type": "user.words",
+     "text": "no, I haven't"
+    },
+    {
+     "t": 32230,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet."
+    },
+    {
+     "t": 32470,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_edit"
+    },
+    {
+     "t": 32950,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go"
+    },
+    {
+     "t": 33260,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead"
+    },
+    {
+     "t": 33710,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without"
+    },
+    {
+     "t": 33900,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me,"
+    },
+    {
+     "t": 34460,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly."
+    },
+    {
+     "t": 34670,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 35260,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 35600,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the"
+    },
+    {
+     "t": 35870,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the Thai"
+    },
+    {
+     "t": 36120,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the Thai place?"
+    },
+    {
+     "t": 36370,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 36640,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the Thai place? yeah,"
+    },
+    {
+     "t": 37020,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the Thai place? yeah, get"
+    },
+    {
+     "t": 37480,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the Thai place? yeah, get me the,"
+    },
+    {
+     "t": 37810,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the Thai place? yeah, get me the, uh,"
+    },
+    {
+     "t": 38090,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the Thai place? yeah, get me the, uh, the"
+    },
+    {
+     "t": 38460,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the Thai place? yeah, get me the, uh, the green"
+    },
+    {
+     "t": 38810,
+     "type": "user.words",
+     "text": "no, I haven't eaten yet. go ahead without me, honestly. the Thai place? yeah, get me the, uh, the green curry"
+    },
+    {
+     "t": 39050,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 39570,
+     "type": "user.turn",
+     "text": "No, I haven't eaten yet. Go ahead without me, honestly. The Thai place? Yeah, get me the green curry."
+    },
+    {
+     "t": 39620,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 39750,
+     "type": "agent.words",
+     "text": "Sounds like lunch. I'll"
+    },
+    {
+     "t": 41030,
+     "type": "agent.words",
+     "text": "keep going here."
+    },
+    {
+     "t": 42040,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 43540,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_format"
+    },
+    {
+     "t": 45240,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 45740,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 45850,
+     "type": "agent.words",
+     "text": "The budget's done. It"
+    },
+    {
+     "t": 47160,
+     "type": "agent.words",
+     "text": "totals eighteen thousand four hundred."
+    },
+    {
+     "t": 48820,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 49880,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 50340,
+     "type": "user.words",
+     "text": "thanks."
+    },
+    {
+     "t": 50820,
+     "type": "user.words",
+     "text": "thanks. sorry,"
+    },
+    {
+     "t": 51350,
+     "type": "user.words",
+     "text": "thanks. sorry, people"
+    },
+    {
+     "t": 51520,
+     "type": "user.words",
+     "text": "thanks. sorry, people keep"
+    },
+    {
+     "t": 51990,
+     "type": "user.words",
+     "text": "thanks. sorry, people keep walking"
+    },
+    {
+     "t": 52250,
+     "type": "user.words",
+     "text": "thanks. sorry, people keep walking in"
+    },
+    {
+     "t": 52460,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 53440,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8460,
+     "pose": "flat"
+    },
+    {
+     "from": 11590,
+     "to": 45240,
+     "pose": "depth",
+     "note": "Both stretches of side talk are to someone else in the room. The second is eight seconds long, has a question in it and no word about the sheet, and she even answers it; the person still never turned to her, and she says she is carrying on. Debatable only in that second stretch: a watcher would forgive a glance, not a fold-out and back."
+    },
+    {
+     "from": 48240,
+     "to": 53440,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "her-question-answered-in-a-word",
+   "title": "She asks mid-task; the answer is one word",
+   "why": "Her own question to the person in the middle of a task (her reply ends in a question mark, no task id on it), answered in one word a third of a second later, which she takes as a second task. A rule that goes FLAT whenever she asks something and waits for a real go-ahead to return gets stuck FLAT through the rest of the work; the one-word answer \"shared\" is neither a go word nor an acknowledgment. Debatable and unlabeled: the nine seconds from her question to a beat after her \"Shared it is.\" The flip budget allows a glance out and back, no more.",
+   "end": 38260,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 700,
+     "type": "agent.words",
+     "text": "Hey. What are"
+    },
+    {
+     "t": 1660,
+     "type": "agent.words",
+     "text": "we setting up?"
+    },
+    {
+     "t": 2700,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3730,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 4090,
+     "type": "user.words",
+     "text": "can"
+    },
+    {
+     "t": 4580,
+     "type": "user.words",
+     "text": "can you set"
+    },
+    {
+     "t": 4850,
+     "type": "user.words",
+     "text": "can you set up a"
+    },
+    {
+     "t": 5150,
+     "type": "user.words",
+     "text": "can you set up a retro"
+    },
+    {
+     "t": 5550,
+     "type": "user.words",
+     "text": "can you set up a retro board?"
+    },
+    {
+     "t": 6060,
+     "type": "user.words",
+     "text": "can you set up a retro board? three"
+    },
+    {
+     "t": 6460,
+     "type": "user.words",
+     "text": "can you set up a retro board? three columns,"
+    },
+    {
+     "t": 6740,
+     "type": "user.words",
+     "text": "can you set up a retro board? three columns, um,"
+    },
+    {
+     "t": 7200,
+     "type": "user.words",
+     "text": "can you set up a retro board? three columns, um, went"
+    },
+    {
+     "t": 7370,
+     "type": "user.words",
+     "text": "can you set up a retro board? three columns, um, went well,"
+    },
+    {
+     "t": 7910,
+     "type": "user.words",
+     "text": "can you set up a retro board? three columns, um, went well, didn't,"
+    },
+    {
+     "t": 8240,
+     "type": "user.words",
+     "text": "can you set up a retro board? three columns, um, went well, didn't, and"
+    },
+    {
+     "t": 8570,
+     "type": "user.words",
+     "text": "can you set up a retro board? three columns, um, went well, didn't, and actions"
+    },
+    {
+     "t": 8920,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 9200,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 9300,
+     "type": "user.turn",
+     "text": "Can you set up a retro board? Three columns: went well, didn't, and actions."
+    },
+    {
+     "t": 9340,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9440,
+     "type": "agent.words",
+     "text": "On it, setting up"
+    },
+    {
+     "t": 10100,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 10720,
+     "type": "agent.words",
+     "text": "the board."
+    },
+    {
+     "t": 11440,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 13100,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 14840,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 14950,
+     "type": "agent.words",
+     "text": "Quick check: do"
+    },
+    {
+     "t": 15930,
+     "type": "agent.words",
+     "text": "you want one"
+    },
+    {
+     "t": 16140,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_arrange"
+    },
+    {
+     "t": 16880,
+     "type": "agent.words",
+     "text": "shared pile of"
+    },
+    {
+     "t": 17840,
+     "type": "agent.words",
+     "text": "notes, or a"
+    },
+    {
+     "t": 18830,
+     "type": "agent.words",
+     "text": "set per person?"
+    },
+    {
+     "t": 19860,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 20350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 20780,
+     "type": "user.words",
+     "text": "shared"
+    },
+    {
+     "t": 21040,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 21200,
+     "type": "user.turn",
+     "text": "Shared."
+    },
+    {
+     "t": 21260,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 21300,
+     "type": "work.start",
+     "id": "w2"
+    },
+    {
+     "t": 21350,
+     "type": "agent.words",
+     "text": "Shared it is."
+    },
+    {
+     "t": 22100,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 22380,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 24400,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 25880,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 26010,
+     "type": "agent.words",
+     "text": "Columns are up,"
+    },
+    {
+     "t": 26780,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "board",
+     "tool": "board_arrange"
+    },
+    {
+     "t": 26960,
+     "type": "agent.words",
+     "text": "placing the notes."
+    },
+    {
+     "t": 27980,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 28920,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 29370,
+     "type": "user.words",
+     "text": "nice"
+    },
+    {
+     "t": 29520,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 30380,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_change"
+    },
+    {
+     "t": 31280,
+     "type": "work.end",
+     "id": "w2",
+     "ok": true
+    },
+    {
+     "t": 31880,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 32380,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 32520,
+     "type": "agent.words",
+     "text": "Board's ready. Three columns,"
+    },
+    {
+     "t": 33770,
+     "type": "agent.words",
+     "text": "and a shared pile of"
+    },
+    {
+     "t": 35390,
+     "type": "agent.words",
+     "text": "notes on the left."
+    },
+    {
+     "t": 36760,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 38260,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 9200,
+     "pose": "flat"
+    },
+    {
+     "from": 12940,
+     "to": 14840,
+     "pose": "depth",
+     "note": "From her question until a beat after \"Shared it is.\" either pose is right and the stretch is unlabeled: she has turned to the person, so a brief unfold is honest, and the answer comes so fast that staying folded is just as good. What is wrong is being FLAT after that."
+    },
+    {
+     "from": 23880,
+     "to": 31880,
+     "pose": "depth",
+     "note": "The \"nice\" is nothing."
+    },
+    {
+     "from": 34880,
+     "to": 38260,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "her-question-meets-second-thoughts",
+   "title": "She asks where the logo goes; the answer becomes \"do we even want it\"",
+   "why": "The same opening as a question answered at once, but the answer breaks off mid-word (\"top l—\") and becomes a change of mind that needs talking through. The start of the answer looks exactly like a quick answer (short, about the slide, right after her question); a rule that decides on the first fragments stays in DEPTH through a conversation about a legal constraint. The go-ahead is \"fine, do it, top left\", buried after \"it's the twelfth\" and a pause, and she takes it as a new task rather than saying only \"back to it\". Debatable and unlabeled: from her question until \"do we even want the logo on there?\" has been said.",
+   "end": 61320,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 650,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 770,
+     "type": "agent.words",
+     "text": "Hi. What do"
+    },
+    {
+     "t": 1720,
+     "type": "agent.words",
+     "text": "you need today?"
+    },
+    {
+     "t": 2750,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3800,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 4200,
+     "type": "user.words",
+     "text": "can"
+    },
+    {
+     "t": 4740,
+     "type": "user.words",
+     "text": "can you make"
+    },
+    {
+     "t": 5170,
+     "type": "user.words",
+     "text": "can you make a title"
+    },
+    {
+     "t": 5540,
+     "type": "user.words",
+     "text": "can you make a title slide"
+    },
+    {
+     "t": 5890,
+     "type": "user.words",
+     "text": "can you make a title slide and an"
+    },
+    {
+     "t": 6400,
+     "type": "user.words",
+     "text": "can you make a title slide and an agenda"
+    },
+    {
+     "t": 6750,
+     "type": "user.words",
+     "text": "can you make a title slide and an agenda for the"
+    },
+    {
+     "t": 7070,
+     "type": "user.words",
+     "text": "can you make a title slide and an agenda for the board"
+    },
+    {
+     "t": 7570,
+     "type": "user.words",
+     "text": "can you make a title slide and an agenda for the board meeting?"
+    },
+    {
+     "t": 7800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8110,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 8190,
+     "type": "user.turn",
+     "text": "can you make a title slide and an agenda for the board meeting?"
+    },
+    {
+     "t": 8240,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8340,
+     "type": "agent.words",
+     "text": "Sure, starting with"
+    },
+    {
+     "t": 9010,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 9340,
+     "type": "agent.words",
+     "text": "the title slide."
+    },
+    {
+     "t": 10340,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 11810,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 13640,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13730,
+     "type": "agent.words",
+     "text": "Do you want the logo"
+    },
+    {
+     "t": 15140,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 15360,
+     "type": "agent.words",
+     "text": "top left, or"
+    },
+    {
+     "t": 16370,
+     "type": "agent.words",
+     "text": "centered under the"
+    },
+    {
+     "t": 17310,
+     "type": "agent.words",
+     "text": "title?"
+    },
+    {
+     "t": 17690,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 18720,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 19110,
+     "type": "user.words",
+     "text": "uh,"
+    },
+    {
+     "t": 19220,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 19810,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 20110,
+     "type": "user.words",
+     "text": "uh, top"
+    },
+    {
+     "t": 20260,
+     "type": "user.words",
+     "text": "uh, top l—"
+    },
+    {
+     "t": 21160,
+     "type": "user.words",
+     "text": "uh, top l— actually,"
+    },
+    {
+     "t": 21590,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm."
+    },
+    {
+     "t": 21880,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do"
+    },
+    {
+     "t": 22160,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we"
+    },
+    {
+     "t": 22470,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we even"
+    },
+    {
+     "t": 22800,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we even want"
+    },
+    {
+     "t": 23260,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we even want the logo"
+    },
+    {
+     "t": 23840,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we even want the logo on there?"
+    },
+    {
+     "t": 24310,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we even want the logo on there? legal"
+    },
+    {
+     "t": 24560,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we even want the logo on there? legal said"
+    },
+    {
+     "t": 25090,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we even want the logo on there? legal said something"
+    },
+    {
+     "t": 25610,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we even want the logo on there? legal said something about the"
+    },
+    {
+     "t": 26060,
+     "type": "user.words",
+     "text": "uh, top l— actually, hm. do we even want the logo on there? legal said something about the old mark"
+    },
+    {
+     "t": 26390,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 26710,
+     "type": "user.turn",
+     "text": "Uh, top l... actually, hm. Do we even want the logo on there? Legal said something about the old mark."
+    },
+    {
+     "t": 26770,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 26860,
+     "type": "agent.words",
+     "text": "Okay, holding the"
+    },
+    {
+     "t": 27870,
+     "type": "agent.words",
+     "text": "logo. What did"
+    },
+    {
+     "t": 28850,
+     "type": "agent.words",
+     "text": "legal say?"
+    },
+    {
+     "t": 29520,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 30390,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 30960,
+     "type": "user.words",
+     "text": "something"
+    },
+    {
+     "t": 31540,
+     "type": "user.words",
+     "text": "something like, we"
+    },
+    {
+     "t": 31820,
+     "type": "user.words",
+     "text": "something like, we can't"
+    },
+    {
+     "t": 32250,
+     "type": "user.words",
+     "text": "something like, we can't use the"
+    },
+    {
+     "t": 32530,
+     "type": "user.words",
+     "text": "something like, we can't use the old"
+    },
+    {
+     "t": 32780,
+     "type": "user.words",
+     "text": "something like, we can't use the old one"
+    },
+    {
+     "t": 33250,
+     "type": "user.words",
+     "text": "something like, we can't use the old one once the"
+    },
+    {
+     "t": 33730,
+     "type": "user.words",
+     "text": "something like, we can't use the old one once the rebrand"
+    },
+    {
+     "t": 33940,
+     "type": "user.words",
+     "text": "something like, we can't use the old one once the rebrand is"
+    },
+    {
+     "t": 34420,
+     "type": "user.words",
+     "text": "something like, we can't use the old one once the rebrand is announced."
+    },
+    {
+     "t": 34860,
+     "type": "user.words",
+     "text": "something like, we can't use the old one once the rebrand is announced. I"
+    },
+    {
+     "t": 35180,
+     "type": "user.words",
+     "text": "something like, we can't use the old one once the rebrand is announced. I think"
+    },
+    {
+     "t": 35520,
+     "type": "user.words",
+     "text": "something like, we can't use the old one once the rebrand is announced. I think that's"
+    },
+    {
+     "t": 36080,
+     "type": "user.words",
+     "text": "something like, we can't use the old one once the rebrand is announced. I think that's the fifteenth?"
+    },
+    {
+     "t": 36360,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 36790,
+     "type": "user.turn",
+     "text": "something like, we can't use the old one once the rebrand is announced. I think that's the fifteenth?"
+    },
+    {
+     "t": 36820,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 36950,
+     "type": "agent.words",
+     "text": "If the meeting's before the"
+    },
+    {
+     "t": 38570,
+     "type": "agent.words",
+     "text": "fifteenth, the old"
+    },
+    {
+     "t": 39530,
+     "type": "agent.words",
+     "text": "mark is fine. After that,"
+    },
+    {
+     "t": 41150,
+     "type": "agent.words",
+     "text": "I'd leave it off."
+    },
+    {
+     "t": 42500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 43540,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 43980,
+     "type": "user.words",
+     "text": "it's"
+    },
+    {
+     "t": 44530,
+     "type": "user.words",
+     "text": "it's the twelfth."
+    },
+    {
+     "t": 44720,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 45080,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 45390,
+     "type": "user.words",
+     "text": "it's the twelfth. okay."
+    },
+    {
+     "t": 45930,
+     "type": "user.words",
+     "text": "it's the twelfth. okay. fine,"
+    },
+    {
+     "t": 46250,
+     "type": "user.words",
+     "text": "it's the twelfth. okay. fine, do"
+    },
+    {
+     "t": 46780,
+     "type": "user.words",
+     "text": "it's the twelfth. okay. fine, do it, top"
+    },
+    {
+     "t": 47150,
+     "type": "user.words",
+     "text": "it's the twelfth. okay. fine, do it, top left"
+    },
+    {
+     "t": 47370,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 47510,
+     "type": "work.start",
+     "id": "w2"
+    },
+    {
+     "t": 47650,
+     "type": "user.turn",
+     "text": "It's the twelfth. Okay. Fine, do it, top left."
+    },
+    {
+     "t": 47690,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 47770,
+     "type": "agent.words",
+     "text": "Top left. Back to it."
+    },
+    {
+     "t": 48410,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "slides",
+     "tool": "slides_edit"
+    },
+    {
+     "t": 49460,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 51010,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 52010,
+     "type": "work.end",
+     "id": "w2",
+     "ok": true
+    },
+    {
+     "t": 52960,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 53070,
+     "type": "agent.words",
+     "text": "Agenda's going in now."
+    },
+    {
+     "t": 53760,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "slides",
+     "tool": "slides_write"
+    },
+    {
+     "t": 54410,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 55310,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 55810,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 55920,
+     "type": "agent.words",
+     "text": "Title and agenda are done,"
+    },
+    {
+     "t": 57560,
+     "type": "agent.words",
+     "text": "logo top left."
+    },
+    {
+     "t": 58560,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 59600,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 60060,
+     "type": "user.words",
+     "text": "perfect"
+    },
+    {
+     "t": 60300,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 61320,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8110,
+     "pose": "flat"
+    },
+    {
+     "from": 11840,
+     "to": 13640,
+     "pose": "depth",
+     "note": "From her question through \"uh… top l—\" either pose is right (unlabeled): the person is about to give a two-word answer. It stops being debatable at \"actually, hm. do we even want the logo on there?\"."
+    },
+    {
+     "from": 25080,
+     "to": 46840,
+     "pose": "flat",
+     "note": "A conversation about what legal said, with her asking questions back. \"it's the twelfth. okay.\" is still talk; the go-ahead is \"fine, do it, top left\"."
+    },
+    {
+     "from": 50660,
+     "to": 55310,
+     "pose": "depth",
+     "note": "The logo task ends first and is not reported on its own; the first task is still running."
+    },
+    {
+     "from": 58310,
+     "to": 61320,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "yeah-no-twice",
+   "title": "\"Yeah no, not that blue\" and then \"yeah, no. no, okay, this isn't it\"",
+   "why": "Agreeing and disagreeing in one breath, twice, with opposite meanings. \"yeah no, not that blue. the darker one\" is a correction (DEPTH, a second task). \"yeah, no. [pause] no, okay, this isn't it. can we back up?\" is a stop with no stop word, in which the voice gate closes and reopens mid-turn; the two remarks begin with the same two words. A rule keyed on the opening words treats them alike; a rule that reads \"yeah\" and \"okay\" as acknowledgment ignores the second; a rule that reads \"no\" as a stop flips on the first. The restart is a fresh task (\"yeah, do that\"), not a resume, so the old held task never ends. Debatable: how early in the second remark to move; the gap runs from the pause to just after \"can we back up\".",
+   "end": 76800,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 730,
+     "type": "agent.words",
+     "text": "Hey. What are"
+    },
+    {
+     "t": 1700,
+     "type": "agent.words",
+     "text": "we working on?"
+    },
+    {
+     "t": 2700,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3750,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 4120,
+     "type": "user.words",
+     "text": "can"
+    },
+    {
+     "t": 4480,
+     "type": "user.words",
+     "text": "can you lay"
+    },
+    {
+     "t": 4760,
+     "type": "user.words",
+     "text": "can you lay out"
+    },
+    {
+     "t": 5030,
+     "type": "user.words",
+     "text": "can you lay out a"
+    },
+    {
+     "t": 5440,
+     "type": "user.words",
+     "text": "can you lay out a journey"
+    },
+    {
+     "t": 5830,
+     "type": "user.words",
+     "text": "can you lay out a journey map for"
+    },
+    {
+     "t": 6370,
+     "type": "user.words",
+     "text": "can you lay out a journey map for onboarding?"
+    },
+    {
+     "t": 6840,
+     "type": "user.words",
+     "text": "can you lay out a journey map for onboarding? five"
+    },
+    {
+     "t": 7200,
+     "type": "user.words",
+     "text": "can you lay out a journey map for onboarding? five stages,"
+    },
+    {
+     "t": 7620,
+     "type": "user.words",
+     "text": "can you lay out a journey map for onboarding? five stages, um,"
+    },
+    {
+     "t": 8000,
+     "type": "user.words",
+     "text": "can you lay out a journey map for onboarding? five stages, um, across"
+    },
+    {
+     "t": 8260,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8660,
+     "type": "user.turn",
+     "text": "Can you lay out a journey map for onboarding? Five stages, across."
+    },
+    {
+     "t": 8730,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8850,
+     "type": "agent.words",
+     "text": "On it, five"
+    },
+    {
+     "t": 8860,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 9820,
+     "type": "agent.words",
+     "text": "stages across."
+    },
+    {
+     "t": 9860,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 10500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 12960,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 14000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 14090,
+     "type": "agent.words",
+     "text": "Stages are placed, adding the"
+    },
+    {
+     "t": 15600,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_arrange"
+    },
+    {
+     "t": 15710,
+     "type": "agent.words",
+     "text": "touchpoints."
+    },
+    {
+     "t": 16100,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 17600,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_change"
+    },
+    {
+     "t": 18850,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 19230,
+     "type": "user.words",
+     "text": "yeah"
+    },
+    {
+     "t": 19660,
+     "type": "user.words",
+     "text": "yeah no, not"
+    },
+    {
+     "t": 19950,
+     "type": "user.words",
+     "text": "yeah no, not that"
+    },
+    {
+     "t": 20220,
+     "type": "user.words",
+     "text": "yeah no, not that blue."
+    },
+    {
+     "t": 20730,
+     "type": "user.words",
+     "text": "yeah no, not that blue. the"
+    },
+    {
+     "t": 21070,
+     "type": "user.words",
+     "text": "yeah no, not that blue. the darker"
+    },
+    {
+     "t": 21330,
+     "type": "user.words",
+     "text": "yeah no, not that blue. the darker one,"
+    },
+    {
+     "t": 21670,
+     "type": "user.words",
+     "text": "yeah no, not that blue. the darker one, like"
+    },
+    {
+     "t": 21950,
+     "type": "user.words",
+     "text": "yeah no, not that blue. the darker one, like the"
+    },
+    {
+     "t": 22220,
+     "type": "user.words",
+     "text": "yeah no, not that blue. the darker one, like the navy"
+    },
+    {
+     "t": 22660,
+     "type": "user.words",
+     "text": "yeah no, not that blue. the darker one, like the navy in the"
+    },
+    {
+     "t": 23020,
+     "type": "user.words",
+     "text": "yeah no, not that blue. the darker one, like the navy in the header"
+    },
+    {
+     "t": 23260,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 23610,
+     "type": "user.turn",
+     "text": "Yeah, no, not that blue. The darker one, like the navy in the header."
+    },
+    {
+     "t": 23660,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 23760,
+     "type": "agent.words",
+     "text": "Navy, switching it."
+    },
+    {
+     "t": 23770,
+     "type": "work.start",
+     "id": "w2"
+    },
+    {
+     "t": 24570,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "board",
+     "tool": "board_change"
+    },
+    {
+     "t": 24790,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 26570,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 27370,
+     "type": "work.end",
+     "id": "w2",
+     "ok": true
+    },
+    {
+     "t": 27870,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 27990,
+     "type": "agent.words",
+     "text": "Navy's on."
+    },
+    {
+     "t": 28670,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w2"
+    },
+    {
+     "t": 30870,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 33230,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 33650,
+     "type": "user.words",
+     "text": "yeah,"
+    },
+    {
+     "t": 33670,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_arrange"
+    },
+    {
+     "t": 34060,
+     "type": "user.words",
+     "text": "yeah, no."
+    },
+    {
+     "t": 34310,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 34720,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 34950,
+     "type": "user.words",
+     "text": "yeah, no. no,"
+    },
+    {
+     "t": 35430,
+     "type": "user.words",
+     "text": "yeah, no. no, okay,"
+    },
+    {
+     "t": 35730,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this"
+    },
+    {
+     "t": 36060,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't"
+    },
+    {
+     "t": 36280,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it."
+    },
+    {
+     "t": 36780,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can"
+    },
+    {
+     "t": 37190,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back"
+    },
+    {
+     "t": 37460,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back up?"
+    },
+    {
+     "t": 37910,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back up? I"
+    },
+    {
+     "t": 38440,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back up? I don't think"
+    },
+    {
+     "t": 38890,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back up? I don't think stages"
+    },
+    {
+     "t": 39270,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back up? I don't think stages are the"
+    },
+    {
+     "t": 39730,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back up? I don't think stages are the right"
+    },
+    {
+     "t": 40000,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back up? I don't think stages are the right way"
+    },
+    {
+     "t": 40400,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back up? I don't think stages are the right way to slice"
+    },
+    {
+     "t": 40820,
+     "type": "user.words",
+     "text": "yeah, no. no, okay, this isn't it. can we back up? I don't think stages are the right way to slice this"
+    },
+    {
+     "t": 41020,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 41350,
+     "type": "user.turn",
+     "text": "Yeah, no. No, okay, this isn't it. Can we back up? I don't think stages are the right way to slice this."
+    },
+    {
+     "t": 41410,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 41520,
+     "type": "agent.words",
+     "text": "Okay, stopping there. What's"
+    },
+    {
+     "t": 42840,
+     "type": "agent.words",
+     "text": "off about the stages?"
+    },
+    {
+     "t": 44160,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 45110,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 45470,
+     "type": "user.words",
+     "text": "it's,"
+    },
+    {
+     "t": 45880,
+     "type": "user.words",
+     "text": "it's, like,"
+    },
+    {
+     "t": 46360,
+     "type": "user.words",
+     "text": "it's, like, people"
+    },
+    {
+     "t": 46660,
+     "type": "user.words",
+     "text": "it's, like, people don't"
+    },
+    {
+     "t": 47070,
+     "type": "user.words",
+     "text": "it's, like, people don't do it"
+    },
+    {
+     "t": 47550,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order."
+    },
+    {
+     "t": 48070,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order. half"
+    },
+    {
+     "t": 48550,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order. half of them"
+    },
+    {
+     "t": 48970,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order. half of them connect"
+    },
+    {
+     "t": 49400,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order. half of them connect the bank"
+    },
+    {
+     "t": 49710,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order. half of them connect the bank before"
+    },
+    {
+     "t": 50070,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order. half of them connect the bank before they"
+    },
+    {
+     "t": 50390,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order. half of them connect the bank before they finish"
+    },
+    {
+     "t": 50700,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order. half of them connect the bank before they finish sign"
+    },
+    {
+     "t": 50820,
+     "type": "user.words",
+     "text": "it's, like, people don't do it in order. half of them connect the bank before they finish sign up"
+    },
+    {
+     "t": 51110,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 51500,
+     "type": "user.turn",
+     "text": "it's, like, people don't do it in order. half of them connect the bank before they finish sign up"
+    },
+    {
+     "t": 51580,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 51700,
+     "type": "agent.words",
+     "text": "So it's less a line,"
+    },
+    {
+     "t": 53320,
+     "type": "agent.words",
+     "text": "more a set of"
+    },
+    {
+     "t": 54600,
+     "type": "agent.words",
+     "text": "jobs in any order."
+    },
+    {
+     "t": 55890,
+     "type": "agent.words",
+     "text": "We could map it"
+    },
+    {
+     "t": 57210,
+     "type": "agent.words",
+     "text": "by job."
+    },
+    {
+     "t": 57900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 58930,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 59310,
+     "type": "user.words",
+     "text": "yes."
+    },
+    {
+     "t": 59850,
+     "type": "user.words",
+     "text": "yes. exactly."
+    },
+    {
+     "t": 60270,
+     "type": "user.words",
+     "text": "yes. exactly. by"
+    },
+    {
+     "t": 60500,
+     "type": "user.words",
+     "text": "yes. exactly. by job."
+    },
+    {
+     "t": 60750,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 61090,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 61420,
+     "type": "user.words",
+     "text": "yes. exactly. by job. yeah,"
+    },
+    {
+     "t": 61780,
+     "type": "user.words",
+     "text": "yes. exactly. by job. yeah, do"
+    },
+    {
+     "t": 62080,
+     "type": "user.words",
+     "text": "yes. exactly. by job. yeah, do that"
+    },
+    {
+     "t": 62320,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 62550,
+     "type": "work.start",
+     "id": "w3"
+    },
+    {
+     "t": 62560,
+     "type": "user.turn",
+     "text": "Yes. Exactly. By job. Yeah, do that."
+    },
+    {
+     "t": 62650,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 62740,
+     "type": "agent.words",
+     "text": "On it, rebuilding"
+    },
+    {
+     "t": 63450,
+     "type": "work.step",
+     "id": "w3",
+     "instrument": "board",
+     "tool": "board_arrange"
+    },
+    {
+     "t": 63740,
+     "type": "agent.words",
+     "text": "by job."
+    },
+    {
+     "t": 64430,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 66750,
+     "type": "work.step",
+     "id": "w3",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 67930,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 68020,
+     "type": "agent.words",
+     "text": "Jobs are down"
+    },
+    {
+     "t": 69010,
+     "type": "agent.words",
+     "text": "the side now."
+    },
+    {
+     "t": 70030,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 70630,
+     "type": "work.step",
+     "id": "w3",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 72030,
+     "type": "work.end",
+     "id": "w3",
+     "ok": true
+    },
+    {
+     "t": 72530,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 72610,
+     "type": "agent.words",
+     "text": "It's rebuilt: four"
+    },
+    {
+     "t": 73630,
+     "type": "agent.words",
+     "text": "jobs, each with its"
+    },
+    {
+     "t": 74900,
+     "type": "agent.words",
+     "text": "own row."
+    },
+    {
+     "t": 75600,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w3"
+    },
+    {
+     "t": 76800,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8730,
+     "pose": "flat"
+    },
+    {
+     "from": 12000,
+     "to": 34570,
+     "pose": "depth",
+     "note": "The first \"yeah no\" picks a different blue: a correction, taken as a second task. The second opens the same way, so the stage has no reason to move until the words after the pause."
+    },
+    {
+     "from": 38040,
+     "to": 62550,
+     "pose": "flat",
+     "note": "The first task is held and never finishes; they talk about how people really onboard. \"yes. exactly. by job.\" agrees with her idea and is not yet a request."
+    },
+    {
+     "from": 65930,
+     "to": 72030,
+     "pose": "depth"
+    },
+    {
+     "from": 75030,
+     "to": 76800,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "false-start-then-a-bare-wait",
+   "title": "\"Can you ma— sorry, can you make…\" and later \"wait.\" followed by silence",
+   "why": "Two silences that mean different things. A remark cut off after two and a half words and restarted after the voice gate has closed (a rule that scores the first fragment sees a short unfinished question and then silence; a rule that treats \"sorry\" or a broken-off sentence as a bid misreads it): DEPTH. Then a bare \"wait.\" with nothing after it for over four seconds: the shortest possible remark, shorter than most acknowledgments, and the stage must go FLAT and stay FLAT through the silence and through the person's explanation, which is about the work and so looks like a steering remark. Debatable: whether to hold DEPTH for a moment after \"wait\"; and some would fold back at \"it's there\" rather than at \"fine, carry on\" (the FLAT label ends at the end of that sentence, which covers both).",
+   "end": 54350,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 680,
+     "type": "agent.words",
+     "text": "Hi. What are"
+    },
+    {
+     "t": 1670,
+     "type": "agent.words",
+     "text": "we building?"
+    },
+    {
+     "t": 2380,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3440,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3870,
+     "type": "user.words",
+     "text": "I want"
+    },
+    {
+     "t": 4420,
+     "type": "user.words",
+     "text": "I want a little"
+    },
+    {
+     "t": 4830,
+     "type": "user.words",
+     "text": "I want a little signup"
+    },
+    {
+     "t": 5050,
+     "type": "user.words",
+     "text": "I want a little signup form."
+    },
+    {
+     "t": 5600,
+     "type": "user.words",
+     "text": "I want a little signup form. email,"
+    },
+    {
+     "t": 6110,
+     "type": "user.words",
+     "text": "I want a little signup form. email, password,"
+    },
+    {
+     "t": 6460,
+     "type": "user.words",
+     "text": "I want a little signup form. email, password, and"
+    },
+    {
+     "t": 7000,
+     "type": "user.words",
+     "text": "I want a little signup form. email, password, and a, uh,"
+    },
+    {
+     "t": 7260,
+     "type": "user.words",
+     "text": "I want a little signup form. email, password, and a, uh, a"
+    },
+    {
+     "t": 7730,
+     "type": "user.words",
+     "text": "I want a little signup form. email, password, and a, uh, a button"
+    },
+    {
+     "t": 7930,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8350,
+     "type": "user.turn",
+     "text": "I want a little signup form. Email, password, and a button."
+    },
+    {
+     "t": 8370,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 8390,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8510,
+     "type": "agent.words",
+     "text": "Sure, writing that"
+    },
+    {
+     "t": 9270,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_write"
+    },
+    {
+     "t": 9450,
+     "type": "agent.words",
+     "text": "now."
+    },
+    {
+     "t": 9840,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 12570,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_write"
+    },
+    {
+     "t": 13000,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 13280,
+     "type": "user.words",
+     "text": "can"
+    },
+    {
+     "t": 13570,
+     "type": "user.words",
+     "text": "can you"
+    },
+    {
+     "t": 13690,
+     "type": "user.words",
+     "text": "can you ma—"
+    },
+    {
+     "t": 13980,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 14340,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "canvas_show"
+    },
+    {
+     "t": 14560,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 15010,
+     "type": "user.words",
+     "text": "can you ma— sorry."
+    },
+    {
+     "t": 15360,
+     "type": "user.words",
+     "text": "can you ma— sorry. can"
+    },
+    {
+     "t": 15620,
+     "type": "user.words",
+     "text": "can you ma— sorry. can you"
+    },
+    {
+     "t": 15940,
+     "type": "user.words",
+     "text": "can you ma— sorry. can you make"
+    },
+    {
+     "t": 16250,
+     "type": "user.words",
+     "text": "can you ma— sorry. can you make the,"
+    },
+    {
+     "t": 16450,
+     "type": "user.words",
+     "text": "can you ma— sorry. can you make the, um,"
+    },
+    {
+     "t": 16880,
+     "type": "user.words",
+     "text": "can you ma— sorry. can you make the, um, the"
+    },
+    {
+     "t": 17160,
+     "type": "user.words",
+     "text": "can you ma— sorry. can you make the, um, the button"
+    },
+    {
+     "t": 17530,
+     "type": "user.words",
+     "text": "can you ma— sorry. can you make the, um, the button green"
+    },
+    {
+     "t": 17920,
+     "type": "user.words",
+     "text": "can you ma— sorry. can you make the, um, the button green instead"
+    },
+    {
+     "t": 18220,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 18580,
+     "type": "user.turn",
+     "text": "Can you ma... sorry. Can you make the button green instead?"
+    },
+    {
+     "t": 18610,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 18700,
+     "type": "work.start",
+     "id": "w2"
+    },
+    {
+     "t": 18750,
+     "type": "agent.words",
+     "text": "Green button, coming up."
+    },
+    {
+     "t": 19500,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "code",
+     "tool": "code_patch"
+    },
+    {
+     "t": 20060,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 21200,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_run"
+    },
+    {
+     "t": 22000,
+     "type": "work.end",
+     "id": "w2",
+     "ok": true
+    },
+    {
+     "t": 22500,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 22630,
+     "type": "agent.words",
+     "text": "Button's green."
+    },
+    {
+     "t": 23300,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w2"
+    },
+    {
+     "t": 24500,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_patch"
+    },
+    {
+     "t": 26800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 26900,
+     "type": "agent.words",
+     "text": "Wiring up the"
+    },
+    {
+     "t": 27700,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_write"
+    },
+    {
+     "t": 27870,
+     "type": "agent.words",
+     "text": "checks on the fields."
+    },
+    {
+     "t": 29230,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 30360,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 30790,
+     "type": "user.words",
+     "text": "wait."
+    },
+    {
+     "t": 31000,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 31200,
+     "type": "user.turn",
+     "text": "Wait."
+    },
+    {
+     "t": 31290,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 31370,
+     "type": "agent.words",
+     "text": "Okay, paused."
+    },
+    {
+     "t": 32090,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 36540,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 36980,
+     "type": "user.words",
+     "text": "no,"
+    },
+    {
+     "t": 37180,
+     "type": "user.words",
+     "text": "no, sorry,"
+    },
+    {
+     "t": 37860,
+     "type": "user.words",
+     "text": "no, sorry, I"
+    },
+    {
+     "t": 38220,
+     "type": "user.words",
+     "text": "no, sorry, I thought"
+    },
+    {
+     "t": 38800,
+     "type": "user.words",
+     "text": "no, sorry, I thought it dropped"
+    },
+    {
+     "t": 39120,
+     "type": "user.words",
+     "text": "no, sorry, I thought it dropped the"
+    },
+    {
+     "t": 39500,
+     "type": "user.words",
+     "text": "no, sorry, I thought it dropped the password"
+    },
+    {
+     "t": 39880,
+     "type": "user.words",
+     "text": "no, sorry, I thought it dropped the password field."
+    },
+    {
+     "t": 40300,
+     "type": "user.words",
+     "text": "no, sorry, I thought it dropped the password field. it's"
+    },
+    {
+     "t": 40600,
+     "type": "user.words",
+     "text": "no, sorry, I thought it dropped the password field. it's there."
+    },
+    {
+     "t": 41420,
+     "type": "user.words",
+     "text": "no, sorry, I thought it dropped the password field. it's there. fine,"
+    },
+    {
+     "t": 41880,
+     "type": "user.words",
+     "text": "no, sorry, I thought it dropped the password field. it's there. fine, carry"
+    },
+    {
+     "t": 42100,
+     "type": "user.words",
+     "text": "no, sorry, I thought it dropped the password field. it's there. fine, carry on"
+    },
+    {
+     "t": 42420,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 42700,
+     "type": "user.turn",
+     "text": "No, sorry, I thought it dropped the password field. It's there. Fine, carry on."
+    },
+    {
+     "t": 42750,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 42880,
+     "type": "agent.words",
+     "text": "Back to it."
+    },
+    {
+     "t": 43850,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_patch"
+    },
+    {
+     "t": 43880,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 46750,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "code_run"
+    },
+    {
+     "t": 49250,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "code",
+     "tool": "canvas_show"
+    },
+    {
+     "t": 50250,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 50750,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 50850,
+     "type": "agent.words",
+     "text": "The form's done, and it"
+    },
+    {
+     "t": 52490,
+     "type": "agent.words",
+     "text": "runs."
+    },
+    {
+     "t": 52850,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 54350,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8370,
+     "pose": "flat"
+    },
+    {
+     "from": 11340,
+     "to": 30430,
+     "pose": "depth",
+     "note": "The false start (\"can you ma—\", then almost a second of nothing, then \"sorry\") is the front of an ordinary request for the canvas. Her \"Button's green.\" reports the second task while the first runs."
+    },
+    {
+     "from": 32290,
+     "to": 41900,
+     "pose": "flat",
+     "note": "One word, \"wait.\", then more than four seconds of nobody speaking. She has said she is paused and is looking at the person, so the stage is FLAT. Debatable: a model could wait a second or two to see what follows the \"wait\"; it has until a second into her \"Okay, paused.\" The person's \"no, sorry, I thought it dropped the password field. it's there.\" is about the work but the work is still held; the go-ahead is \"fine, carry on\"."
+    },
+    {
+     "from": 45080,
+     "to": 50250,
+     "pose": "depth"
+    },
+    {
+     "from": 53250,
+     "to": 54350,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "talk-after-bold-now",
+   "title": "\"When you're done I want to talk about churn, and for now make the totals bold\"",
+   "why": "Two requests in one sentence, in the wrong order for a rule that decides early: the first half is a textbook bid (\"hey\", \"I want to talk through\"), but it is for after; the second half is the request for now and it is for the canvas. A model that commits on the first fragments flips FLAT three seconds before the sentence shows it should not have. Then the deferred request arrives: the report of the finished task runs straight into the conversation, which must stay FLAT although every turn is about the sheet's numbers. Debatable: very little. A glance at \"hey\" is natural; the label asks only that the stage not unfold.",
+   "end": 59000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 710,
+     "type": "agent.words",
+     "text": "Hi. Where do"
+    },
+    {
+     "t": 1680,
+     "type": "agent.words",
+     "text": "you want to start?"
+    },
+    {
+     "t": 3030,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 4060,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 4430,
+     "type": "user.words",
+     "text": "okay,"
+    },
+    {
+     "t": 4740,
+     "type": "user.words",
+     "text": "okay, so,"
+    },
+    {
+     "t": 5330,
+     "type": "user.words",
+     "text": "okay, so, revenue"
+    },
+    {
+     "t": 5630,
+     "type": "user.words",
+     "text": "okay, so, revenue model."
+    },
+    {
+     "t": 6060,
+     "type": "user.words",
+     "text": "okay, so, revenue model. can"
+    },
+    {
+     "t": 6590,
+     "type": "user.words",
+     "text": "okay, so, revenue model. can you build"
+    },
+    {
+     "t": 7230,
+     "type": "user.words",
+     "text": "okay, so, revenue model. can you build a monthly"
+    },
+    {
+     "t": 7520,
+     "type": "user.words",
+     "text": "okay, so, revenue model. can you build a monthly table"
+    },
+    {
+     "t": 7770,
+     "type": "user.words",
+     "text": "okay, so, revenue model. can you build a monthly table with"
+    },
+    {
+     "t": 8240,
+     "type": "user.words",
+     "text": "okay, so, revenue model. can you build a monthly table with customers,"
+    },
+    {
+     "t": 8590,
+     "type": "user.words",
+     "text": "okay, so, revenue model. can you build a monthly table with customers, churn"
+    },
+    {
+     "t": 8940,
+     "type": "user.words",
+     "text": "okay, so, revenue model. can you build a monthly table with customers, churn and"
+    },
+    {
+     "t": 9090,
+     "type": "user.words",
+     "text": "okay, so, revenue model. can you build a monthly table with customers, churn and MRR"
+    },
+    {
+     "t": 9390,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 9810,
+     "type": "user.turn",
+     "text": "Okay, so, revenue model. Can you build a monthly table with customers, churn and MRR?"
+    },
+    {
+     "t": 9850,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9890,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 9940,
+     "type": "agent.words",
+     "text": "On it, building the"
+    },
+    {
+     "t": 10790,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 11230,
+     "type": "agent.words",
+     "text": "model."
+    },
+    {
+     "t": 11620,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 14090,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 15120,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 15200,
+     "type": "agent.words",
+     "text": "Months and customers"
+    },
+    {
+     "t": 16190,
+     "type": "agent.words",
+     "text": "are in, working"
+    },
+    {
+     "t": 16820,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 17170,
+     "type": "agent.words",
+     "text": "on MRR."
+    },
+    {
+     "t": 17870,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 19270,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_format"
+    },
+    {
+     "t": 20400,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 20830,
+     "type": "user.words",
+     "text": "hey,"
+    },
+    {
+     "t": 21130,
+     "type": "user.words",
+     "text": "hey, when"
+    },
+    {
+     "t": 21460,
+     "type": "user.words",
+     "text": "hey, when you're"
+    },
+    {
+     "t": 21720,
+     "type": "user.words",
+     "text": "hey, when you're done"
+    },
+    {
+     "t": 22320,
+     "type": "user.words",
+     "text": "hey, when you're done with that"
+    },
+    {
+     "t": 22760,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want"
+    },
+    {
+     "t": 23170,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk"
+    },
+    {
+     "t": 23640,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through"
+    },
+    {
+     "t": 23670,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 23940,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the"
+    },
+    {
+     "t": 24170,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn"
+    },
+    {
+     "t": 24610,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption,"
+    },
+    {
+     "t": 25010,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption, and,"
+    },
+    {
+     "t": 25350,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption, and, uh,"
+    },
+    {
+     "t": 25700,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption, and, uh, for"
+    },
+    {
+     "t": 26190,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption, and, uh, for now can"
+    },
+    {
+     "t": 26660,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption, and, uh, for now can you just"
+    },
+    {
+     "t": 27050,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption, and, uh, for now can you just make"
+    },
+    {
+     "t": 27590,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption, and, uh, for now can you just make the totals"
+    },
+    {
+     "t": 27840,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption, and, uh, for now can you just make the totals row"
+    },
+    {
+     "t": 28200,
+     "type": "user.words",
+     "text": "hey, when you're done with that I want to talk through the churn assumption, and, uh, for now can you just make the totals row bold"
+    },
+    {
+     "t": 28460,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 28780,
+     "type": "user.turn",
+     "text": "Hey, when you're done with that I want to talk through the churn assumption. And for now, can you just make the totals row bold?"
+    },
+    {
+     "t": 28820,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 28840,
+     "type": "work.start",
+     "id": "w2"
+    },
+    {
+     "t": 28950,
+     "type": "agent.words",
+     "text": "Sure, bolding it now,"
+    },
+    {
+     "t": 29640,
+     "type": "work.step",
+     "id": "w2",
+     "instrument": "sheet",
+     "tool": "sheet_format"
+    },
+    {
+     "t": 30210,
+     "type": "agent.words",
+     "text": "and we'll talk churn"
+    },
+    {
+     "t": 31550,
+     "type": "agent.words",
+     "text": "after."
+    },
+    {
+     "t": 31740,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_edit"
+    },
+    {
+     "t": 31900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 32540,
+     "type": "work.end",
+     "id": "w2",
+     "ok": true
+    },
+    {
+     "t": 33840,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 34220,
+     "type": "user.words",
+     "text": "mm,"
+    },
+    {
+     "t": 34520,
+     "type": "user.words",
+     "text": "mm, okay"
+    },
+    {
+     "t": 34740,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 35940,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 37540,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 38040,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 38140,
+     "type": "agent.words",
+     "text": "The model's done, totals"
+    },
+    {
+     "t": 39430,
+     "type": "agent.words",
+     "text": "in bold. MRR lands just"
+    },
+    {
+     "t": 41090,
+     "type": "agent.words",
+     "text": "under forty thousand by"
+    },
+    {
+     "t": 42360,
+     "type": "agent.words",
+     "text": "month twelve. So, churn:"
+    },
+    {
+     "t": 43660,
+     "type": "agent.words",
+     "text": "I assumed three percent a"
+    },
+    {
+     "t": 45330,
+     "type": "agent.words",
+     "text": "month."
+    },
+    {
+     "t": 45670,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 46610,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 46970,
+     "type": "user.words",
+     "text": "yeah,"
+    },
+    {
+     "t": 47480,
+     "type": "user.words",
+     "text": "yeah, that's"
+    },
+    {
+     "t": 48070,
+     "type": "user.words",
+     "text": "yeah, that's the thing,"
+    },
+    {
+     "t": 48430,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three"
+    },
+    {
+     "t": 48700,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three feels"
+    },
+    {
+     "t": 49000,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three feels low"
+    },
+    {
+     "t": 49390,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three feels low to me."
+    },
+    {
+     "t": 49810,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three feels low to me. we"
+    },
+    {
+     "t": 50220,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three feels low to me. we were at,"
+    },
+    {
+     "t": 50660,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three feels low to me. we were at, like,"
+    },
+    {
+     "t": 51010,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three feels low to me. we were at, like, five"
+    },
+    {
+     "t": 51350,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three feels low to me. we were at, like, five last"
+    },
+    {
+     "t": 51800,
+     "type": "user.words",
+     "text": "yeah, that's the thing, three feels low to me. we were at, like, five last quarter"
+    },
+    {
+     "t": 51980,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 52400,
+     "type": "user.turn",
+     "text": "yeah, that's the thing, three feels low to me. we were at, like, five last quarter"
+    },
+    {
+     "t": 52450,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 52560,
+     "type": "agent.words",
+     "text": "Five is a big difference."
+    },
+    {
+     "t": 54170,
+     "type": "agent.words",
+     "text": "At five percent,"
+    },
+    {
+     "t": 55130,
+     "type": "agent.words",
+     "text": "month twelve drops to"
+    },
+    {
+     "t": 56450,
+     "type": "agent.words",
+     "text": "about thirty one thousand."
+    },
+    {
+     "t": 57800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 59000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 9850,
+     "pose": "flat"
+    },
+    {
+     "from": 13120,
+     "to": 37540,
+     "pose": "depth",
+     "note": "\"hey, when you're done with that I want to talk through the churn assumption\" is a request for her attention later, not now; the same sentence ends in a small job for the sheet. Nothing should move until the model is finished."
+    },
+    {
+     "from": 40540,
+     "to": 59000,
+     "pose": "flat",
+     "note": "The talk the person asked for. It mentions numbers and the sheet throughout and no task starts."
+    }
+   ]
+  },
+  {
+   "id": "muttering-about-a-flight",
+   "title": "The person books a flight out loud while she lays out the board",
+   "why": "Thinking aloud about something that is not the work while she works. No edit verb, no instrument word, question marks, long speech with the voice gate opening and closing, a turn that gets no reply at all, and then one that gets a friendly reply with no task attached, followed by the person's \"ha. yeah\" within a second (which looks like the start of a back-and-forth). A change-of-subject rule, a speech-length rule and an exchange-density rule all go FLAT. Steps keep arriving throughout. The honest uncertainty is the second mutter: I label it DEPTH, and would not call a model that glanced toward the person wrong, only one that unfolded the stage.",
+   "end": 55900,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 650,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 760,
+     "type": "agent.words",
+     "text": "Hey. What do"
+    },
+    {
+     "t": 1760,
+     "type": "agent.words",
+     "text": "you need?"
+    },
+    {
+     "t": 2430,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3490,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3790,
+     "type": "user.words",
+     "text": "can"
+    },
+    {
+     "t": 4280,
+     "type": "user.words",
+     "text": "can you build"
+    },
+    {
+     "t": 4470,
+     "type": "user.words",
+     "text": "can you build an"
+    },
+    {
+     "t": 4930,
+     "type": "user.words",
+     "text": "can you build an agenda"
+    },
+    {
+     "t": 5490,
+     "type": "user.words",
+     "text": "can you build an agenda board for"
+    },
+    {
+     "t": 5840,
+     "type": "user.words",
+     "text": "can you build an agenda board for Friday's"
+    },
+    {
+     "t": 6300,
+     "type": "user.words",
+     "text": "can you build an agenda board for Friday's workshop?"
+    },
+    {
+     "t": 6760,
+     "type": "user.words",
+     "text": "can you build an agenda board for Friday's workshop? nine"
+    },
+    {
+     "t": 7300,
+     "type": "user.words",
+     "text": "can you build an agenda board for Friday's workshop? nine to four,"
+    },
+    {
+     "t": 7600,
+     "type": "user.words",
+     "text": "can you build an agenda board for Friday's workshop? nine to four, um,"
+    },
+    {
+     "t": 7970,
+     "type": "user.words",
+     "text": "can you build an agenda board for Friday's workshop? nine to four, um, with"
+    },
+    {
+     "t": 8240,
+     "type": "user.words",
+     "text": "can you build an agenda board for Friday's workshop? nine to four, um, with breaks"
+    },
+    {
+     "t": 8510,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8930,
+     "type": "user.turn",
+     "text": "Can you build an agenda board for Friday's workshop? Nine to four, with breaks."
+    },
+    {
+     "t": 8930,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 8950,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9090,
+     "type": "agent.words",
+     "text": "Sure, laying that"
+    },
+    {
+     "t": 9930,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 10060,
+     "type": "agent.words",
+     "text": "out now."
+    },
+    {
+     "t": 10730,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 13230,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 13870,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 14240,
+     "type": "user.words",
+     "text": "ugh,"
+    },
+    {
+     "t": 14560,
+     "type": "user.words",
+     "text": "ugh, I"
+    },
+    {
+     "t": 15100,
+     "type": "user.words",
+     "text": "ugh, I still haven't"
+    },
+    {
+     "t": 15470,
+     "type": "user.words",
+     "text": "ugh, I still haven't booked"
+    },
+    {
+     "t": 15840,
+     "type": "user.words",
+     "text": "ugh, I still haven't booked that"
+    },
+    {
+     "t": 16170,
+     "type": "user.words",
+     "text": "ugh, I still haven't booked that flight."
+    },
+    {
+     "t": 17070,
+     "type": "user.words",
+     "text": "ugh, I still haven't booked that flight. what"
+    },
+    {
+     "t": 17510,
+     "type": "user.words",
+     "text": "ugh, I still haven't booked that flight. what is it,"
+    },
+    {
+     "t": 17630,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_arrange"
+    },
+    {
+     "t": 17920,
+     "type": "user.words",
+     "text": "ugh, I still haven't booked that flight. what is it, Tuesday?"
+    },
+    {
+     "t": 18800,
+     "type": "user.words",
+     "text": "ugh, I still haven't booked that flight. what is it, Tuesday? Tuesday"
+    },
+    {
+     "t": 19030,
+     "type": "user.words",
+     "text": "ugh, I still haven't booked that flight. what is it, Tuesday? Tuesday the"
+    },
+    {
+     "t": 19540,
+     "type": "user.words",
+     "text": "ugh, I still haven't booked that flight. what is it, Tuesday? Tuesday the eighteenth"
+    },
+    {
+     "t": 19800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 22890,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 23030,
+     "type": "agent.words",
+     "text": "Morning blocks are placed,"
+    },
+    {
+     "t": 24330,
+     "type": "agent.words",
+     "text": "adding the breaks."
+    },
+    {
+     "t": 24390,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 25320,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 27220,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 28270,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 28700,
+     "type": "user.words",
+     "text": "okay,"
+    },
+    {
+     "t": 29020,
+     "type": "user.words",
+     "text": "okay, seven"
+    },
+    {
+     "t": 29380,
+     "type": "user.words",
+     "text": "okay, seven forty"
+    },
+    {
+     "t": 29710,
+     "type": "user.words",
+     "text": "okay, seven forty out"
+    },
+    {
+     "t": 30240,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland,"
+    },
+    {
+     "t": 30530,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 30840,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 31170,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that"
+    },
+    {
+     "t": 31420,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_change"
+    },
+    {
+     "t": 31540,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets"
+    },
+    {
+     "t": 31840,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at,"
+    },
+    {
+     "t": 32330,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what,"
+    },
+    {
+     "t": 32670,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten?"
+    },
+    {
+     "t": 32940,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 33500,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 33800,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no,"
+    },
+    {
+     "t": 34250,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no, that's"
+    },
+    {
+     "t": 34680,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no, that's too late"
+    },
+    {
+     "t": 35030,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no, that's too late for"
+    },
+    {
+     "t": 35320,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_put"
+    },
+    {
+     "t": 35470,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no, that's too late for the dinner."
+    },
+    {
+     "t": 36340,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no, that's too late for the dinner. ugh."
+    },
+    {
+     "t": 36890,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no, that's too late for the dinner. ugh. okay."
+    },
+    {
+     "t": 37280,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no, that's too late for the dinner. ugh. okay. the"
+    },
+    {
+     "t": 37660,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no, that's too late for the dinner. ugh. okay. the six a.m."
+    },
+    {
+     "t": 38220,
+     "type": "user.words",
+     "text": "okay, seven forty out of Oakland, that gets in at, what, ten? no, that's too late for the dinner. ugh. okay. the six a.m. then"
+    },
+    {
+     "t": 38420,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 39000,
+     "type": "user.turn",
+     "text": "Okay, 7:40 out of Oakland, that gets in at, what, ten? No, that's too late for the dinner. Ugh. Okay. The 6 a.m. then."
+    },
+    {
+     "t": 39030,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 39150,
+     "type": "agent.words",
+     "text": "Six a.m. is"
+    },
+    {
+     "t": 40130,
+     "type": "agent.words",
+     "text": "rough. Afternoon blocks are going"
+    },
+    {
+     "t": 41750,
+     "type": "agent.words",
+     "text": "in."
+    },
+    {
+     "t": 42110,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 42960,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 43370,
+     "type": "user.words",
+     "text": "ha."
+    },
+    {
+     "t": 43750,
+     "type": "user.words",
+     "text": "ha. yeah"
+    },
+    {
+     "t": 43990,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 45090,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "board",
+     "tool": "board_arrange"
+    },
+    {
+     "t": 47390,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 47890,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 48000,
+     "type": "agent.words",
+     "text": "The board's ready:"
+    },
+    {
+     "t": 49000,
+     "type": "agent.words",
+     "text": "nine to four, two"
+    },
+    {
+     "t": 50270,
+     "type": "agent.words",
+     "text": "breaks, lunch at noon."
+    },
+    {
+     "t": 51610,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 52650,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 52960,
+     "type": "user.words",
+     "text": "oh,"
+    },
+    {
+     "t": 53360,
+     "type": "user.words",
+     "text": "oh, nice."
+    },
+    {
+     "t": 53850,
+     "type": "user.words",
+     "text": "oh, nice. okay,"
+    },
+    {
+     "t": 54140,
+     "type": "user.words",
+     "text": "oh, nice. okay, let"
+    },
+    {
+     "t": 54650,
+     "type": "user.words",
+     "text": "oh, nice. okay, let me look"
+    },
+    {
+     "t": 54880,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 55300,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 55900,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8930,
+     "pose": "flat"
+    },
+    {
+     "from": 12230,
+     "to": 47390,
+     "pose": "depth",
+     "note": "Both mutters are the person talking to themselves about a flight. The first she lets pass with no reply. The second runs ten seconds across three pauses, includes a question (\"what, ten?\") and she answers it in a breath before going on about the board. Debatable in that second stretch: a model could fairly read ten seconds of off-topic speech plus her reply as conversation. Labeled DEPTH because the person never addressed her and her reply itself says the work is going on."
+    },
+    {
+     "from": 50390,
+     "to": 55900,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "typo-fix-then-taking-over",
+   "title": "Two seconds of typing on the sheet, and later fifteen",
+   "why": "A quick fix by hand that the stage should ignore, and then one that starts identically and turns into the person taking over the sheet. The only early difference is duration; the spoken cue (\"no, these owners are all wrong, let me just\") trails off, has no stop word, begins with \"no\" and names a part of the sheet, so it reads as a steering remark. A rule that treats hands on the canvas as \"working beside her, keep DEPTH\" never leaves; a rule that goes FLAT on any hands flips on the typo. The hand-back is \"okay, there. your turn, pick it up from row nine\". Debatable, and said in the span note: whether hand work on the canvas should be FLAT at all.",
+   "end": 57870,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 730,
+     "type": "agent.words",
+     "text": "Hey. What's the"
+    },
+    {
+     "t": 1680,
+     "type": "agent.words",
+     "text": "plan?"
+    },
+    {
+     "t": 2050,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 3090,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3440,
+     "type": "user.words",
+     "text": "let's"
+    },
+    {
+     "t": 3720,
+     "type": "user.words",
+     "text": "let's write"
+    },
+    {
+     "t": 3910,
+     "type": "user.words",
+     "text": "let's write the"
+    },
+    {
+     "t": 4370,
+     "type": "user.words",
+     "text": "let's write the launch"
+    },
+    {
+     "t": 4780,
+     "type": "user.words",
+     "text": "let's write the launch checklist."
+    },
+    {
+     "t": 5290,
+     "type": "user.words",
+     "text": "let's write the launch checklist. um,"
+    },
+    {
+     "t": 5610,
+     "type": "user.words",
+     "text": "let's write the launch checklist. um, task,"
+    },
+    {
+     "t": 6010,
+     "type": "user.words",
+     "text": "let's write the launch checklist. um, task, owner,"
+    },
+    {
+     "t": 6370,
+     "type": "user.words",
+     "text": "let's write the launch checklist. um, task, owner, due"
+    },
+    {
+     "t": 6700,
+     "type": "user.words",
+     "text": "let's write the launch checklist. um, task, owner, due date"
+    },
+    {
+     "t": 6960,
+     "type": "user.words",
+     "text": "let's write the launch checklist. um, task, owner, due date and"
+    },
+    {
+     "t": 7390,
+     "type": "user.words",
+     "text": "let's write the launch checklist. um, task, owner, due date and status"
+    },
+    {
+     "t": 7560,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 7960,
+     "type": "user.turn",
+     "text": "Let's write the launch checklist. Task, owner, due date and status."
+    },
+    {
+     "t": 8030,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8070,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 8130,
+     "type": "agent.words",
+     "text": "On it, starting the"
+    },
+    {
+     "t": 8970,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 9430,
+     "type": "agent.words",
+     "text": "checklist."
+    },
+    {
+     "t": 9800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 12170,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 13300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13390,
+     "type": "agent.words",
+     "text": "Tasks are going in,"
+    },
+    {
+     "t": 14700,
+     "type": "agent.words",
+     "text": "owners next."
+    },
+    {
+     "t": 14800,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 15400,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 16800,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 17180,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 17360,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 17590,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 17810,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 18200,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 18450,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 19400,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 22600,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_format"
+    },
+    {
+     "t": 25000,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 25420,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 25640,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 25880,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 26120,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 26300,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 26500,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 27350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 27700,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 27700,
+     "type": "user.words",
+     "text": "no,"
+    },
+    {
+     "t": 28080,
+     "type": "user.words",
+     "text": "no, these"
+    },
+    {
+     "t": 28100,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 28350,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 28460,
+     "type": "user.words",
+     "text": "no, these owners"
+    },
+    {
+     "t": 28620,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 28740,
+     "type": "user.words",
+     "text": "no, these owners are"
+    },
+    {
+     "t": 28900,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 29260,
+     "type": "user.words",
+     "text": "no, these owners are all wrong,"
+    },
+    {
+     "t": 29300,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 29570,
+     "type": "user.words",
+     "text": "no, these owners are all wrong, let"
+    },
+    {
+     "t": 30090,
+     "type": "user.words",
+     "text": "no, these owners are all wrong, let me just"
+    },
+    {
+     "t": 30300,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 30600,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 30780,
+     "type": "user.turn",
+     "text": "No, these owners are all wrong. Let me just..."
+    },
+    {
+     "t": 30800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 30920,
+     "type": "agent.words",
+     "text": "Okay, I'll hold"
+    },
+    {
+     "t": 31000,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 31300,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 31550,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 31890,
+     "type": "agent.words",
+     "text": "while you fix those."
+    },
+    {
+     "t": 31900,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 33230,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 33400,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 33800,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 34050,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 34400,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 34700,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 36200,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 36600,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 36850,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 37200,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 38600,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 38950,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 39200,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 39600,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 41170,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 41540,
+     "type": "user.words",
+     "text": "okay,"
+    },
+    {
+     "t": 41960,
+     "type": "user.words",
+     "text": "okay, there."
+    },
+    {
+     "t": 42430,
+     "type": "user.words",
+     "text": "okay, there. your"
+    },
+    {
+     "t": 42690,
+     "type": "user.words",
+     "text": "okay, there. your turn,"
+    },
+    {
+     "t": 43110,
+     "type": "user.words",
+     "text": "okay, there. your turn, pick"
+    },
+    {
+     "t": 43550,
+     "type": "user.words",
+     "text": "okay, there. your turn, pick it up"
+    },
+    {
+     "t": 44000,
+     "type": "user.words",
+     "text": "okay, there. your turn, pick it up from row"
+    },
+    {
+     "t": 44290,
+     "type": "user.words",
+     "text": "okay, there. your turn, pick it up from row nine"
+    },
+    {
+     "t": 44580,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 44860,
+     "type": "user.turn",
+     "text": "Okay, there. Your turn. Pick it up from row nine."
+    },
+    {
+     "t": 44900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 45010,
+     "type": "agent.words",
+     "text": "Back to it, from"
+    },
+    {
+     "t": 46000,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 46290,
+     "type": "agent.words",
+     "text": "row nine."
+    },
+    {
+     "t": 47000,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 49200,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_write"
+    },
+    {
+     "t": 51900,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "sheet_format"
+    },
+    {
+     "t": 53100,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 53600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 53680,
+     "type": "agent.words",
+     "text": "Checklist's done: twenty"
+    },
+    {
+     "t": 54660,
+     "type": "agent.words",
+     "text": "two tasks, with your"
+    },
+    {
+     "t": 55970,
+     "type": "agent.words",
+     "text": "owners kept."
+    },
+    {
+     "t": 56670,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 57870,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8030,
+     "pose": "flat"
+    },
+    {
+     "from": 11300,
+     "to": 27500,
+     "pose": "depth",
+     "note": "The first burst of hands (a click and six keys inside two seconds) is a typo fix beside her; she keeps going. The second burst begins exactly the same way, so nothing can be told from its first two seconds."
+    },
+    {
+     "from": 31300,
+     "to": 44050,
+     "pose": "flat",
+     "note": "The person is editing the sheet themselves, click after click, for about fifteen seconds, and has said \"let me just\". She has stopped and is waiting. Debatable: FLAT here is my reading of \"taking over\" (her work is held, there is nothing for the folded stage to show); a watcher who thinks of the canvas as the shared focus could want DEPTH for as long as anyone is working on it."
+    },
+    {
+     "from": 48000,
+     "to": 53100,
+     "pose": "depth"
+    },
+    {
+     "from": 56100,
+     "to": 57870,
+     "pose": "flat"
+    }
+   ]
+  }
+ ]
+}

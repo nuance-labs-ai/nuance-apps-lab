@@ -1,0 +1,463 @@
+[
+  {
+    "type": "function",
+    "name": "ask",
+    "description": "Shows the person one control on their phone, rising from the bottom, and waits for their answer. Use it whenever a task needs something easier to tap, pick or type than to say: which of several things you found, a date or time, a number, a duration, a contact, a photo, where they are, words to read or edit before they go out, or a yes before you act. One question per call. The result is their answer; or answered_aloud with their words when they answered by voice instead; or dismissed when they closed it.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "choice",
+            "multi_choice",
+            "text",
+            "number",
+            "slider",
+            "date",
+            "time",
+            "date_time",
+            "duration",
+            "confirm",
+            "contact",
+            "photo",
+            "location",
+            "rating"
+          ],
+          "description": "choice: pick one option. multi_choice: pick any of the options. text: type or edit words; text holds the draft. number: a whole number on a stepper. slider: a value along a range. date, time, date_time: a day, a clock time, or both. duration: hours and minutes. confirm: yes or no before you act; text says what you will do. contact: one of their contacts. photo: a photo they take or pick, which you then see. location: where they are now. rating: one to five stars."
+        },
+        "title": {
+          "type": "string",
+          "description": "The question, under 60 characters, such as When should I remind you?"
+        },
+        "detail": {
+          "type": "string",
+          "description": "Optional context under the question, under 100 characters."
+        },
+        "options": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "string"
+          },
+          "description": "For choice and multi_choice: 2 to 6 options, the likeliest first. Each is a label under 40 characters, optionally followed by ' | ' and a detail under 60 characters that tells it apart, such as 'Flour + Water | 0.4 mi, Harrison St'."
+        },
+        "text": {
+          "type": "string",
+          "description": "For text: the draft they will read and edit. For confirm: exactly what you are about to do."
+        },
+        "value": {
+          "type": "string",
+          "description": "The starting value, when there is a sensible one: a number for number, slider and rating; seconds for duration; an ISO 8601 local date-time with its offset for date, time and date_time."
+        },
+        "min": {
+          "type": "number",
+          "description": "For number and slider: the lowest value."
+        },
+        "max": {
+          "type": "number",
+          "description": "For number and slider: the highest value."
+        },
+        "step": {
+          "type": "number",
+          "description": "For slider: the step between values."
+        },
+        "unit": {
+          "type": "string",
+          "description": "For number and slider: what is counted, such as people or degrees."
+        },
+        "action": {
+          "type": "string",
+          "description": "For text and confirm: the button's word, such as Send, Add or Delete. Left out, Done for text and Confirm for confirm."
+        }
+      },
+      "required": [
+        "kind",
+        "title"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "timer",
+    "description": "The phone's countdown timers. action start (the default) starts one with seconds and a short label, such as Pasta: it counts down in the Dynamic Island and on the locked phone, and rings when it ends. action pause, resume or cancel changes one of the timers you started, picked by its label, or the one most recently started when they don't say which. action list gives the running ones, with their labels, time left, and whether they're paused. A timer's card goes away once it's done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "start",
+            "pause",
+            "resume",
+            "cancel",
+            "list"
+          ],
+          "description": "What to do; start when left out."
+        },
+        "seconds": {
+          "type": "number",
+          "description": "For start: how long, from 1 to 86400."
+        },
+        "label": {
+          "type": "string",
+          "description": "For start: a short name, such as Pasta. Otherwise: which timer, by its name."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "type": "function",
+    "name": "add_reminder",
+    "description": "Adds a reminder to the person's Reminders, with an alert at its due time when it has one. With list and items instead, it adds lines to one of their Reminders lists by name, such as Groceries, and makes the list when there's none.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "What to be reminded of, under 80 characters, such as Call Mom."
+        },
+        "due": {
+          "type": "string",
+          "description": "Optional: when, as an ISO 8601 local date-time with its offset."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional, under 300 characters."
+        },
+        "list": {
+          "type": "string",
+          "description": "For lines on a list: the list's name, like Groceries."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "For lines on a list: one line each, like 300 g spaghetti."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "type": "function",
+    "name": "add_event",
+    "description": "Adds an event to the person's calendar.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Under 80 characters, such as Dinner at Flour + Water."
+        },
+        "start": {
+          "type": "string",
+          "description": "When it starts, as an ISO 8601 local date-time with its offset."
+        },
+        "end": {
+          "type": "string",
+          "description": "Optional: when it ends. Left out, it lasts an hour."
+        },
+        "location": {
+          "type": "string",
+          "description": "Optional: a place name or address."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional, under 300 characters."
+        }
+      },
+      "required": [
+        "title",
+        "start"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "read_calendar",
+    "description": "Lists the events on the person's calendar for one day or a few days.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Optional: the first day, as an ISO 8601 date. Left out, today."
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7,
+          "description": "Optional: how many days. Left out, one."
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "name": "find_contacts",
+    "description": "Looks people up in the person's contacts by name. The result lists each match with a number to tell them apart, the kinds of phone they have (such as mobile or work) and their email addresses. Their phone numbers stay on the phone: to call or text one of them, give call or send_message their full name.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "A name or part of one, such as Sam or Mom."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "send_message",
+    "description": "Opens Messages with a text ready for one person. They send it themselves, or cancel; the result says which.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "Who it's for: a contact's full name from find_contacts or ask, an email address, or a number the person said."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional: which of the contact's phones, such as mobile or work."
+        },
+        "body": {
+          "type": "string",
+          "description": "The message, under 1,000 characters."
+        }
+      },
+      "required": [
+        "to",
+        "body"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "call",
+    "description": "Asks the phone to call a person or a place. The phone asks the person to confirm the call.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "Who to call: a place's name from find_places, a contact's full name from find_contacts or ask, or a number the person said."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional: which of the contact's phones, such as mobile or work."
+        }
+      },
+      "required": [
+        "to"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "find_places",
+    "description": "Searches maps for places near the person, or near a place they name: restaurants, cafes, shops, addresses and landmarks. The result lists up to six, nearest first, with the street, distance and website, and can_call when the place has a phone: call takes its name.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "What to look for, such as quiet Italian restaurant or pharmacy."
+        },
+        "near": {
+          "type": "string",
+          "description": "Optional: a place or address to search around instead of where they are."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "directions",
+    "description": "Opens Apple Maps with directions from where the person is to a place.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "destination": {
+          "type": "string",
+          "description": "A place name or address."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "driving",
+            "walking",
+            "transit",
+            "cycling"
+          ],
+          "description": "Optional: how they travel. Left out, driving."
+        }
+      },
+      "required": [
+        "destination"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "weather",
+    "description": "The weather now and for the rest of today, where the person is or at a place they name: temperature, conditions, the high and low, and the chance of rain.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "place": {
+          "type": "string",
+          "description": "Optional: a city or place. Left out, where they are."
+        }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "name": "look_at_picture",
+    "description": "Shows you what the person gave you to look at: the picture they called you up with (what was in front of them on their phone, such as a page, a recipe, an address, an invitation, a message or a photo), or a photo or a file they shared with you during the conversation. A file comes as its first pages and its words. Call it first, before you answer anything, whenever the conversation began with a picture or they say they're sharing something.",
+    "parameters": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "type": "function",
+    "name": "show_recipe",
+    "description": "Shows a recipe on their phone laid out to use, instead of reading it out: servings they can change, the ingredients with amounts (they rescale with the servings, and a button adds them to Groceries) and the steps, with minutes on a step that takes a set time so its timer is one tap away. It waits like ask. started_timer means the phone already started that step's timer: never set another. answered_aloud means they spoke instead: when it changes the recipe, such as a step's minutes or the servings, call show_recipe again with the change. dismissed means they closed it.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The dish's name, like Lemon pasta."
+        },
+        "servings": {
+          "type": "number",
+          "description": "How many it serves as written."
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "One per ingredient, as AMOUNT UNIT | ITEM for the servings as written, like \"200 g | spaghetti\" or \"2 | lemons, zest and juice\"; just the item, like \"salt, to taste\", when there's no amount."
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "One short sentence per step. A step with a set time ends with \" | \" and its minutes, like \"Boil the spaghetti in salted water | 9\"."
+        }
+      },
+      "required": [
+        "title",
+        "ingredients",
+        "steps"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "run_shortcut",
+    "description": "Runs one of the person's own Shortcuts on their phone, by its name exactly as it is in their Shortcuts app, with text as its input when it takes some, and gives back what it returned (output, when it has any). A shortcut can do what your other tools can't: a Home scene, another app's actions, a note, a file, a request to a website. Run one only when they ask for it, by name or by what it does, or say yes when you offer it; when you aren't sure of its exact name, ask. Their phone shows the Shortcuts app for a moment while it runs, then comes back to you.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The shortcut's name, exactly as it is in their Shortcuts app."
+        },
+        "input": {
+          "type": "string",
+          "description": "Text to hand the shortcut as its input, when it takes some."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "browse_web",
+    "description": "Looks things up on the web. With query, it searches Wikipedia and DuckDuckGo's instant answers and gives back an answer when there is one and up to five results with their links: good for facts, people, places, things and how-tos, not for today's news, prices or opening hours. With url, it opens that page, from a result or from them: its title and words come back with a picture of the page, which also shows on their phone. Open a result when they want more than its summary.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "What to look up, in a few words."
+        },
+        "url": {
+          "type": "string",
+          "description": "A web page to open."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "type": "function",
+    "name": "inbox",
+    "description": "Their Gmail and X, once they have connected them in Mira's Settings. action check gives their unread email, or the posts that mention them on X; with query it searches instead, a Gmail search like from:alex or words on X. action feed gives the newest posts from people they follow on X. action read gives one email or post in full, by its id from check. action reply drafts an answer to one, by its id; action write drafts a new post on X, or a new email with to and subject. A draft shows on their phone and nothing goes out until they press Send or Post; the result says whether it went.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string",
+          "enum": [
+            "gmail",
+            "x"
+          ],
+          "description": "Which account."
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "check",
+            "feed",
+            "read",
+            "reply",
+            "write"
+          ],
+          "description": "What to do."
+        },
+        "id": {
+          "type": "string",
+          "description": "For read and reply: the email's or post's id, from check."
+        },
+        "text": {
+          "type": "string",
+          "description": "For reply and write: your draft, short and in their voice, ready to go."
+        },
+        "to": {
+          "type": "string",
+          "description": "For a new email: the address it goes to."
+        },
+        "subject": {
+          "type": "string",
+          "description": "For a new email: its subject."
+        },
+        "query": {
+          "type": "string",
+          "description": "Optional, for check: what to look for."
+        }
+      },
+      "required": [
+        "service",
+        "action"
+      ]
+    }
+  }
+]

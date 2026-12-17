@@ -1,0 +1,109 @@
+/* The vanishing pen: its ink, its pointer, and its button's place in the bar. pen.js draws the marks and takes
+   them away; this file says where they lie and how they go.
+
+   The ink is one layer of the room, in the window's measure: it is no part of a panel, so it does not turn
+   with the stage, is not cut at the seam and is not mirrored in the floor. It begins under the headroom, so
+   the bar's tools keep their presses and their pixels. Nothing here blurs what is behind it or blends with
+   it: her live video is under it. */
+
+.pen-ink {
+  position: absolute;
+  inset: var(--stage-head) 0 0 0;
+  z-index: 1;                      /* over the stage; the bar and the dock are 2, the lab 3, Remote 4 */
+  transform: translateZ(0);        /* a layer of its own: the floor's mirror is not drawn over it (README, Safari) */
+  pointer-events: none;
+}
+
+/* The pen is up: the layer takes the pointer, so nothing under it takes a press. The pointer is a pen, its
+   point at the pointer; a crosshair where the image is not taken. A pointer's picture cannot read the page's
+   tokens: the accent is written out in it. */
+.room[data-pen="up"] .pen-ink {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='-3 -21 24 24'%3E%3Cpath d='M0 0L1.8-6.6 12.5-17.3A3.4 3.4 0 0 1 17.3-12.5L6.6-1.8Z' fill='%23007aff' stroke='white' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 21, crosshair;
+}
+
+.pen-ink svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+/* The ink is the page's accent, never her violet. The light round a line is a shadow of the line itself: it
+   reads nothing back from what is under it. */
+.pen-ink path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 45%, transparent));
+}
+
+/* A mark stands whole, then fades: pen.js says when (PEN.stands) and takes it out when the fade is over
+   (PEN.fades, the time written here). */
+.pen-ink g {
+  opacity: 1;
+  transition: opacity 650ms linear;
+}
+
+.pen-ink g[data-going] {
+  opacity: 0;                      /* set at 1,700 ms; never set where less motion is asked for */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pen-ink g {
+    transition: none;
+  }
+}
+
+/* With the vanishing pen up the board's own tools are not shown: the two pens are not mistaken. */
+.room[data-pen="up"] .board-tools {
+  visibility: hidden;
+}
+
+/* --- The pen's button in the bar ------------------------------------------------- */
+
+/* Named "Vanishing pen". Its sign, a pen over a line that fades, is not drawn while its words are. */
+.pen-sign {
+  display: none;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* In a narrower window its words do not fit and it shows its sign alone: never the one word "Pen", which is
+   the name of the board's own pen. What it is called (its aria-label, its title) is the same at any width. */
+@media (max-width: 830px) {
+  .pen-words {
+    display: none;
+  }
+
+  .pen-sign {
+    display: block;
+  }
+}
+
+/* One more tool in the bar: its label gives way and its tools stand closer a little sooner than page.css has it. */
+@media (min-width: 681px) and (max-width: 740px) {
+  #pose-label {
+    display: none;
+  }
+
+  .bar-tools {
+    gap: var(--sp-2);
+  }
+}
+
+/* Narrower still there is no room for it: the pen is taken up by V. */
+@media (max-width: 580px) {
+  #pen-toggle {
+    display: none;
+  }
+}

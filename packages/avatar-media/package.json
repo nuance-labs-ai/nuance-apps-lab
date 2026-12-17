@@ -1,0 +1,17 @@
+{
+  "name": "@nuance-app-library/avatar-media",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Attach the avatar's video and audio tracks, and notice when they never arrive",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "dependencies": {
+    "@nuance-app-library/safari-support": "0.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

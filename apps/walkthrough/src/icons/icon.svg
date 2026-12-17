@@ -1,0 +1,8 @@
+<!--
+  Walkthrough's icon: a play mark on the page's tint. An icon is a file of its own and cannot read the page's
+  tokens, so the tint (#007aff, the token `accent`) and the mark's white are written out here.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#007aff" />
+  <path d="M12.5 9.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L14 8.74a1 1 0 0 0-1.5.86z" fill="#ffffff" />
+</svg>

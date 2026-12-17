@@ -1,0 +1,86 @@
+/*
+ * What the board says otherwise on a phone or a tablet, where it stands
+ * apart from the call. It is read after the board's own sheets.
+ *
+ * The board there has no strip of hers over it, so the stop's card is where
+ * the stop is named while she says it. And it is read in the hand: in a
+ * call its code keeps the size it has at rest.
+ */
+
+/* The questions the welcome and the Flow's page suggest are things to say here: none shows the mark of a
+   thing to press, and a press on one does nothing. */
+.tries .cell,
+.flow-page .cell {
+  cursor: default;
+}
+
+@container board (max-width: 699px) {
+  /* With no strip of hers over the board, the stop's card is where the stop is named while she says it: its
+     name and where it is, and two lines of her words for it. Only where the place has put the card. */
+  body[data-call="live"] .place[data-under~="telling"] > .telling[data-phase="lead-in"]:not([data-picked]),
+  body[data-call="live"] .place[data-under~="telling"] > .telling[data-phase="asked"]:not([data-picked]),
+  body[data-call="live"] .place[data-under~="telling"] > .telling[data-phase="telling"]:not([data-picked]) {
+    display: flex;
+  }
+
+  body[data-call="live"] .telling[data-phase="lead-in"]:not([data-picked]):not([data-open="true"]) .telling-words,
+  body[data-call="live"] .telling[data-phase="asked"]:not([data-picked]):not([data-open="true"]) .telling-words,
+  body[data-call="live"] .telling[data-phase="telling"]:not([data-picked]):not([data-open="true"]) .telling-words {
+    display: -webkit-box;
+    min-height: 0;
+    max-height: 40px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Words that are cut have the button that opens them, and folds them back, at the head's end. */
+  body[data-call="live"] .telling[data-phase="lead-in"]:not([data-picked]) .telling-more,
+  body[data-call="live"] .telling[data-phase="asked"]:not([data-picked]) .telling-more,
+  body[data-call="live"] .telling[data-phase="telling"]:not([data-picked]) .telling-more {
+    display: inline-flex;
+  }
+
+  /* Opened, the card is what an open card is on a wide board: it may take two fifths of the board, and the
+     note scrolls inside it. The narrow board's ceiling is for a card nobody asked to open: her words do not
+     come here, so the note is all the phone has of what she says. */
+  .telling[data-open="true"] {
+    max-height: calc(40cqh - var(--sp-6));
+  }
+}
+
+/* The card steps aside on a short board (walk.css), and stays aside here while she says the stop. */
+@container board (max-height: 330px) {
+  body[data-call="live"] .place[data-under~="telling"] > .telling[data-phase="lead-in"]:not([data-picked]),
+  body[data-call="live"] .place[data-under~="telling"] > .telling[data-phase="asked"]:not([data-picked]),
+  body[data-call="live"] .place[data-under~="telling"] > .telling[data-phase="telling"]:not([data-picked]) {
+    display: none;
+  }
+}
+
+/* A phone on its side: the board is wide and short, and the stop's card steps aside while she says the stop,
+   as it does on the call's page there. */
+@container board (min-width: 700px) and (max-height: 400px) {
+  body[data-call="live"] .place[data-under~="telling"] > .telling[data-phase="lead-in"]:not([data-picked]),
+  body[data-call="live"] .place[data-under~="telling"] > .telling[data-phase="asked"]:not([data-picked]),
+  body[data-call="live"] .place[data-under~="telling"] > .telling[data-phase="telling"]:not([data-picked]) {
+    display: none;
+  }
+}
+
+/* In a call the code keeps the size it has at rest, 13px on 20px, whatever the board's width, and shows as
+   many lines as it did. */
+body[data-call="live"] .code {
+  --code-size: var(--fs-md);
+  --code-line: 20px;
+  --code-no: 67px;
+}
+
+body[data-call="live"] .code .tx {
+  font-weight: var(--w-regular);
+}
+
+/* While the other screen is out of reach the model's line holds still: nothing is known to be at work. */
+body[data-hand="lost"] .board-work .dot {
+  animation: none;
+}

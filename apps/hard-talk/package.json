@@ -1,0 +1,27 @@
+{
+  "name": "@nuance-app-library/hard-talk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rehearse a hard conversation out loud: Mira plays the other person, then debriefs you in your own words",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@nuance-app-library/avatar-media": "0.1.0",
+    "@nuance-app-library/dev-panel": "0.1.0",
+    "@nuance-app-library/green-screen": "0.1.0",
+    "@nuance-app-library/live-transcript": "0.1.0",
+    "@nuance-app-library/say-box": "0.1.0",
+    "@nuance-app-library/token-server": "0.1.0",
+    "@nuancelabs/js-sdk": "0.44.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

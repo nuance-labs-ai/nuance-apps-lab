@@ -1,0 +1,477 @@
+/*
+ * What the model puts on the board beside walkthroughs: a drawing or a page
+ * in a sandboxed frame, notes as prose, code or anything's source as numbered
+ * lines, and each of them while it is still being made. Each has a panel of
+ * its own in the board's surface, which scrolls by itself.
+ */
+
+/* A panel is the frame of reference for what is placed inside it, so that words kept for assistive technology
+   scroll with the text they belong to and never lie outside the panel. */
+.panel {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+}
+
+/* The surface clips, so a panel's ring is drawn inside. */
+.panel:focus-visible {
+  outline-offset: -2px;
+}
+
+/* A drawing or a page: a sheet with a hairline, as a card on the board. The frame's own document paints what
+   is inside it (frame.js). */
+.panel[data-view="frame"] {
+  padding: var(--sp-4);
+  overflow: hidden;
+}
+
+.piece {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+/* A drawing stands in a pane of its own, which the person can draw larger and move about in (zoom.css). The
+   pane is the sheet with the hairline: it clips and scrolls, and the frame inside it has no edge of its own.
+   The level's script says the zoom (--zoom): the room in the pane grows by it, and the frame keeps the size it
+   is laid out at, the pane's own, and is drawn that many times larger from its top left corner, so its
+   document is the same at every zoom. Drawn smaller than the pane, it stands in the pane's middle. */
+.piece-pane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.piece-pane:focus-visible {
+  outline-offset: -2px;
+}
+
+.piece-world {
+  --zoom: 1;
+  width: calc(100% * var(--zoom));
+  height: calc(100% * var(--zoom));
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* The frame takes no pointer: a press, a drag and a pinch are the pane's, and the script tells the frame's
+   document of a press. */
+.piece-pane .piece {
+  width: calc(100% / var(--zoom));
+  height: calc(100% / var(--zoom));
+  border: 0;
+  border-radius: 0;
+  transform: scale(var(--zoom));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* On a narrow board a drawing's size control floats over the pane's own lower left corner, inside the room
+   the panel keeps around the pane. */
+.panel[data-view="frame"] > .zoom[data-floats="true"] {
+  left: calc(var(--sp-4) + var(--sp-2));
+  bottom: calc(var(--sp-4) + var(--sp-2));
+}
+
+/* In the dark scheme a drawing stands on a white sheet of its own (frame.js). Where the drawing is shown whole,
+   at the board's own size, that sheet is its one edge: the pane's own would box an empty ground around it.
+   Where the drawing is drawn larger or smaller (as a narrow board first shows it, at its own size) the edge
+   says where the pane ends, and stays. */
+@media (prefers-color-scheme: dark) {
+  .piece-pane[data-zoomed="false"] {
+    border-color: transparent;
+  }
+}
+
+/* The row at the top of a panel that says what is under it: what is being made, or what kind of text this is.
+   It stays while what is under it scrolls. */
+.panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 32px;
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--line-1);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* ───────────── code, and the source of anything ───────────── */
+
+/* Numbered lines in the code's own face and size. A line too long for the panel wraps, and hangs two columns
+   past its own start (--indent is how far the line is indented, set on each line). */
+.listing {
+  margin: 0;
+  padding: var(--sp-2) 0 var(--sp-5);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 20px;
+  tab-size: 2;
+}
+
+.listing code {
+  display: block;
+  font: inherit;
+}
+
+.src-ln {
+  display: flex;
+  padding-right: var(--sp-4);
+}
+
+.src-no {
+  flex: none;
+  width: 48px;
+  margin-right: var(--sp-4);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.src-tx {
+  flex: 1;
+  min-width: 0;
+  padding-left: min(calc((var(--indent, 0) + 2) * 1ch), 40%);
+  text-indent: calc(-1 * min(calc((var(--indent, 0) + 2) * 1ch), 40%));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A line's indent never wraps, so a line that wraps starts beside its number and not on the row below. */
+.src-tx .indent {
+  white-space: pre;
+}
+
+/* The four syntax inks of the code view: each holds 4.5:1 on a card and on a panel. */
+.src-tx .comment,
+.prose pre .comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.src-tx .string,
+.prose pre .string {
+  color: var(--code-string);
+}
+
+.src-tx .number,
+.prose pre .number {
+  color: var(--code-number);
+}
+
+.src-tx .keyword,
+.prose pre .keyword {
+  color: var(--code-keyword);
+}
+
+/* ───────────── being made ───────────── */
+
+/* A drawing or a page has no look until it is whole: one line says so, over its code as a card. */
+.draft-hint {
+  padding: var(--sp-3) var(--sp-4) 0;
+}
+
+.draft-card {
+  margin: var(--sp-3) var(--sp-4) var(--sp-4);
+  overflow: hidden;
+}
+
+.draft-card .listing {
+  padding-bottom: var(--sp-2);
+}
+
+/* A walkthrough being made has a walkthrough's shape: its stops down the side as they are chosen, each a number
+   in a ring and its name, the newest in the first ink. They are not pressed: they have no lines yet. */
+.coming {
+  padding: var(--sp-2);
+  list-style: none;
+  counter-reset: stop;
+}
+
+.coming li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: center;
+  min-height: 48px;
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-3);
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-regular);
+  line-height: 1.3;
+  counter-increment: stop;
+}
+
+.coming li::before {
+  content: counter(stop);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.coming li:last-child {
+  color: var(--text-1);
+}
+
+/* ───────────── notes ───────────── */
+
+.prose {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-5);
+  overflow-wrap: anywhere;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose pre,
+.prose .table {
+  margin-bottom: var(--sp-3);
+}
+
+.prose p,
+.prose li {
+  max-width: 68ch;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: var(--sp-5);
+}
+
+.prose li ul,
+.prose li ol {
+  margin-bottom: 0;
+}
+
+.prose li + li {
+  margin-top: var(--sp-1);
+}
+
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  margin: var(--sp-5) 0 var(--sp-2);
+}
+
+.prose h2 {
+  font-size: 24px;
+}
+
+.prose h3 {
+  font-size: 20px;
+}
+
+.prose h4 {
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+  letter-spacing: 0;
+}
+
+.prose h5,
+.prose h6 {
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+  letter-spacing: 0;
+}
+
+/* A link is the tint's text grade and stays underlined: beside the words around it the colour alone is too
+   close to tell. It stays in its line, and its box reaches above and below the words to the height a finger
+   needs, without moving the lines; the press is shown behind the words alone. */
+.prose a {
+  padding-block: var(--sp-4);
+  background-clip: content-box;
+  text-decoration-thickness: 1px;
+}
+
+/* Code in a sentence: the code face in the second ink, one step under the words around it, and no chip. */
+.prose code {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-regular);
+}
+
+.prose pre {
+  padding: var(--sp-3) var(--sp-4);
+  overflow-x: auto;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+}
+
+.prose pre:focus-visible,
+.prose .table:focus-visible {
+  outline-offset: -2px;
+}
+
+.prose pre code {
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  line-height: 20px;
+}
+
+.prose blockquote {
+  margin: var(--sp-4) 0;
+  padding-left: var(--sp-4);
+  border-left: 1px solid var(--line-2);
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+}
+
+.prose hr {
+  margin: var(--sp-6) 0;
+  border: 0;
+  border-top: 1px solid var(--line-1);
+}
+
+/* A table keeps its words whole: it is as wide as what is in it, up to 640px, and where that is more than the
+   notes have, it scrolls sideways in its own box. */
+.prose .table {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: max-content;
+  min-width: 100%;
+  max-width: 640px;
+  border-collapse: collapse;
+  font-size: var(--fs-lg);
+}
+
+.prose th,
+.prose td {
+  padding: var(--sp-2) var(--sp-3);
+  border-bottom: 1px solid var(--line-1);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.prose th {
+  border-bottom-color: var(--line-2);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.prose td code {
+  font-size: var(--fs-md);
+}
+
+/* With a mouse a link's box reaches as far as a pointer needs. */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (pointer: fine) {
+  @media not all and (any-pointer: coarse) {
+    .prose a {
+      padding-block: var(--sp-1);
+    }
+  }
+}
+
+/* ───────────── a short board ───────────── */
+
+/* The row over what is being made gives its height to it: the tab and the board's top edge both say what it is. */
+@container board (max-height: 330px) {
+  .panel > .draft-line {
+    display: none;
+  }
+}
+
+/* ───────────── a narrow board ───────────── */
+
+@container board (max-width: 599px) {
+  /* The sheet has 8px around it, and a drawing's size control floats that far inside the pane's corner. */
+  .panel[data-view="frame"] {
+    padding: var(--sp-2);
+  }
+
+  .panel[data-view="frame"] > .zoom[data-floats="true"] {
+    left: var(--sp-4);
+    bottom: var(--sp-4);
+  }
+
+  .src-no {
+    width: 40px;
+    margin-right: var(--sp-3);
+  }
+
+  .src-ln {
+    padding-right: var(--sp-3);
+  }
+
+  .draft-hint {
+    padding: var(--sp-3) var(--sp-3) 0;
+  }
+
+  .draft-card {
+    margin: var(--sp-3) var(--sp-2) var(--sp-2);
+  }
+
+  .prose {
+    padding: var(--sp-5) var(--sp-4);
+  }
+
+  /* The stops being chosen follow the row that says so, in the one scroller. */
+  .draft .split-list {
+    border-top: 0;
+  }
+}
+
+/* A frame takes no zoom from the page it is in: WebKit lays a zoomed frame's document out for the box as it is
+   drawn and then draws it larger again, so a drawing is cut to a corner of itself. Where the page is drawn
+   larger (layout.css, the page's scale: this is its first step) the zoom is undone on the frame, which is laid
+   out at the page's own size and drawn larger by a transform, from its top left corner: its document is the
+   same in every browser, and a press lands where it is seen. Where one over the scale is no exact number
+   (1.7, 3.4, 3.9, 4.3) the frame's document counts 1.0000001 pixels to its px, and in WebKit its window is
+   1px smaller than its content each way: it cannot be scrolled, and nothing of it shows. */
+@media (min-width: 1848px) and (min-height: 946px) {
+  :root[data-scales] .piece {
+    width: calc(100% / var(--page-scale));
+    height: calc(100% / var(--page-scale));
+    zoom: calc(1 / var(--page-scale));
+    transform: scale(var(--page-scale));
+    transform-origin: 0 0;
+  }
+
+  /* A drawing in its pane is drawn larger by that same transform: the page's scale and the person's zoom
+     together, from the room the zoom gives it. */
+  :root[data-scales] .piece-pane .piece {
+    width: calc(100% / (var(--zoom) * var(--page-scale)));
+    height: calc(100% / (var(--zoom) * var(--page-scale)));
+    transform: scale(calc(var(--zoom) * var(--page-scale)));
+  }
+}

@@ -1,0 +1,220 @@
+/*
+ * A project started here, on a phone's board (src/hand/made.js): its own
+ * control, the made page's things as cards, the plan, the steps. The cards
+ * are presses: the one pick is teal, as on the computer; nothing here is
+ * gold but the model's ring, which the phone does not draw.
+ */
+
+.hand-made {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  padding: var(--sp-3);
+  overflow: auto;
+  min-height: 0;
+}
+
+.hand-made-control {
+  justify-self: start;
+}
+
+.hand-made-pane {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+}
+
+.hand-made-pane[hidden] {
+  display: none;
+}
+
+.hand-cards {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hand-card {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--sp-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font: inherit;
+  text-align: start;
+}
+
+button.hand-card {
+  cursor: pointer;
+}
+
+button.hand-card[aria-disabled="true"] {
+  cursor: default;
+}
+
+.hand-card[data-state="planned"] {
+  border-style: dashed;
+}
+
+.hand-card[data-picked="true"] {
+  border-color: var(--teal);
+  background: var(--teal-surface);
+  box-shadow: 0 0 0 1px var(--teal);
+}
+
+.hand-card-head {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.hand-card-name {
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+}
+
+.hand-card-says {
+  color: var(--text-1);
+  font-size: var(--fs-md);
+}
+
+/* A card's name and its one line are two lines each at most, so that a long one leaves the others in reach; the
+   card's press keeps them whole for assistive technology. */
+.hand-card-name,
+.hand-card-says {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.hand-card-tick {
+  color: var(--green-text);
+  font-weight: var(--w-medium);
+}
+
+.hand-card-state {
+  color: var(--red-text);
+  font-size: var(--fs-sm);
+}
+
+.hand-card-badge {
+  justify-self: start;
+  margin-top: var(--sp-1);
+}
+
+/* Changed wears the computer's own green pill (`make.css`, `.make-badge`), which holds its contrast in both schemes. */
+.hand-card-badge[data-badge="changed"] {
+  background: var(--green-deep);
+  color: var(--green-text);
+}
+
+.hand-card-badge[data-badge="being"] {
+  color: var(--teal-text);
+}
+
+.hand-made-foot,
+.hand-made-rest {
+  margin: 0;
+  color: var(--text-1);
+  font-size: var(--fs-sm);
+}
+
+.hand-made-area-title {
+  margin: 0 0 var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* The steps, as the computer's Flow lists them. */
+.hand-made-steps .make-steps {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hand-made-steps .make-step {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  align-items: baseline;
+}
+
+.hand-made-steps .make-rest {
+  margin: 0;
+  color: var(--text-2);
+}
+
+/* While her line says the build's work, the board's strip for a question says nothing beside it. */
+.board[data-building="true"] .board-work {
+  display: none;
+}
+
+/* The story so far, above the steps at the Flow, as the computer's Flow has it. */
+.hand-made-story:not(:empty) {
+  margin-bottom: var(--sp-4);
+}
+
+.hand-made-story .make-story,
+.hand-made-story .make-story-part,
+.hand-made-story .make-story-lines {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hand-made-story .make-story {
+  gap: var(--sp-3);
+}
+
+.hand-made-story .make-story-title {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+
+.hand-made-story .make-story-head {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-caps);
+}
+
+.hand-made-story .make-story-line {
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.hand-made-story .make-story-label {
+  font-weight: var(--w-medium);
+}
+
+.hand-made-story .make-story-said,
+.hand-made-story .make-story-why,
+.hand-made-story .make-story-was,
+.hand-made-story .make-story-changed,
+.hand-made-story .make-story-foot {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  /* The second ink is never thin on a phone's small type. */
+  font-weight: var(--w-medium);
+}
+
+.hand-made-story .make-story-foot {
+  margin: 0;
+}

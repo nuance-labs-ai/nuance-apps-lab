@@ -1,0 +1,1228 @@
+/*
+ * The Map altitude: the project's parts in their areas, the links between
+ * them and their verbs, a walkthrough's path along those links, the card
+ * under the map, and the same map as a list.
+ *
+ * A part is a card, a thing a capsule, and what is outside the code a card
+ * with a dashed edge and no ground. An area is a faint ground with a
+ * hairline and its name in the label's caps: no hue, no shadow. A link is a
+ * hairline in the third ink with a small head where it leads, and its verb
+ * stands on a plate of the ground under it.
+ *
+ * Three marks, one wash at a time. What the person points at is teal: on a
+ * part, over every other wash. What the model marks is gold: the part of
+ * the stop in play, and the walkthrough's path, dotted where it is still to
+ * come. Where the person's own place stands wears the tint. Marks show at
+ * once.
+ *
+ * Pointing brings a part's links forward: drawn over the others, heavier,
+ * each with its verb where the layout gives the verb a place, in the pick's
+ * teal for a picked part and in the first ink for the pointer and the
+ * keyboard's focus. Nothing else is dimmed or moved, and a link on the
+ * walkthrough's path keeps its gold.
+ *
+ * A map taller than its pane takes the room of the card under it: the
+ * project's card keeps to its first line there, and so does the card of
+ * what was just pressed while the whole card would cover it.
+ *
+ * The picture's sizes come from `src/map/areas.js`, which sets each card's
+ * place and size on the card: the card heights here are the same numbers.
+ *
+ * While a call is on, on a board 600px wide or more, the script draws the
+ * picture larger than it lays it out, by one scale for everything in it, to
+ * be read from across a room. Every size in this sheet is the picture's as
+ * it is laid out; nothing here grows by itself, and nothing moves as the
+ * scale changes. The card under the map and the list keep their own size.
+ * The person's own zoom is one more factor in that scale (zoom.css).
+ */
+
+/* ───────────── the level ───────────── */
+
+/* A notice if the map has one, then the picture or the list, each scrolling by itself. */
+.atlas {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.atlas-notes {
+  flex: none;
+  padding: var(--sp-2) var(--sp-2) 0;
+}
+
+/* A notice's one button stands at the middle of its words, however many lines they take. */
+.atlas-notes .banner .btn {
+  align-self: center;
+}
+
+/* At the board's own size the picture is never wider than its pane: a map too tall for it scrolls down, and
+   no way else. */
+.atlas-box {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* A picture that is drawn wider than its pane scrolls sideways too: one the person has drawn larger, and a
+   wider board's picture in a pane as narrow as a phone's. The level's script says when. */
+.atlas-box[data-sideways="true"] {
+  overflow-x: auto;
+}
+
+.atlas-box:focus-visible,
+.atlas-list:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The room the picture takes: as big as the script draws it. The level's script stands it in the pane: in the
+   middle of a pane it fits, and with room over and under it in one where it scrolls. */
+.atlas-world {
+  position: relative;
+}
+
+/* The picture, at the size the layout made it. In a call the script draws it larger from its top left corner,
+   into the room above: one scale for its areas, its cards, their names and badges, its lines and their verbs,
+   so a press, the pointer and the keyboard's ring land on what is drawn. */
+.atlas-picture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.atlas-none {
+  padding: var(--sp-5);
+}
+
+.atlas-parts {
+  list-style: none;
+}
+
+/* ───────────── an area ───────────── */
+
+.area {
+  position: absolute;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+}
+
+/* The name's letters stand 8px from the area's top and 12px from its side: its line is 16px tall, so the line
+   starts 4px down. The row it has (20px over the first cards) then leaves the badges of those cards, which
+   stand half outside them with a ring of the ground, clear of the letters. */
+.area-name {
+  position: absolute;
+  top: var(--sp-1);
+  left: var(--sp-3);
+  max-width: calc(100% - var(--sp-5));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ───────────── a part, a thing, an outside actor ───────────── */
+
+/* A part is a card: a hairline, the card's own ground, its name over how many files make it. */
+.part {
+  position: absolute;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-weight: var(--w-regular);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.part:active {
+  background: var(--surface-3);
+}
+
+/* Inside an area the control's fill is the pointer's (see the hover below): a press there is a step further.
+   On those fills the card's words take the first ink: the second does not hold 4.5:1 there. */
+.part[data-ground="area"]:active {
+  background: var(--surface-3-hover);
+}
+
+.part[data-ground="area"]:active .part-name,
+.part[data-ground="area"]:active .part-note {
+  color: var(--text-1);
+}
+
+/* In the dark scheme a card's ground is the board's, and an area's ground is next to it: a card inside an area
+   is told from the area by its edge, in the ink the dashed edge of an outside actor has. */
+@media (prefers-color-scheme: dark) {
+  .part[data-ground="area"] {
+    border-color: var(--text-3);
+  }
+}
+
+/* A name is never cut where two lines would hold it. The layout says which names take a second line and makes
+   their cards tall enough for two, at every size; only a name too long for two lines ends in an ellipsis. On
+   a card with a line for a note, the second line takes the note's place. */
+.part-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.part[data-rows="2"] .part-name {
+  display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.part-note {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.part[data-rows="2"] .part-note {
+  display: none;
+}
+
+/* Two lines of a name are 36px tall: a card of 52px holds them whole inside 4px of padding over and under,
+   where a name and its note keep 8px. */
+.part[data-rows="2"] {
+  padding-top: var(--sp-1);
+  padding-bottom: var(--sp-1);
+}
+
+/* A card that holds a name alone gives the name its width. */
+.atlas[data-detail="name"] .part {
+  padding: var(--sp-1) var(--sp-2);
+}
+
+.atlas[data-detail="name"] .part-note {
+  display: none;
+}
+
+/* What is outside the code: the same card with a dashed edge and no ground. */
+.part[data-kind="outside"] {
+  border-style: dashed;
+  border-color: var(--text-3);
+  background: transparent;
+}
+
+/* A thing is a capsule as wide as its name: something the code passes around, not a place in it. */
+.part[data-kind="thing"],
+.atlas[data-detail="name"] .part[data-kind="thing"] {
+  justify-items: center;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-pill);
+}
+
+.part[data-kind="thing"] .part-name {
+  font-weight: var(--w-regular);
+  text-align: center;
+}
+
+/* Where the person's own place stands: the tint, as an open file's row wears it. */
+.part[aria-current="location"],
+.part[aria-current="location"]:active {
+  border-color: var(--accent);
+  background: linear-gradient(var(--accent-surface), var(--accent-surface)), var(--surface-2);
+  transition: none;
+}
+
+/* On the tint the line under the name takes the tint's own ink: the second ink does not hold 4.5:1 there. */
+.part[aria-current="location"] .part-note {
+  color: var(--accent-text);
+}
+
+/* Its stops are heard: the name steps back to the second ink. */
+.part[data-state="heard"] .part-name {
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+}
+
+/* The stop in play is here: the gold wash and edge its lit lines wear. */
+.part[data-state="current"],
+.part[data-state="current"]:active {
+  border-color: var(--gold-text);
+  background: linear-gradient(var(--gold-surface), var(--gold-surface)), var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--gold-text);
+  transition: none;
+}
+
+/* Picked by the person: their wash and their edge, over any other. */
+.part[aria-pressed="true"],
+.part[aria-pressed="true"]:active {
+  border-color: var(--teal-text);
+  background: linear-gradient(var(--pick-surface), var(--pick-surface)), var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--teal-text);
+  transition: none;
+}
+
+/* A dashed edge has no ring inside it: the dashes carry the mark's ink. */
+.part[data-kind="outside"][aria-pressed="true"],
+.part[data-kind="outside"][data-state="current"] {
+  box-shadow: none;
+}
+
+/* The stops a walkthrough makes in a part: the stop list's badges in a run on the card's upper corner, half
+   outside it, each with a ring of the ground so that no link runs into it. The run stands beside the card,
+   at the card's own corner, and a press goes through it to what is under. */
+.part-ns {
+  position: absolute;
+  display: flex;
+  gap: 2px;
+  margin: -11px 0 0 -9px;
+  pointer-events: none;
+}
+
+.part-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 var(--sp-1);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 2px var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.part-ns[data-ground="area"] .part-n {
+  box-shadow: 0 0 0 2px var(--surface-1);
+}
+
+/* Heard: a tick where the numbers were. In play: the number on a gold disc. */
+.part-n[data-state="heard"] {
+  font-size: var(--fs-lg);
+}
+
+.part-n[data-state="current"] {
+  border-color: var(--gold-text);
+  background: var(--gold-text);
+  color: var(--surface-2);
+  font-weight: var(--w-medium);
+}
+
+/* ───────────── a link and its verb ───────────── */
+
+.atlas-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* A hairline in the third ink, which holds 3:1 on the card, with a small head at the end it leads to. Two
+   links that join the same two parts, one each way, are one line with a head at each end. */
+.atlas-links .link {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1.5;
+}
+
+.atlas-links .tip {
+  fill: var(--text-3);
+}
+
+/* Brought forward: the links of the part that is picked, under the pointer or holding the keyboard's focus,
+   and a link that is itself picked or pointed at. The level's script draws them over the others; here they
+   are heavier, in the ink of who points. A head wears its own link's ink, so a line of two links may have
+   one head forward and one at rest. */
+.atlas-links .link[data-forward] {
+  stroke-width: 2;
+}
+
+.atlas-links .link[data-forward="point"] {
+  stroke: var(--text-1);
+}
+
+.atlas-links .tip[data-forward="point"] {
+  fill: var(--text-1);
+}
+
+.atlas-links .link[data-forward="pick"] {
+  stroke: var(--teal-text);
+}
+
+.atlas-links .tip[data-forward="pick"] {
+  fill: var(--teal-text);
+}
+
+/* The walkthrough's path, in the model's gold: dotted where it is still to come, solid where it has been
+   heard, and heavier on the link that leads to the stop in play. The gold wins over what is pointed at: a
+   link on the path is never marked as brought forward. */
+.atlas-links .link[data-state="coming"] {
+  stroke: var(--gold-text);
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.atlas-links .link[data-state="heard"] {
+  stroke: var(--gold-text);
+  stroke-width: 2;
+}
+
+.atlas-links .link[data-state="current"] {
+  stroke: var(--gold-text);
+  stroke-width: 3;
+}
+
+.atlas-links .tip[data-state] {
+  fill: var(--gold-text);
+}
+
+/* A verb stands on its link, on a plate of the ground under it, so the line does not strike through its
+   words; on a link that runs straight across it stands over the line. The words are drawn the same whether
+   they are the link's button or, where a finger could not press them, words alone. */
+.verb,
+.verb-words {
+  position: absolute;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+/* A verb that waits is out of sight, and takes no room at all: only one that shows has a plate. The plate is
+   as wide as the layout made it, which the level's script sets on it, so it is the same plate whatever weight
+   its words are drawn in; words with no plate of the layout's are as wide as they are. A plate stands by its
+   middle, so the room between where it stands and the picture's edge must not squeeze it into more lines than
+   the layout gave it. */
+.verb:not(.visually-hidden),
+.verb-words {
+  width: max-content;
+  padding: var(--sp-1) calc(var(--sp-1) + var(--trail, 0px)) var(--sp-1) calc(var(--sp-1) + var(--lead, 0px));
+}
+
+/* On a line that two links share, each verb says which way it goes: an arrow in its own ink points along the
+   line to its own link's head. It leads the words where the head is to the left or above, and follows them
+   where it is to the right or below. The arrow has a box 12px wide and stands 4px from the words: the layout
+   counts those 16px in the plate it gives. */
+.verb[data-toward="left"],
+.verb[data-toward="up"],
+.verb-words[data-toward="left"],
+.verb-words[data-toward="up"] {
+  --lead: var(--sp-4);
+}
+
+.verb[data-toward="right"],
+.verb[data-toward="down"],
+.verb-words[data-toward="right"],
+.verb-words[data-toward="down"] {
+  --trail: var(--sp-4);
+}
+
+.verb[data-toward]::before,
+.verb[data-toward]::after,
+.verb-words[data-toward]::before,
+.verb-words[data-toward]::after {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  line-height: 16px;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.verb[data-toward]::before,
+.verb-words[data-toward]::before {
+  left: var(--sp-1);
+}
+
+.verb[data-toward]::after,
+.verb-words[data-toward]::after {
+  right: var(--sp-1);
+}
+
+.verb[data-toward="left"]::before,
+.verb-words[data-toward="left"]::before {
+  content: "←";
+}
+
+.verb[data-toward="right"]::after,
+.verb-words[data-toward="right"]::after {
+  content: "→";
+}
+
+/* Up a stretch that stands upright the arrow is beside the first line of the words, and down it beside the last. */
+.verb[data-toward="up"]::before,
+.verb-words[data-toward="up"]::before {
+  top: var(--sp-1);
+  content: "↑";
+  transform: none;
+}
+
+.verb[data-toward="down"]::after,
+.verb-words[data-toward="down"]::after {
+  top: auto;
+  bottom: var(--sp-1);
+  content: "↓";
+  transform: none;
+}
+
+.verb {
+  cursor: pointer;
+}
+
+.verb-words {
+  pointer-events: none;
+}
+
+.verb[data-anchor="above"],
+.verb-words[data-anchor="above"] {
+  transform: translate(-50%, -100%);
+}
+
+.verb[data-ground="area"],
+.verb-words[data-ground="area"] {
+  background: var(--surface-1);
+}
+
+/* A verb wears the ink of its line: the first ink where the pointer or the keyboard brought its link
+   forward, the pick's teal where the person's pick did. */
+.verb[data-forward="point"],
+.verb-words[data-forward="point"] {
+  color: var(--text-1);
+}
+
+.verb[data-forward="pick"],
+.verb-words[data-forward="pick"] {
+  color: var(--teal-text);
+}
+
+/* The picked link's own verb stands on the pick's wash, heavier. Not on the walkthrough's path: there the
+   gold wins, and the gold does not hold 4.5:1 on the wash. */
+.verb[aria-pressed="true"]:not([data-state]),
+.verb-words[data-picked="true"]:not([data-state]) {
+  background: linear-gradient(var(--pick-surface), var(--pick-surface)), var(--surface-2);
+  color: var(--teal-text);
+  font-weight: var(--w-medium);
+}
+
+/* A verb that shows on the walkthrough's path is in the model's gold, and the link in play says its verb
+   heavier. */
+.verb[data-state],
+.verb-words[data-state] {
+  color: var(--gold-text);
+}
+
+.verb[data-state="current"],
+.verb-words[data-state="current"] {
+  font-weight: var(--w-medium);
+}
+
+/* By touch a verb is words and no button: at 24px it is under what a finger needs, so its button stays in the
+   list, out of sight, for a keyboard, and shows only while the keyboard is on it. Links are picked from the
+   card of a part and from the list. */
+.verb:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* A narrow board, which is drawn in the phone's form, draws no verb. */
+.atlas[data-narrow="true"] .verb-words {
+  display: none;
+}
+
+/* The link whose button the keyboard is on, where the map has no place for its verb: its sentence at the
+   pane's lower corner, on a plate with the focus's own ring. The link's line says where the keyboard is by
+   coming forward; this says what the link is. It lies over the map's edge and moves nothing, and the cue to
+   what is out of sight, which a narrow board stands in the other corner, stays over it. */
+.atlas-said {
+  position: absolute;
+  bottom: var(--sp-2);
+  left: var(--sp-2);
+  z-index: 1;
+  max-width: calc(100% - 2 * var(--sp-2));
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+}
+
+/* ───────────── the card under the map ───────────── */
+
+/* The project while nothing is pointed at, then the part or the link that is: a head, two lines of words, and
+   a row for what the subject connects to. */
+.about {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--sp-1) var(--sp-4) var(--sp-3);
+  border-top: 1px solid var(--line-1);
+}
+
+.about-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  min-height: var(--h-sm);
+}
+
+.about-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+  line-height: 20px;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.about-kind {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.about-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  margin: 0 calc(-1 * var(--sp-2)) 0 auto;
+}
+
+/* What is picked goes with the next question: the card says so, before the buttons that let it go and go into
+   it. It is the one place that does, so it shows at every width. */
+.about-head .pill {
+  flex: none;
+  margin-left: auto;
+}
+
+.about-head .pill + .about-tools {
+  margin-left: 0;
+}
+
+.about-words {
+  display: -webkit-box;
+  max-width: 96ch;
+  min-height: 40px;
+  max-height: 40px;
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  font-weight: var(--w-light);
+  line-height: 20px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* A link's name is its sentence, and the card is the one place that says it in full: it takes two lines
+   sooner than it is cut, at every width. The words under it, which say where the code shows the link, keep to
+   one line, so the card is as tall as a part's and nothing moves when one is picked after the other. */
+.about[data-about="link"] .about-head {
+  min-height: calc(var(--h-sm) + var(--sp-2));
+}
+
+.about[data-about="link"] .about-name {
+  display: -webkit-box;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.about[data-about="link"] .about-words {
+  min-height: var(--sp-6);
+  max-height: var(--sp-6);
+  -webkit-line-clamp: 1;
+}
+
+/* The last row: the shapes' names for the project, a part's links, a link's two ends. One line at every
+   width; where a part's links do not fit, the row scrolls sideways, and an end that hides some fades out. */
+.about-band {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--h-sm);
+  margin-top: var(--sp-1);
+}
+
+.about-links {
+  display: flex;
+  gap: var(--sp-2);
+  min-width: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.about-links::-webkit-scrollbar {
+  display: none;
+}
+
+.about-links li {
+  flex: none;
+}
+
+.about-links[data-more="after"] {
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, black calc(100% - 24px), transparent);
+}
+
+.about-links[data-more="before"] {
+  -webkit-mask-image: linear-gradient(to left, black calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to left, black calc(100% - 24px), transparent);
+}
+
+.about-links[data-more="both"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+}
+
+/* A link of the part, or an end of the link: one press points at it. */
+.way {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--h-row);
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.way:focus-visible {
+  outline-offset: -2px;
+}
+
+.way:active {
+  background: var(--surface-3);
+}
+
+.way-mark {
+  color: var(--text-2);
+}
+
+/* What the three shapes are, in words. */
+.about .key {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  list-style: none;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.about .key li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.about .key-mark {
+  flex: none;
+  width: 24px;
+  height: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+}
+
+.about .key-mark[data-kind="thing"] {
+  height: 12px;
+  border-radius: var(--r-pill);
+}
+
+.about .key-mark[data-kind="outside"] {
+  border-style: dashed;
+  border-color: var(--text-3);
+}
+
+/* ───────────── the card, kept to its first line ───────────── */
+
+/* A map taller than its pane takes the card's room: while nothing is picked the project's card keeps to its
+   first line. The place says when (`data-short`), as the map's level tells the page. The card of what was
+   just pressed keeps to its first line too (`data-held`), while the pointer rests on what it pressed and the
+   whole card would cover that: the level's script says when. */
+.place[data-short="true"] .about[data-about="project"] .about-words,
+.place[data-short="true"] .about[data-about="project"] .about-band,
+.about[data-held="true"] .about-words,
+.about[data-held="true"] .about-band {
+  display: none;
+}
+
+.place[data-short="true"] .about[data-about="project"],
+.about[data-held="true"] {
+  padding-bottom: var(--sp-1);
+}
+
+/* A link's sentence has its one line there, in the height every first line has. */
+.about[data-held="true"][data-about="link"] .about-head {
+  min-height: var(--h-sm);
+}
+
+.about[data-held="true"][data-about="link"] .about-name {
+  -webkit-line-clamp: 1;
+}
+
+/* ───────────── the map as a list ───────────── */
+
+.atlas-list {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+}
+
+.list-column {
+  max-width: 760px;
+}
+
+.list-group {
+  margin: var(--sp-5) 0 var(--sp-2);
+}
+
+.list-group:first-child {
+  margin-top: 0;
+}
+
+.list-item {
+  display: block;
+}
+
+/* A part's cell: its name, the first line of what it is for, and at its end what it is. */
+.list-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-4) var(--sp-2) calc(var(--sp-4) - 3px);
+  border-left: 3px solid transparent;
+  font-weight: var(--w-regular);
+  line-height: 20px;
+}
+
+.list-name {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+  line-height: 20px;
+}
+
+.list-ns {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+
+.list-ns:empty {
+  display: none;
+}
+
+.list-ns .part-n {
+  box-shadow: none;
+}
+
+.list-about {
+  grid-column: 1;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-kind {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  white-space: nowrap;
+}
+
+/* In play: the gold pair. Picked: the person's, over it. Both keep their ground under a press. */
+button.list-part[data-state="current"],
+button.list-part[data-state="current"]:active {
+  border-left-color: var(--gold-text);
+  background: var(--gold-surface);
+  transition: none;
+}
+
+button.list-part[aria-pressed="true"],
+button.list-part[aria-pressed="true"]:active {
+  border-left-color: var(--teal-text);
+  background: var(--pick-surface);
+  transition: none;
+}
+
+/* Under a part, the links that leave it: the words, and at the row's end the link's place in the code. */
+.list-links {
+  padding: 0 var(--sp-2) var(--sp-2) var(--sp-4);
+  list-style: none;
+}
+
+.list-link .link-way {
+  flex: none;
+  width: 16px;
+  color: var(--text-2);
+}
+
+.list-link .link-words {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-link .link-at {
+  flex: none;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+/* On the walkthrough's path: a gold leading edge; the link in play wears the wash too. */
+.list-link[data-state] {
+  border-left-color: var(--gold-text);
+}
+
+.list-link[data-state="current"],
+.list-link[data-state="current"]:active {
+  background: var(--gold-surface);
+  transition: none;
+}
+
+.list-link[aria-pressed="true"],
+.list-link[aria-pressed="true"]:active {
+  border-left-color: var(--teal-text);
+  background: var(--pick-surface);
+  color: var(--teal-text);
+  font-weight: var(--w-medium);
+  transition: none;
+}
+
+.list-link[aria-pressed="true"] .link-at,
+.list-link[aria-pressed="true"] .link-way {
+  color: inherit;
+}
+
+/* ───────────── hover, where a pointer hovers ───────────── */
+
+@media (hover: hover) {
+  .part:hover:not(:active):not([aria-pressed="true"]):not([data-state="current"]):not([aria-current="location"]) {
+    background: var(--surface-1);
+  }
+
+  /* An area's ground is that same ground: a card inside one takes the control's fill, so it does not look
+     hollow, and its words the first ink. */
+  .part[data-ground="area"]:hover:not(:active):not([aria-pressed="true"]):not([data-state="current"]):not([aria-current="location"]) {
+    background: var(--surface-3);
+  }
+
+  .part[data-ground="area"]:hover:not(:active):not([aria-pressed="true"]):not([data-state="current"]):not([aria-current="location"]) .part-name,
+  .part[data-ground="area"]:hover:not(:active):not([aria-pressed="true"]):not([data-state="current"]):not([aria-current="location"]) .part-note {
+    color: var(--text-1);
+  }
+
+  .way:hover:not(:active) {
+    background: var(--surface-1);
+  }
+
+  /* Under the pointer a verb's words take the first ink, as its line does; one that wears the pick's teal or
+     the path's gold keeps it. */
+  .verb:hover {
+    color: var(--text-1);
+  }
+
+  .verb[data-forward="pick"]:hover,
+  .verb[aria-pressed="true"]:not([data-state]):hover {
+    color: var(--teal-text);
+  }
+
+  .verb[data-state]:hover {
+    color: var(--gold-text);
+  }
+}
+
+/* ───────────── wide, with a mouse ───────────── */
+
+/* A mouse can press 24px: the words on the map are the links' own buttons, and the words alone step aside. */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (pointer: fine) {
+  @media not all and (any-pointer: coarse) {
+    .verb:not(.visually-hidden) {
+      width: max-content;
+      height: auto;
+      margin: 0;
+      padding: var(--sp-1) calc(var(--sp-1) + var(--trail, 0px)) var(--sp-1) calc(var(--sp-1) + var(--lead, 0px));
+      overflow: visible;
+      clip: auto;
+    }
+
+    .verb-words {
+      display: none;
+    }
+  }
+}
+
+/* ───────────── a board too narrow for the card's one row ───────────── */
+
+/* This is the card's and the list's own width, whichever form the map is drawn in. */
+@container board (max-width: 599px) {
+  .atlas-list {
+    padding: var(--sp-4);
+  }
+
+  /* In the list a link's place in the code goes under its words, and the words take the lines they need. */
+  .list-link {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: var(--sp-2);
+    padding-bottom: var(--sp-2);
+  }
+
+  .list-link .link-words {
+    flex: 1 1 0;
+    white-space: normal;
+  }
+
+  .list-link .link-at {
+    flex: 0 0 100%;
+    padding-left: var(--sp-5);
+  }
+
+  /* The card is as tall as its state needs. What a part is stands under its name, and under that the pill
+     that says it goes with the next question. */
+  .about {
+    padding: var(--sp-1) var(--sp-4) var(--sp-2);
+  }
+
+  .about-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sp-2);
+  }
+
+  .about-kind {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-bottom: var(--sp-1);
+  }
+
+  .about-tools {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 0;
+  }
+
+  .about-head .pill {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: start;
+    margin: 0 0 var(--sp-1);
+  }
+
+  /* A link's name is its sentence, and needs no word for its kind. Where the code shows it may take two lines. */
+  .about[data-about="link"] .about-kind {
+    display: none;
+  }
+
+  .about[data-about="link"] .about-words {
+    min-height: 0;
+    max-height: 40px;
+    -webkit-line-clamp: 2;
+  }
+
+  /* At rest the row above already names the project: the card is the count with who drew the map, and the key. */
+  .about[data-about="project"] .about-name,
+  .about[data-about="project"] .about-words {
+    display: none;
+  }
+
+  .about[data-about="project"] .about-head {
+    min-height: 0;
+    padding-top: var(--sp-2);
+  }
+
+  .about[data-about="project"] .about-kind {
+    white-space: normal;
+  }
+}
+
+/* ───────────── a short board ───────────── */
+
+/* With little height the card under the map keeps its first row: the name, and the way in. */
+@container board (max-height: 420px) {
+  .about-words,
+  .about-band {
+    display: none;
+  }
+
+  .about {
+    padding-bottom: var(--sp-1);
+  }
+}
+
+/* With less the card steps aside, and the map keeps the room. */
+@container board (max-height: 330px) {
+  .about {
+    display: none;
+  }
+}
+
+/* ───────────── colours the person's system forces ───────────── */
+
+/* A forced palette drops the washes and the rings drawn as shadows: what is picked takes a solid outline in
+   its highlight colour, what is in play a double one, and the lines the ink of its text. */
+@media (forced-colors: active) {
+  .part[aria-pressed="true"],
+  .part[aria-current="location"],
+  .list-part[aria-pressed="true"],
+  .list-link[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .part[data-state="current"],
+  .list-part[data-state="current"] {
+    outline: 4px double Highlight;
+    outline-offset: -4px;
+  }
+
+  .atlas-links .link {
+    stroke: CanvasText;
+  }
+
+  .atlas-links .tip {
+    fill: CanvasText;
+  }
+
+  /* Brought forward, a link keeps the ink of its text for the pointer and the keyboard, heavier; the links the
+     person's pick brought forward take the highlight colour, as what is picked does. */
+  .atlas-links .link[data-forward="point"] {
+    stroke: CanvasText;
+  }
+
+  .atlas-links .tip[data-forward="point"] {
+    fill: CanvasText;
+  }
+
+  .atlas-links .link[data-forward="pick"] {
+    stroke: Highlight;
+  }
+
+  .atlas-links .tip[data-forward="pick"] {
+    fill: Highlight;
+  }
+}
+
+/* ───────────── the parts an open pull request's change touches ───────────── */
+
+/* A ring around the part's card in the accent, apart from the model's gold, with the count of the change's
+   files that lie there on its lower corner. The script gives it the card's own place and size; it stands out of
+   that as the reading ring does, one line further, so the two are both seen on a part read while it is ringed. */
+.part-change {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -7px;
+  padding: 3px;
+  border: 2px solid var(--accent);
+  border-radius: var(--r-lg);
+  pointer-events: none;
+}
+
+.part-change[hidden] {
+  display: none;
+}
+
+/* The count: a pill on the ring's lower right corner, half outside it, as a stop's badge stands on the upper left. */
+.part-change-n {
+  position: absolute;
+  right: -9px;
+  bottom: -11px;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 var(--sp-1);
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface-2);
+  color: var(--surface-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.atlas-outside {
+  flex: none;
+  padding: var(--sp-1) var(--sp-4) var(--sp-2);
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+  font-size: var(--fs-sm);
+  line-height: 16px;
+}
+
+.atlas-outside[hidden] {
+  display: none;
+}

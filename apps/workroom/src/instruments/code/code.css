@@ -1,0 +1,902 @@
+/* The code instrument: the project's files, the editor and the preview with its console. Colours, type,
+   spacing, shape and motion are tokens.css's. Type here is weight 400 and up: the canvas is drawn smaller
+   and at an angle when the stage is in depth, and thin strokes break up there. */
+
+.code-root {
+  position: relative;
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+  container: code / inline-size;
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-regular);
+  line-height: 1.4;
+}
+
+.code-root [hidden] {
+  display: none;
+}
+
+/* The sizes that change with the room the canvas has. The middle set is the default; a wide canvas (the
+   32-inch window) reads from further back and gets larger type, a narrow one gets a tighter rail. */
+.code-grid {
+  --code-fs: var(--fs-lg);
+  --code-ui: var(--fs-lg);
+  --code-small: var(--fs-sm);
+  --code-lh: calc(var(--code-fs) + var(--sp-2));
+  --code-rail: calc(var(--sp-6) * 6);
+  --code-head: calc(var(--sp-5) + var(--sp-4));
+  --code-row: var(--sp-6);
+  --code-console: calc(var(--code-lh) * 6);
+
+  display: grid;
+  grid-template-columns: var(--code-rail) minmax(0, var(--code-a, 54fr)) auto minmax(0, var(--code-b, 46fr));
+  block-size: 100%;
+}
+
+@container code (min-width: 1400px) {
+  .code-grid {
+    --code-fs: var(--fs-xl);
+    --code-ui: var(--fs-xl);
+    --code-small: var(--fs-md);
+    --code-rail: calc(var(--sp-6) * 7);
+    --code-head: calc(var(--sp-6) + var(--sp-3));
+    --code-row: calc(var(--sp-6) + var(--sp-1));
+  }
+}
+
+@container code (max-width: 1100px) {
+  .code-grid {
+    --code-fs: var(--fs-md);
+    --code-ui: var(--fs-md);
+    --code-rail: calc(var(--sp-6) * 4.5);
+    --code-head: calc(var(--sp-6) + var(--sp-1));
+    --code-row: calc(var(--sp-5) + var(--sp-1));
+    --code-console: calc(var(--code-lh) * 5);
+  }
+}
+
+/* --- What the three columns share ------------------------------------------- */
+
+.code-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+  block-size: var(--code-head);
+  padding-inline: var(--sp-4) var(--sp-3);
+  border-block-end: 1px solid var(--line-1);
+  background: var(--surface-1);
+}
+
+.code-label {
+  flex: none;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.code-title {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-size: var(--code-ui);
+  font-weight: var(--w-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-meta {
+  flex: none;
+  color: var(--text-2);
+  font-size: var(--code-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.code-meta[data-level="error"] {
+  color: var(--amber-text);
+}
+
+.code-gap {
+  flex: 1 1 0;
+}
+
+.code-glyph {
+  flex: none;
+  inline-size: var(--sp-4);
+  block-size: var(--sp-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.code-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: calc(var(--sp-5) + var(--sp-1));
+  block-size: calc(var(--sp-5) + var(--sp-1));
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.code-icon:hover:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+.code-icon:disabled {
+  visibility: hidden;
+}
+
+.code-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-block-size: calc(var(--sp-5) + var(--sp-1));
+  padding: 0 var(--sp-3) 0 var(--sp-2);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface-3);
+  color: var(--text-1);
+  font: inherit;
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+
+.code-btn:hover:not(:disabled) {
+  background: var(--surface-3-hover);
+}
+
+.code-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.code-btn .code-glyph {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* A failure is a caution, and deleting a file is one the person can still walk back from. */
+.code-btn-warn {
+  background: var(--amber-surface);
+  color: var(--amber-text);
+}
+
+/* --- The files --------------------------------------------------------------- */
+
+.code-files {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border-inline-end: 1px solid var(--line-1);
+  background: var(--surface-1);
+}
+
+.code-list {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--sp-1) / 2);
+  min-block-size: 0;
+  margin: 0;
+  padding: var(--sp-2);
+  overflow: auto;
+  list-style: none;
+}
+
+.code-item {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sp-1) / 2);
+  min-block-size: var(--code-row);
+  padding-inline-end: var(--sp-1);
+  border-radius: var(--r-sm);
+  transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.code-item[data-front="true"] {
+  background: var(--surface-2);
+  box-shadow: 0 0 0 0.5px var(--line-2);
+}
+
+/* The file the persona is touching: the worker's gold, with her violet at its edge. */
+.code-item[data-lit="true"] {
+  background: var(--gold-surface);
+  box-shadow: inset 2px 0 0 var(--violet);
+}
+
+.code-item[data-front="true"][data-lit="true"] {
+  background: linear-gradient(var(--gold-surface), var(--gold-surface)), var(--surface-2);
+  box-shadow: inset 2px 0 0 var(--violet), 0 0 0 0.5px var(--line-2);
+}
+
+.code-item[data-asking="true"] {
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  padding: var(--sp-2);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 0.5px var(--line-2);
+}
+
+.code-ask {
+  flex: 1 1 100%;
+  font-size: var(--fs-md);
+}
+
+.code-file {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+  min-block-size: var(--code-row);
+  padding: 0 var(--sp-1) 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: var(--code-ui);
+  text-align: start;
+  cursor: pointer;
+}
+
+.code-file:disabled {
+  cursor: default;
+}
+
+.code-item[data-front="true"] .code-file {
+  color: var(--text-1);
+  font-weight: var(--w-medium);
+}
+
+.code-name {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-count {
+  flex: none;
+  color: var(--text-3);
+  font-size: var(--code-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The file in front carries its tools where its line count would be. */
+.code-item[data-tools="true"] .code-count {
+  display: none;
+}
+
+.code-field {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: calc(var(--code-row) - var(--sp-1));
+  margin-inline-start: var(--sp-1);
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font: inherit;
+  font-size: var(--code-ui);
+}
+
+.code-field::placeholder {
+  color: var(--text-3);
+}
+
+.code-notice {
+  flex: none;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-block-start: 1px solid var(--line-1);
+  background: var(--amber-surface);
+  color: var(--amber-text);
+  font-size: var(--fs-sm);
+}
+
+/* --- The editor: a text box over a coloured copy of its text ----------------- */
+
+.code-edit {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.code-scroll {
+  flex: 1 1 0;
+  position: relative;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.code-edit[data-empty="true"] .code-scroll {
+  display: none;
+}
+
+.code-empty {
+  flex: 1 1 0;
+  display: none;
+  place-items: center;
+  margin: 0;
+  padding: var(--sp-5);
+  color: var(--text-2);
+  font-size: var(--code-ui);
+  text-align: center;
+}
+
+.code-edit[data-empty="true"] .code-empty {
+  display: grid;
+}
+
+/* As wide as its longest line and never narrower than the editor, so the text box over it never has to
+   scroll by itself: the sheet scrolls, and the numbers ride along. */
+.code-sheet {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  inline-size: max-content;
+  min-inline-size: 100%;
+  min-block-size: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--code-fs);
+  font-variant-ligatures: none;
+  line-height: var(--code-lh);
+  tab-size: 2;
+}
+
+.code-gutter-box {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  background: var(--surface-2);
+}
+
+.code-gutter {
+  min-inline-size: calc(2ch + var(--sp-5) + var(--sp-3));
+  padding: var(--sp-3) var(--sp-3) var(--sp-5) var(--sp-4);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: pre;
+  user-select: none;
+}
+
+.code-text {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.code-ink,
+.code-input {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-5) var(--sp-5) var(--sp-1);
+  font: inherit;
+  letter-spacing: 0;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code-ink {
+  position: relative;
+  pointer-events: none;
+}
+
+.code-row {
+  block-size: var(--code-lh);
+}
+
+.code-input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text-1);
+}
+
+/* Out of the flat pose nothing here takes the pointer; the wheel still scrolls the sheet under it. */
+.code-root[data-interactive="false"] .code-input {
+  pointer-events: none;
+}
+
+/* The code's inks. */
+.code-k-comment {
+  color: var(--text-2);
+  font-style: italic;
+}
+
+.code-k-string {
+  color: var(--green-text);
+}
+
+.code-k-number {
+  color: var(--amber-text);
+}
+
+.code-k-keyword {
+  color: var(--accent-text);
+}
+
+/* What the persona is touching: a wash across the lines, her violet at the gutter's edge, and a caret
+   where she is typing. */
+.code-light,
+.code-mark {
+  position: absolute;
+  inset-inline: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity calc(var(--dur) * 3) var(--ease);
+}
+
+.code-light {
+  background: var(--gold-surface);
+}
+
+.code-light[data-kind="aim"] {
+  background: var(--violet-surface);
+}
+
+.code-mark {
+  inset-inline: auto 0;
+  inline-size: 2px;
+  background: var(--violet);
+}
+
+.code-light[data-on="true"],
+.code-mark[data-on="true"] {
+  opacity: 1;
+  transition-duration: 0ms;
+}
+
+.code-caret {
+  position: absolute;
+  inline-size: 2px;
+  block-size: var(--code-lh);
+  border-radius: 1px;
+  background: var(--violet);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.code-caret[data-on="true"] {
+  opacity: 1;
+}
+
+/* --- The split, the preview and the console ---------------------------------- */
+
+.code-split {
+  position: relative;
+  inline-size: 1px;
+  background: var(--line-1);
+}
+
+.code-root[data-interactive="true"] .code-split {
+  cursor: col-resize;
+}
+
+/* A wider place to take hold of than the hairline shows. */
+.code-root[data-interactive="true"] .code-split::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(var(--sp-1) * -1);
+  z-index: 3;
+}
+
+.code-view {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.code-state {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-inline-start: var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--code-small);
+}
+
+.code-dot {
+  inline-size: var(--sp-2);
+  block-size: var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--text-3);
+}
+
+.code-state[data-state="ok"] .code-dot {
+  background: var(--green-line);
+}
+
+.code-state[data-state="loading"] .code-dot {
+  background: var(--violet);
+}
+
+.code-state[data-state="error"],
+.code-state[data-state="stuck"] {
+  color: var(--amber-text);
+}
+
+.code-state[data-state="error"] .code-dot,
+.code-state[data-state="stuck"] .code-dot {
+  background: var(--amber);
+}
+
+.code-state[data-state="behind"] {
+  color: var(--amber-text);
+}
+
+.code-state[data-state="behind"] .code-dot {
+  background: var(--amber);
+}
+
+/* The project holds a change the preview has not run: said over the page that is still shown. */
+.code-behind {
+  flex: none;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-block-end: 1px solid var(--line-1);
+  background: var(--amber-surface);
+  color: var(--amber-text);
+  font-size: var(--code-small);
+}
+
+.code-frame {
+  flex: 1 1 0;
+  position: relative;
+  min-block-size: 0;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.code-frame iframe {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.code-root[data-interactive="false"] .code-frame iframe {
+  pointer-events: none;
+}
+
+/* Where the person may look round the project, the page in the preview is theirs to scroll and try. */
+.code-root[data-interactive="false"][data-looking="true"] .code-frame iframe {
+  pointer-events: auto;
+}
+
+/* A reload passes over the preview once: her violet along its head, the worker's gold across it. */
+.code-frame::before,
+.code-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity calc(var(--dur) * 3) var(--ease);
+}
+
+.code-frame::before {
+  inset: 0 0 auto 0;
+  block-size: 2px;
+  background: var(--violet);
+  transform-origin: 0 50%;
+}
+
+.code-frame::after {
+  inset: 0;
+  background: var(--gold-surface);
+}
+
+.code-frame[data-sweep="true"]::before,
+.code-frame[data-sweep="true"]::after {
+  opacity: 1;
+  transition-duration: 0ms;
+}
+
+.code-blank {
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--sp-5);
+  color: var(--text-2);
+  font-size: var(--code-ui);
+  text-align: center;
+}
+
+.code-console {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  border-block-start: 1px solid var(--line-1);
+  background: var(--surface-1);
+}
+
+.code-console-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  inline-size: 100%;
+  block-size: calc(var(--code-head) - var(--sp-1));
+  padding: 0 var(--sp-3) 0 var(--sp-4);
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.code-console-head:disabled {
+  cursor: default;
+}
+
+.code-console-head .code-glyph {
+  transition: transform var(--dur) var(--ease);
+}
+
+.code-root[data-console="closed"] .code-console-head .code-glyph {
+  transform: rotate(-90deg);
+}
+
+.code-console-lines {
+  block-size: var(--code-console);
+  margin: 0;
+  padding: 0 0 var(--sp-2);
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  line-height: calc(var(--fs-md) + var(--sp-2));
+}
+
+/* Closed, or with nothing printed, the drawer is only its head and the preview has the room. */
+.code-root[data-console="closed"] .code-console-lines,
+.code-console-lines:empty {
+  display: none;
+}
+
+.code-console-line {
+  display: grid;
+  grid-template-columns: 5ch minmax(0, 1fr);
+  gap: var(--sp-2);
+  padding: calc(var(--sp-1) / 2) var(--sp-3) calc(var(--sp-1) / 2) var(--sp-4);
+  transition: background-color calc(var(--dur) * 3) var(--ease);
+}
+
+.code-level {
+  color: var(--text-3);
+}
+
+.code-said {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.code-console-line[data-level="info"] .code-level {
+  color: var(--accent-text);
+}
+
+.code-console-line[data-level="warn"] .code-level,
+.code-console-line[data-level="error"] .code-level {
+  color: var(--amber-text);
+}
+
+.code-console-line[data-level="error"] {
+  background: var(--amber-surface);
+  color: var(--amber-text);
+}
+
+/* The drawer's own line on what it did not keep: said in the type the page's lines are not. */
+.code-console-over {
+  color: var(--text-2);
+  font-family: var(--font-ui);
+}
+
+/* The lines she is reading. */
+.code-console-line[data-fresh="true"] {
+  background: var(--gold-surface);
+  box-shadow: inset 2px 0 0 var(--violet);
+}
+
+.code-console-line[data-level="error"][data-fresh="true"] {
+  background: linear-gradient(var(--gold-surface), var(--gold-surface)), var(--amber-surface);
+}
+
+/* --- Motion ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A line she types is uncovered from its first character to its last. */
+  .code-row[data-fresh="true"] {
+    animation: code-type var(--code-ms, var(--dur)) linear backwards;
+  }
+
+  .code-frame[data-sweep="true"]::before {
+    animation: code-sweep calc(var(--dur) * 4) var(--ease) backwards;
+  }
+
+  .code-frame[data-sweep="true"]::after {
+    animation: code-flash calc(var(--dur) * 4) var(--ease) forwards;
+  }
+}
+
+@keyframes code-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 calc(100% - var(--code-chars, 80) * 1ch) 0 0);
+  }
+}
+
+@keyframes code-sweep {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes code-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-root *,
+  .code-root *::before,
+  .code-root *::after {
+    transition-duration: 150ms;
+    animation: none;
+  }
+}
+
+/* --- In the hand ---------------------------------------------------------------
+   After every rule it sets aside, so that it holds where the two meet. */
+
+/* A canvas held in the hand names its room `hand`. In a narrow room that is not much wider than it is high
+   (a phone held upright) the three columns are one: the files as a strip along the top, the editor under it,
+   the preview and its console under that. A phone on its side has a wide, low room, and keeps the columns. */
+@container hand (max-width: 640px) and (max-aspect-ratio: 3/2) {
+  .code-grid {
+    --code-fs: var(--fs-md);
+    --code-ui: var(--fs-md);
+    --code-head: calc(var(--sp-6) + var(--sp-1));
+    --code-row: calc(var(--sp-6) + var(--sp-1));
+    --code-console: calc(var(--code-lh) * 3);
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 11fr) minmax(0, 9fr);
+  }
+
+  .code-files {
+    flex-direction: row;
+    align-items: center;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--line-1);
+  }
+
+  /* The strip is the files alone: their heading goes, and the button that adds one stands at its end. */
+  .code-files > .code-head {
+    order: 2;
+    block-size: auto;
+    padding: 0 var(--sp-2) 0 0;
+    border: 0;
+    background: none;
+  }
+
+  .code-files > .code-head .code-label,
+  .code-files > .code-head .code-gap,
+  .code-root[data-interactive="false"] .code-files > .code-head {
+    display: none;
+  }
+
+  .code-list {
+    flex-direction: row;
+    gap: var(--sp-1);
+    padding: var(--sp-1) var(--sp-2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .code-item,
+  .code-file {
+    flex: none;
+  }
+
+  .code-name {
+    flex: none;
+  }
+
+  .code-count {
+    display: none;
+  }
+
+  .code-split {
+    display: none;
+  }
+
+  .code-view {
+    border-block-start: 1px solid var(--line-1);
+  }
+}
+
+/* A low room (a phone on its side): the console keeps two lines, so that the preview above it has room, and
+   the preview's head is its page's name, how it stands and Run. */
+@container hand (max-height: 320px) {
+  .code-grid {
+    --code-console: calc(var(--code-lh) * 2);
+  }
+
+  .code-view > .code-head > .code-label {
+    display: none;
+  }
+}
+
+/* In the hand, under a finger: a file's name, the console's head and the buttons are 40px high at the least.
+   Where the pointer is fine, and on the big screen, whose canvas names no room `hand`, nothing changes. */
+@media (pointer: coarse) {
+  @container hand (min-width: 0) {
+    .code-grid {
+      --code-row: calc(var(--sp-6) + var(--sp-2));
+      --code-head: calc(var(--sp-6) + var(--sp-3));
+    }
+
+    /* Taller, and little wider: beside the file in front the two of them leave its name room. */
+    .code-icon {
+      inline-size: calc(var(--sp-6) + var(--sp-1));
+      block-size: calc(var(--sp-6) + var(--sp-2));
+    }
+
+    .code-btn {
+      min-block-size: calc(var(--sp-6) + var(--sp-2));
+    }
+  }
+
+  /* In one column the editor's head holds nothing to press, and gives its height to the text. */
+  @container hand (max-width: 640px) and (max-aspect-ratio: 3/2) {
+    .code-edit > .code-head {
+      block-size: calc(var(--sp-6) + var(--sp-1));
+    }
+  }
+}

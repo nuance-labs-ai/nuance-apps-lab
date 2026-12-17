@@ -1,0 +1,16 @@
+// Every target's bundle id follows this. To run on an iPhone, set your own in
+// Signing.xcconfig: an app id belongs to one team, and this one is taken.
+ASSISTANT_BUNDLE_ID = ai.nuancelabs.assistant
+
+// The keychain group the app shares with its widgets, where her latest frames
+// for the Dynamic Island go. Both targets' entitlements and Info.plists name it.
+// Development profiles allow a team's keychain groups as they are.
+ASSISTANT_KEYCHAIN_GROUP = $(AppIdentifierPrefix)$(ASSISTANT_BUNDLE_ID).island
+
+// The app's entitlements: the keychain group. Signing.xcconfig can set it to
+// Assistant/SideButton.entitlements, the keychain group and the side button.
+ASSISTANT_ENTITLEMENTS = Assistant/Assistant.entitlements
+
+// Your team, for running on an iPhone: copy Signing.xcconfig.example to
+// Signing.xcconfig (gitignored). The Simulator needs neither.
+#include? "Signing.xcconfig"

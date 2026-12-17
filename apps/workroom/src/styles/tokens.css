@@ -1,0 +1,267 @@
+/* ============================================================================
+   Cupertino 7 tokens, from the Dyad design system (v4). The :root
+   block and the dark block are kept verbatim, so a retheme there can be
+   copied here. The page follows the OS scheme. Every colour on the page is
+   one of these tokens or one of the room's own at the foot of this file,
+   which is also where the few values this page sets deeper than the
+   system's are.
+
+   The rules the other stylesheets follow:
+   - One blue tint for action, focus and links. Red is for ending the call
+     and nothing else. Amber is caution, and a failure is a caution. Green is
+     health, gold marks what the worker touches, violet is the persona, teal
+     is the person.
+   - Cards and rows get a hairline, never a shadow. Shadow and glass are for
+     what floats.
+   - Spacing sits on the 4px grid. One type scale, no half pixels.
+   - Values marked "derived" are shades computed from Cupertino 7 colours for
+     small-text contrast; everything else is canonical.
+   ============================================================================ */
+
+:root {
+  /* --- Surfaces — the C7 light set ---------------------------------------- */
+  --bg: #efeff4;               /* --bg-base */
+  --surface-1: #f7f7f7;        /* --bg-bar-opaque: bars, shelves, panels */
+  --surface-2: #ffffff;        /* --bg-content: cards, inputs, rows */
+  --surface-3: #e5e5ea;        /* gray-5: control fills */
+  --surface-3-hover: #d1d1d6;  /* gray-4 */
+  --line-1: rgba(0, 0, 0, 0.1);/* --hairline-soft: seams, row separators */
+  --line-2: #c7c7cc;           /* --hairline / --border-field: control edges */
+  --text-1: #000000;           /* --fg */
+  --text-2: #6f6f74;           /* --fg-2 */
+  --text-3: #8e8e93;           /* --fg-3 — C7's own tertiary grade */
+
+  /* --- The tint — one blue ------------------------------------------------ */
+  --accent: #007aff;
+  --accent-strong: #0062cc;    /* --blue-press */
+  --accent-surface: rgba(0, 122, 255, 0.1);
+  --accent-text: #0062cc;
+  --link: #007aff;
+
+  /* --- Semantics — tinted fills with deep text; solid only where it must -- */
+  /* RECORDING and destruction. C7 --red. */
+  --red: #ff3b30;
+  --red-strong: #c0362c;       /* derived: white small text needs the shade */
+  --red-deep: #c0362c;
+  --red-surface: rgba(255, 59, 48, 0.12);
+  --red-line: #ff3b30;
+  --red-text: #c0362c;         /* derived from --red */
+
+  /* Caution — C7 --orange. */
+  --amber: #ff9500;
+  --amber-deep: #8f5600;       /* derived */
+  --amber-surface: rgba(255, 149, 0, 0.14);
+  --amber-text: #8f5600;       /* derived */
+
+  /* Health — C7 --green. */
+  --green: #4cd964;
+  --green-deep: rgba(76, 217, 100, 0.16);
+  --green-line: #2f9e46;       /* derived */
+  --green-text: #1e7f36;       /* derived */
+
+  /* Marks worth keeping — C7 --yellow, shaded for text. */
+  --gold: #cc9f00;             /* derived from #FFCC00 */
+  --gold-deep: #8f6a00;        /* derived */
+  --gold-text: #8f6a00;
+
+  /* Script identities: AGENT is C7 --purple, USER is C7 --teal. */
+  --violet: #8e44e0;
+  --violet-surface: rgba(142, 68, 224, 0.14);
+  --violet-text: #6a2fb8;      /* derived */
+  --teal: #5ac8fa;
+  --teal-surface: rgba(90, 200, 250, 0.18);
+  --teal-text: #086289;        /* derived */
+
+  /* --- Video scrims + materials ------------------------------------------- */
+  --scrim: #000000aa;
+  --scrim-soft: #00000099;
+  --pill-scrim: rgba(28, 28, 34, 0.72);   /* --bg-bar (dark) over video */
+  --material: rgba(255, 255, 255, 0.72);  /* --bg-overlay: floating panels */
+  --blur-panel: saturate(180%) blur(20px);
+
+  /* --- Type — the C7 voice: a thin grotesque ------------------------------ */
+  --font-ui: "Helvetica Neue", Helvetica, "Hanken Grotesk", -apple-system,
+    BlinkMacSystemFont, Arial, sans-serif;
+  --w-light: 300;   /* body default — the system's thinness */
+  --w-regular: 400;
+  --w-medium: 500;  /* buttons, emphasis */
+  --fs-micro: 10px;
+  --fs-xs: 11px;    /* --fs-micro in C7 */
+  --fs-sm: 12px;    /* caption */
+  --fs-md: 13px;    /* footnote — the console default */
+  --fs-lg: 14px;    /* subhead */
+  --fs-xl: 16px;    /* body */
+  --fs-2xl: 18px;
+  --tracking-caps: 0.06em;
+
+  /* --- Spacing — the 4px grid --------------------------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* --- Shape — C7 radii ---------------------------------------------------- */
+  --r-sm: 6px;      /* tags, chips */
+  --r-md: 10px;     /* buttons, fields, segmented */
+  --r-lg: 14px;     /* cards, sheets, popovers */
+  --r-pill: 999px;
+
+  /* --- Elevation — hairlines on cards; shadow only on floaters ------------- */
+  --shadow: none;
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.18);
+
+  /* --- Motion — the system's curve ----------------------------------------- */
+  --dur: 180ms;                                /* --c7-dur-fast */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);      /* --c7-ease */
+
+  color-scheme: light;
+}
+
+/* DARK MODE — the Cupertino 7 dark set, following the OS. Semantic
+   surfaces become translucent tints over the dark grounds (the C7 dark
+   idiom); the video/studio ISLANDS keep their scoped SOLID grounds — a
+   tint over live video washes out — and are no-ops when the whole app
+   is already dark. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16161a;
+    --surface-1: #1c1c22;
+    --surface-2: #1f1f25;
+    --surface-3: #3a3a40;
+    --surface-3-hover: #48484e;
+    --line-1: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.22);
+    --text-1: rgba(255, 255, 255, 0.93);
+    --text-2: rgba(235, 235, 245, 0.6);
+    --text-3: rgba(235, 235, 245, 0.48);
+    --accent: #0a84ff;
+    --accent-strong: #0a84ff;
+    --accent-surface: rgba(10, 132, 255, 0.24);
+    --accent-text: #9cc8ff;
+    --link: #0a84ff;
+    --red: #ff453a;
+    --red-strong: #d93a30;   /* derived: 11px white chips need the shade */
+    --red-deep: #7e221c;
+    --red-surface: rgba(255, 69, 58, 0.18);
+    --red-line: #ff453a;
+    --red-text: #ff8a82;
+    --amber: #ff9f0a;
+    --amber-deep: #8f5600;
+    --amber-surface: rgba(255, 159, 10, 0.16);
+    --amber-text: #ffb340;
+    --green: #30d158;
+    --green-deep: rgba(48, 209, 88, 0.18);
+    --green-line: #30d158;
+    --green-text: #6bdb8d;
+    --gold: #ffd60a;
+    --gold-deep: #8f6a00;
+    --gold-text: #ffd60a;
+    --violet: #bf5af2;
+    --violet-surface: rgba(191, 90, 242, 0.2);
+    --violet-text: #dcaef8;
+    --teal: #64d2ff;
+    --teal-surface: rgba(100, 210, 255, 0.18);
+    --teal-text: #9be0ff;
+    --material: rgba(44, 44, 52, 0.62);
+    --shadow-pop: 0 12px 34px rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+}
+
+/* The DARK-ISLAND set: the Cupertino 7 dark values, scoped where an island
+   begins, so what sits with live video stays dark in light mode too. Islands
+   re-declare `color` itself: descendants would otherwise inherit the body's
+   computed ink and paint black on the dark ground. Semantic grounds are
+   solid here; a tint washes out beside moving video.
+
+   This page has one island: the persona's panel, which holds her picture
+   and her words. The call's controls are in the dock, outside it, in the
+   page's own scheme. */
+.island {
+  --bg: #16161a;
+  --surface-1: #1c1c22;
+  --surface-2: #1f1f25;
+  --surface-3: #3a3a40;
+  --surface-3-hover: #48484e;
+  --line-1: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.22);
+  --text-1: rgba(255, 255, 255, 0.93);
+  --text-2: rgba(235, 235, 245, 0.6);
+  --text-3: rgba(235, 235, 245, 0.48);
+  --accent: #0a84ff;
+  --accent-strong: #0a84ff;
+  --accent-surface: rgba(10, 132, 255, 0.24);
+  --accent-text: #9cc8ff;
+  --amber-surface: #4a3410;      /* solid */
+  --amber-text: #ffb340;
+  color: var(--text-1);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+/* --- Additions for Workroom ----------------------------------------------------
+   What this page needs that the system does not name, and the values it sets deeper than the system's. */
+:root {
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* What the worker touches on an instrument: the cells being written, the shape being placed.
+     Derived: the Cupertino 7 yellow (#FFCC00) at 0.14 alpha, a wash for --surface-2 only. */
+  --gold-surface: rgba(255, 204, 0, 0.14);
+
+  /* The second ink a grade stronger, for small labels that lie on a control's fill (--surface-3): the unchecked
+     choices of a segmented control, a tag. The light fill takes the second ink as it is. */
+  --text-2-strong: var(--text-2);
+
+  /* What is written on the solid red: white, the system's own pairing for a button that ends something. */
+  --red-label: #ffffff;
+
+  /* The room. A soft rose-lavender light falls from the upper left onto a white floor; the panels
+     stand on the floor and it mirrors them. These are the room's own colours: Cupertino 7 names
+     grounds for pages and bars, not for a lit space. */
+  --room-light: #ead9e4;       /* the tint in the upper left corner */
+  --room-wall: #f3eef4;        /* the wall behind the panels */
+  --room-floor: #ffffff;       /* the floor at the viewer's feet */
+  --panel-edge: rgba(0, 0, 0, 0.42);   /* the hairline that draws a panel's outline against the wall */
+  --floor-shine: 0.17;         /* how much of a dark panel the floor gives back, at the panel's foot */
+  --floor-shine-light: 0.5;    /* and of a light one */
+  --floor-fade-from: 69%;      /* how far up a panel the mirror image reaches (100% = none of it): 31 hundredths,
+                                  the floor's height under a panel (22 to its 71, stage.css), so it ends at the room's foot */
+  --floor-gap: 12px;           /* the sliver of floor between a panel's foot and its mirror image */
+  --fold-shade: 0.07;          /* how much darker a panel is at the seam than at its outer edge, in depth */
+  /* The shadow that makes it so, made from that number: the built stylesheet rounds a colour's own alpha to
+     the nearest 1/255, and carries a number as written. */
+  --fold-shadow: rgba(0, 0, 0, var(--fold-shade));
+}
+
+/* The light scheme's inks, set deeper than the system's. Derived: in the system's shades small text reads under
+   4.5:1 on the room's wall, under its corner light and on a control's fill. The query is the dark block's
+   complement, so one of the two always holds. */
+@media not all and (prefers-color-scheme: dark) {
+  :root {
+    --text-2: #5c5c61;         /* 5.81:1 on the wall, 4.92 under the corner light, 5.30 on --surface-3 */
+    --accent-text: #005fc6;    /* 4.71:1 on the tint's wash over the wall */
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gold-surface: rgba(255, 214, 10, 0.14);
+    --text-2-strong: rgba(235, 235, 245, 0.7);   /* derived: 4.64:1 on --surface-3 under the fold shade */
+    /* The dark room is the black studio the layout comes from: a black wall and a polished floor. */
+    --room-light: #1b1820;
+    --room-wall: #08080a;
+    --room-floor: #000000;
+    --panel-edge: rgba(255, 255, 255, 0.16);
+    --floor-shine: 0.36;
+    --floor-shine-light: 0.36;
+    /* As deep as the second ink allows: under it the ink still reads 4.5:1 on each of the dark grounds. */
+    --fold-shade: 0.15;
+  }
+}
+
+/* The island's stronger second ink is the dark one in both schemes, as the rest of its set is. */
+.island {
+  --text-2-strong: rgba(235, 235, 245, 0.7);
+}

@@ -1,0 +1,6 @@
+Assistant.xcodeproj/
+Config/Signing.xcconfig
+build/
+DerivedData/
+Assistant/Info.plist
+Widgets/Info.plist

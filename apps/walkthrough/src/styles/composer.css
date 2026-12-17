@@ -1,0 +1,341 @@
+/*
+ * The composer: the person's things. What goes with the next question (the
+ * lines they picked and the files they attached), with what went wrong
+ * attaching one said under them; the camera's preview and who sees it; the
+ * box a question is typed in; and Depth. On one column, and sideways, it is
+ * the top of the bottom bar, where each row shows only when it applies. On a
+ * wide screen it is a bar under the board, with Depth at the right end of
+ * the typed box's row.
+ */
+
+.composer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+/* While a call is joining the composer has nothing to show. */
+body[data-call="joining"] .composer {
+  display: none;
+}
+
+/* ───────────── what goes with the next question ───────────── */
+
+/* The row shows whenever it holds a chip or a problem with a file. The chips keep to one line; what went wrong
+   takes the lines under it. */
+.tray-row {
+  display: none;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  min-width: 0;
+}
+
+.tray-row:has(.tray:not([hidden])),
+.tray-row:has(.tray-problem:not(:empty)) {
+  display: flex;
+}
+
+/* The label says when the chips go. On a narrow screen it folds to two lines, so the chips keep the width. */
+.tray-row .label {
+  flex: none;
+  max-width: 104px;
+}
+
+/* A problem with nothing attached has no chips to label. */
+.tray-row:not(:has(.tray:not([hidden]))) .label {
+  display: none;
+}
+
+/* The chips stay on one row that scrolls sideways, so a second file does not take height from the board. The
+   row's own padding is the room a chip's 44px button stands in above and below its chip. */
+.tray {
+  display: flex;
+  flex: 1;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding-block: var(--sp-1);
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.tray::-webkit-scrollbar {
+  display: none;
+}
+
+/* The chips themselves are a primitive (controls.css): a file is the person's own, so it is neutral, never a
+   caution, and the one thing they picked on the board wears their colour. */
+
+/* The button that dismisses a problem: a 44px box for a finger, as the one that takes a chip off is. */
+.tray-problem-dismiss {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: inherit;
+  font-size: var(--fs-sm);
+  line-height: 1;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.tray-problem-dismiss:active {
+  background: var(--amber-surface);
+}
+
+/* Why a file could not be attached, under the files: one line for each, a caution that says what to do. */
+.tray-problem {
+  display: grid;
+  flex: 0 0 100%;
+  gap: var(--sp-1);
+}
+
+.tray-problem:empty {
+  display: none;
+}
+
+.tray-problem-line {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--h-row);
+  padding-left: var(--sp-3);
+  border-radius: var(--r-sm);
+  background: var(--amber-surface);
+  color: var(--amber-text);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+}
+
+.tray-problem-words {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--sp-1);
+}
+
+/* ───────────── the camera's preview ───────────── */
+
+/* A row of its own over the typed box, shown while the camera is on: the whole picture at its own shape, never
+   cropped, since it is what the model is given; and beside it, who sees it. */
+.camera-row {
+  display: none;
+  flex: 0 0 100%;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.camera-row:has(.self:not([hidden])) {
+  display: flex;
+}
+
+.self {
+  flex: none;
+  width: auto;
+  max-width: 112px;
+  height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  object-fit: contain;
+  /* A camera that faces the person is shown as a mirror shows them. */
+  transform: scaleX(-1);
+}
+
+.self[data-facing="away"] {
+  transform: none;
+}
+
+.camera-row .fine {
+  min-width: 0;
+}
+
+/* Beside a small preview on a narrow screen the line is a few words; with room it says who gets what. */
+.self-note-long {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .self-note-long {
+    display: inline;
+  }
+
+  .self-note-short {
+    display: none;
+  }
+
+  /* With this much width the label over the chips keeps to one line too. */
+  .tray-row .label {
+    max-width: none;
+  }
+}
+
+/* ───────────── the typed question ───────────── */
+
+/* Out of a call the bottom bar is Depth and Start: the typed box waits for the call. */
+.say {
+  flex: 1 0 100%;
+}
+
+body:not([data-call="live"]) .say {
+  display: none;
+}
+
+/* The box grows with what is typed, to five lines. */
+.say textarea {
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+/* Attach waits beside the box: grey, with a control's press. */
+#attach {
+  color: var(--text-2);
+}
+
+#attach:active:not(:disabled) {
+  background: var(--surface-3);
+}
+
+/* With nothing to send, Send is no block at all: only its arrow, in the grey of what cannot be pressed. */
+#send:disabled {
+  background: transparent;
+  color: var(--text-3);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  #attach:hover:not(:active):not(:disabled) {
+    background: var(--surface-1);
+  }
+}
+
+/* ───────────── Depth ───────────── */
+
+/* A row of its own over the typed box: its label, then its three parts across the rest. In a call it shows
+   only while the notebook is up, so the board keeps its height. */
+.depth {
+  display: flex;
+  flex: 0 0 100%;
+  order: -1;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.depth .segmented {
+  display: grid;
+  flex: 1;
+}
+
+body[data-call="live"][data-view="board"] .depth {
+  display: none;
+}
+
+/* ───────────── sideways: the bar under the board ───────────── */
+
+/* The height is the board's, so what goes with the question and the camera's preview share one row: the
+   preview first, with its few words, then the chips across the rest. */
+@media (orientation: landscape) and (min-width: 560.1px) and (max-height: 500px), (orientation: landscape) and (min-width: 560.1px) and (max-width: 860px) {
+  .camera-row {
+    flex: 0 1 auto;
+  }
+
+  .tray-row {
+    flex: 1 1 0;
+    order: 1;
+  }
+
+  .say {
+    order: 2;
+  }
+
+  .self-note-long {
+    display: none;
+  }
+
+  .self-note-short {
+    display: inline;
+  }
+
+  .tray-row .label {
+    max-width: 104px;
+  }
+}
+
+/* ───────────── wide: a bar under the board ───────────── */
+
+@media (min-width: 860.1px) and (min-height: 500.1px) {
+  body[data-call] .composer {
+    display: flex;
+  }
+
+  /* The typed box shows in every state, since a file can be attached before a call; out of one it cannot be
+     typed in. Depth sits at the right end of its row, by the question it acts on. */
+  body[data-call] .say {
+    display: flex;
+    flex: 1 1 320px;
+    max-width: 720px;
+  }
+
+  body[data-call][data-view] .depth {
+    display: flex;
+    flex: none;
+    order: 0;
+    margin-left: auto;
+  }
+
+  .depth .segmented {
+    display: inline-grid;
+    flex: none;
+  }
+
+  /* What went wrong keeps to the width of the box under it. The limit is on each line, not on their block:
+     the block has to fill its row, or it would stand beside the chips. */
+  .tray-problem-line {
+    max-width: 720px;
+  }
+
+  .tray {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .self {
+    height: 64px;
+  }
+}
+
+/* With a mouse the chips are compact (controls.css), and so is the button that dismisses a problem: 24px. */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (pointer: fine) {
+  @media not all and (any-pointer: coarse) {
+    .say textarea {
+      max-height: 118px;
+    }
+
+    .tray {
+      padding-block: 0;
+    }
+
+    .tray-problem-dismiss {
+      width: 24px;
+      height: 24px;
+      margin-right: var(--sp-1);
+    }
+  }
+}
+
+/* ───────────── forced colours ───────────── */
+
+/* A contrast theme takes the box's tinted edge and its soft ring away, so the box that is typed in draws an
+   outline there. */
+@media (forced-colors: active) {
+  .say:has(textarea:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

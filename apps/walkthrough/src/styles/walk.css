@@ -1,0 +1,716 @@
+/*
+ * Under the board's pane while a walkthrough is laid on it, at every
+ * altitude: the stop's card, with the words written for the stop, and the
+ * foot, with the buttons that move through the walkthrough, the line that
+ * says what it is doing, and the line that says who has the board.
+ *
+ * The card shows the stop in play, its number on the gold disc the chart and
+ * the map give it (flow.css draws the disc). While the person has picked
+ * another stop the card is that stop's, its disc in their teal, with the way
+ * to have it explained.
+ *
+ * On a board 700px wide or more the foot is one row: the buttons, the line,
+ * and at its far end who has the board. On a narrower one it is rows: the
+ * stop's count with who has the board, then the buttons; a pause or a stop
+ * to read adds a row of its own. On a board too short for the card, the
+ * card steps aside and comes back only when its words are the explanation
+ * there is. At the Map, where the picture is taller than its pane, the card
+ * of a stop she says in a call folds to its head and the picture has the
+ * room.
+ */
+
+/* ───────────── the stop's card ───────────── */
+
+/* The words written for a stop, under a line that says which stop it is. While the persona says them the note
+   is held to three lines, in a height that does not change from stop to stop; when it is the only explanation
+   there is (a stop to read, a pause, no call, a stop the person picked) it opens in full. Open, the card may
+   take two fifths of the board, and the note scrolls inside. */
+.telling {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(40cqh - var(--sp-6));
+  overflow: hidden;
+  padding: var(--sp-1) var(--sp-4) var(--sp-3);
+  border-top: 1px solid var(--line-1);
+}
+
+.telling-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--h-sm);
+}
+
+/* The stop in play wears the gold disc; a stop the person picked, their teal. */
+.telling .stop-n {
+  border-color: var(--gold-text);
+  background: var(--gold-text);
+  color: var(--surface-2);
+  font-weight: var(--w-medium);
+}
+
+.telling[data-picked="true"] .stop-n {
+  border-color: var(--teal-text);
+  background: var(--teal-text);
+}
+
+/* At a walkthrough's end no stop is in play and nothing is gold: the card's stop wears the chart's tick once it
+   is heard, and its number in the chart's ring if it never was. */
+.telling[data-state="heard"] .stop-n,
+.telling[data-state="coming"] .stop-n {
+  border-color: var(--line-2);
+  background: none;
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+}
+
+.telling[data-state="heard"] .stop-n {
+  border-color: transparent;
+  font-size: var(--fs-lg);
+}
+
+.telling-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Where the stop is stands whole at the row's far end: a long name is cut before it is, since the chart has
+   the name in full. A file and its lines are in the code's face; a part of the map is in the page's own. */
+.telling-where {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.telling-where.telling-part {
+  font-family: var(--font-ui);
+}
+
+/* What a picked stop's card adds at its head's end: that the stop goes with the next question, the way to let
+   it go, and the way to have it explained. The last button's label, not its box, ends on the card's edge. */
+.telling-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  margin: 0 calc(-1 * var(--sp-3)) 0 var(--sp-2);
+}
+
+/* The pill is for a call that is on: with none there is no next question for the stop to go with. */
+body:not([data-call="live"]) .telling-tools .pill {
+  display: none;
+}
+
+/* The button's label, not its box, ends on the line the card's other words end on. */
+.telling-more {
+  flex: none;
+  margin-right: calc(-1 * var(--sp-3));
+}
+
+.telling-words {
+  display: -webkit-box;
+  flex: 0 1 auto;
+  max-width: 68ch;
+  min-height: 60px;
+  max-height: 60px;
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  font-weight: var(--w-light);
+  line-height: 20px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.telling-words:focus-visible {
+  outline-offset: -2px;
+}
+
+.telling[data-open="true"] .telling-words,
+.telling[data-phase="reading"] .telling-words,
+.telling[data-phase="paused"] .telling-words,
+.telling[data-picked="true"] .telling-words,
+body:not([data-call="live"]) .telling .telling-words {
+  display: block;
+  max-height: none;
+  overflow-y: auto;
+}
+
+/* A note that is open because it is the only explanation has nothing to fold back to. */
+.telling[data-phase="reading"] .telling-more,
+.telling[data-phase="paused"] .telling-more,
+.telling[data-picked="true"] .telling-more,
+body:not([data-call="live"]) .telling .telling-more {
+  display: none;
+}
+
+/* ───────────── a map short of room ───────────── */
+
+/* At the Map, a picture taller than its pane (the place says so on itself) is given the card's room: the card
+   folds to its head, with the stop's disc, its name and where it is. That is for a stop she says in a call, or
+   has said: her words are in her captions and the notebook, and More opens the note here. A note that is the
+   only explanation there is (a stop to read, a pause, no call, a stop the person picked) stays whole, since
+   the line over the buttons says to read it here. At the Flow and the Code the card is whole. */
+body[data-call="live"] .place[data-altitude="map"][data-short="true"] > .telling:not([data-phase="reading"]):not([data-phase="paused"]):not([data-picked="true"]):not([data-open="true"]) .telling-words {
+  display: none;
+}
+
+/* A note that folds has the button that opens it, and folds it back, at every width. */
+body[data-call="live"] .place[data-altitude="map"][data-short="true"] > .telling:not([data-phase="reading"]):not([data-phase="paused"]):not([data-picked="true"]) .telling-more {
+  display: inline-flex;
+}
+
+/* ───────────── the foot ───────────── */
+
+/* The buttons, what the walkthrough is doing, and who has the board: as tall as the board's own tools
+   (board.css), so the board's bottom edge is the same from tab to tab. */
+.place-foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-top: 1px solid var(--line-1);
+}
+
+.transport {
+  display: flex;
+  flex: none;
+  gap: var(--sp-2);
+}
+
+.transport .btn {
+  min-width: 64px;
+}
+
+/* The main button: quiet while a press would pause the walkthrough or start it again, filled when a press takes
+   it on (Resume, Explain from here). Its face changes at once, in a width that holds Pause, Resume and Start
+   over alike, so Next does not move. With no call on there is nothing for it to do, and the two beside it page
+   through the stops. */
+.transport .transport-main {
+  min-width: 104px;
+  transition: none;
+}
+
+body:not([data-call="live"]) .transport-main {
+  display: none;
+}
+
+/* At an end a pager button stays where it is, and where the focus may be, and only reads as off. */
+.transport .btn[aria-disabled="true"],
+.transport .btn[aria-disabled="true"]:active {
+  background: var(--surface-3);
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* What it is doing: the count first, never cut, then a short clause. One ink in every phase. Where it takes
+   two rows they are of like length, so the second is never one word. */
+.transport-state {
+  flex: 1 1 160px;
+  min-width: 0;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+  text-wrap: balance;
+}
+
+.transport-count {
+  color: var(--text-1);
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+}
+
+.transport-off,
+body:not([data-call="live"]) .transport-doing {
+  display: none;
+}
+
+body:not([data-call="live"]) .transport-off {
+  display: inline;
+}
+
+/* Who has the board, in the role's own ink: violet for the persona, teal for the person (6.36:1 and 6.00:1 on
+   the card in light, 6.88 and 7.53 in dark). Then the one button that changes it; its label, not its box,
+   ends on the foot's edge. */
+.driver {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-left: auto;
+  margin-right: calc(-1 * var(--sp-3));
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.driver-who[data-who="persona"] {
+  color: var(--violet-text);
+}
+
+.driver-who[data-who="person"] {
+  color: var(--teal-text);
+}
+
+/* The button's words in brief ("Hand back", "Take it") are for a short board, which shows them in place of the
+   full ones: the button gives up words before the line that says who has the board does. */
+.driver-brief {
+  display: none;
+}
+
+/* ───────────── a narrow board ───────────── */
+
+@container board (max-width: 699px) {
+  /* The stop's card is what the persona is saying, so while she says it it gives its room to the pane. When she
+     cannot, or has stopped, it shows the stop's name in full and the note, under a ceiling. The card of a stop
+     the person picked stays: it is the only place that stop's words, and the way to have it explained, are. So
+     does a pull request's last stop: what it says and what it does, and what was not walked, are on it alone. */
+  .telling {
+    max-height: min(120px, calc(18 * var(--vh)));
+    padding: var(--sp-2) var(--sp-4);
+  }
+
+  body[data-call="live"] .telling[data-phase="lead-in"]:not([data-picked]):not([data-close="true"]),
+  body[data-call="live"] .telling[data-phase="asked"]:not([data-picked]):not([data-close="true"]),
+  body[data-call="live"] .telling[data-phase="telling"]:not([data-picked]):not([data-close="true"]) {
+    display: none;
+  }
+
+  /* At the Flow the step in sight names the last stop and counts what was not walked: the card's head and its
+     heading give way to it, and the card is her words, the claims and the groups. */
+  .place[data-altitude="flow"] > .telling[data-close="true"] .telling-head,
+  .place[data-altitude="flow"] > .telling[data-close="true"] .pr-walked-title {
+    display: none;
+  }
+
+  .telling-head {
+    min-height: 0;
+  }
+
+  .telling .stop-n,
+  .telling .telling-more {
+    display: none;
+  }
+
+  /* The name takes the room its row has left, on as many lines as it needs, so that what wraps to the next
+     row is where the stop is and never the picked stop's buttons. */
+  .telling-label {
+    flex: 1 1 0;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  /* Where the stop is has a row of its own under the name: on a chart this narrow a step may have had room
+     for the file alone, and the card is where a finger finds the lines. */
+  .telling-head {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .telling-where {
+    order: 1;
+    flex: 1 1 100%;
+    margin-left: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The picked stop's name gives way to its two buttons, which keep to the row's end. */
+  .telling-tools {
+    margin-left: auto;
+  }
+
+  .telling .telling-words {
+    display: block;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  /* The foot is rows: the count, then who has the board, then the buttons. */
+  .transport {
+    order: 2;
+    flex: 0 0 100%;
+  }
+
+  .transport-state {
+    flex: 1 1 100%;
+  }
+
+  .driver {
+    order: 1;
+    margin: 0;
+  }
+
+  /* While she says a stop, or is about to, who has the board stands in the place of that clause, on the
+     count's row. A clause that says why she is silent or why it paused stays, and the line has the next row. */
+  .place-foot[data-driver][data-phase="lead-in"] .transport-doing,
+  .place-foot[data-driver][data-phase="asked"] .transport-doing,
+  .place-foot[data-driver][data-phase="telling"] .transport-doing {
+    display: none;
+  }
+
+  .place-foot[data-driver][data-phase="lead-in"] .transport-state,
+  .place-foot[data-driver][data-phase="asked"] .transport-state,
+  .place-foot[data-driver][data-phase="telling"] .transport-state {
+    flex: 0 1 auto;
+  }
+
+  .place-foot[data-driver][data-phase="lead-in"] .driver,
+  .place-foot[data-driver][data-phase="asked"] .driver,
+  .place-foot[data-driver][data-phase="telling"] .driver {
+    margin: 0 calc(-1 * var(--sp-3)) 0 auto;
+  }
+}
+
+@container board (max-width: 599px) {
+  /* The pill's sentence is said by the typed box under the board, where the question is asked. */
+  .telling-tools .pill {
+    display: none;
+  }
+}
+
+/* ───────────── a wide board that is not tall ───────────── */
+
+/* While she says the stop its note is held to two lines here, not three: the card's ceiling is two fifths of
+   the board, and on a board this short it would cut the third line through. */
+@container board (min-width: 700px) and (max-height: 420px) {
+  .telling-words {
+    min-height: 40px;
+    max-height: 40px;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* ───────────── a short board ───────────── */
+
+/* A phone in a small browser window, or held on its side: the stop's card steps aside, but the last stop's of a
+   pull request (below), and the foot is one line and the buttons. */
+@container board (max-height: 330px) {
+  .telling:not([data-close="true"]) {
+    display: none;
+  }
+
+  /* The stop's words are set aside here, so the line over the buttons does not say to read them here; and the
+     line keeps to what the walkthrough is doing. */
+  .transport-here,
+  .transport-rest {
+    display: none;
+  }
+
+  .place-foot {
+    gap: var(--sp-1) var(--sp-2);
+  }
+
+  /* Who has the board is still said in words: its button says less, so the line fits where the full one did
+     not. */
+  .driver-full {
+    display: none;
+  }
+
+  .driver-brief {
+    display: inline;
+  }
+}
+
+/* Where the foot is rows, a clause that stays does not push who has the board to a third row. On a board with
+   the width, the line stands at the buttons' end. */
+@container board (min-width: 520px) and (max-width: 699px) and (max-height: 330px) {
+  .transport {
+    flex: none;
+  }
+
+  .place-foot .driver {
+    order: 3;
+    margin: 0 calc(-1 * var(--sp-3)) 0 auto;
+  }
+}
+
+/* On a narrower one the line stands at the end of the clause's row, and the clause takes the lines it needs
+   beside it. */
+@container board (max-width: 519px) and (max-height: 330px) {
+  .place-foot[data-phase="reading"] .transport-state,
+  .place-foot[data-phase="paused"] .transport-state,
+  .place-foot[data-phase="idle"] .transport-state {
+    flex: 1 1 0;
+  }
+
+  .place-foot[data-phase="reading"] .driver,
+  .place-foot[data-phase="paused"] .driver,
+  .place-foot[data-phase="idle"] .driver {
+    margin: 0 calc(-1 * var(--sp-3)) 0 auto;
+  }
+}
+
+/* A short board that still has 240px: the stop's card comes back when its words are the explanation there is
+   (a stop she cannot say, a pause, the end, no call), which is when the line over the buttons says to read it
+   here. It is the words alone, two lines of them at a time, and they scroll. Its height is those two lines,
+   the room above and below them, and its hairline. The card of a stop the person picked comes back as its
+   head alone: the stop's name, and the way to have it explained. Shorter than this the pane has the room. */
+@container board (min-height: 240px) and (max-height: 330px) {
+  .telling[data-phase="reading"],
+  .telling[data-phase="paused"],
+  .telling[data-phase="idle"],
+  .telling[data-picked="true"],
+  body:not([data-call="live"]) .telling {
+    display: flex;
+    max-height: calc(40px + 2 * var(--sp-1) + 1px);
+    padding: var(--sp-1) var(--sp-4);
+  }
+
+  .telling .telling-head {
+    display: none;
+  }
+
+  .telling[data-picked="true"] {
+    max-height: none;
+  }
+
+  .telling[data-picked="true"] .telling-head {
+    display: flex;
+  }
+
+  .telling[data-picked="true"] .telling-words {
+    display: none;
+  }
+
+  /* A card folded for the map is its head here too, in the words' place. */
+  body[data-call="live"] .place[data-altitude="map"][data-short="true"] > .telling:not([data-phase="reading"]):not([data-phase="paused"]):not([data-picked="true"]):not([data-open="true"]) .telling-head {
+    display: flex;
+  }
+
+  /* With the words back, the line says where to read them. */
+  .transport-here {
+    display: inline;
+  }
+
+  .telling .telling-words {
+    display: block;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+
+/* With next to no height left the line that says what the walkthrough is doing goes, and the buttons stay
+   under the pane. Who has the board stays at their end where the board has the width for it. */
+@container board (max-height: 200px) {
+  .transport-state {
+    display: none;
+  }
+}
+
+@container board (min-width: 500px) and (max-width: 699px) and (max-height: 200px) {
+  .transport {
+    flex: none;
+  }
+
+  .place-foot .driver {
+    order: 3;
+    margin: 0 calc(-1 * var(--sp-3)) 0 auto;
+  }
+}
+
+/* On a narrower one who has the board is still said: the line's words have a row of their own over the
+   buttons, which the pane gives, and its button stands at the buttons' end. The line's box goes, so that its
+   words and its button are placed in the foot one by one; the walkthrough's buttons keep to their words.
+   128px is the place's row and this foot with no pane left between them. */
+@container board (max-width: 499px) and (min-height: 128px) and (max-height: 200px) {
+  .place-foot {
+    padding: var(--sp-1) var(--sp-3);
+  }
+
+  .place-foot .driver {
+    display: contents;
+  }
+
+  .driver-who {
+    order: 1;
+    flex: 1 1 100%;
+  }
+
+  .transport {
+    flex: none;
+    gap: var(--sp-1);
+  }
+
+  .transport .btn {
+    min-width: 44px;
+    padding: 0 var(--sp-2);
+  }
+
+  .transport .transport-main {
+    min-width: 64px;
+  }
+
+  .driver-act {
+    order: 3;
+    margin: 0 calc(-1 * var(--sp-2)) 0 auto;
+    padding: 0 var(--sp-2);
+  }
+}
+
+/* A board with no room for that row either has the buttons alone. */
+@container board (max-width: 499px) and (max-height: 127px) {
+  .driver {
+    display: none;
+  }
+}
+
+/* ───────────── the last stop of a walk of a pull request's change ───────────── */
+
+/* Under its words: the claims found and not found side by side, what nothing tested, and Not walked, each group
+   folded to its heading and count. The card may then take three fifths of the board, and this part of it scrolls
+   inside. */
+.telling[data-close="true"] {
+  max-height: calc(60cqh - var(--sp-6));
+}
+
+.telling[data-close="true"] .telling-words {
+  flex: none;
+}
+
+.telling-close {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: var(--sp-2);
+  overflow-y: auto;
+}
+
+.telling-close[hidden] {
+  display: none;
+}
+
+.pr-close {
+  display: grid;
+  gap: var(--sp-3);
+  font-size: var(--fs-md);
+  line-height: 18px;
+}
+
+.pr-claims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-3);
+}
+
+.pr-claim-list,
+.pr-untested-list,
+.pr-walked-names {
+  display: grid;
+  gap: 2px;
+  margin-top: var(--sp-1);
+  padding-left: 0;
+  list-style: none;
+}
+
+.pr-claim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  align-items: baseline;
+}
+
+.pr-claims-not .pr-claim > span:first-child {
+  color: var(--amber-text);
+  font-weight: var(--w-regular);
+}
+
+.pr-walked {
+  display: grid;
+  gap: 0;
+}
+
+/* Its rows stand as a list's do: a row's height each, nothing between them. */
+.pr-walked-head {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+  min-height: var(--h-row);
+  cursor: pointer;
+}
+
+.pr-walked-name {
+  flex: 1;
+}
+
+.pr-walked-names {
+  padding: var(--sp-1) 0 var(--sp-2) var(--sp-4);
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+/* A group folded to its heading wears the tree's mark of a closed folder, and an open one the mark of an open one. */
+.pr-walked-head {
+  list-style: none;
+}
+
+.pr-walked-head::-webkit-details-marker {
+  display: none;
+}
+
+.pr-walked-head::before {
+  content: "▸";
+  flex: none;
+  width: 1em;
+  color: var(--text-2);
+}
+
+.pr-walked-group[open] > .pr-walked-head::before {
+  content: "▾";
+}
+
+/* On a short board the last stop's card stays, in every phase: what was found, what nothing tested and Not walked
+   are said nowhere else. It is whole, its head too, and the card scrolls as one when there is no room; it gives way
+   before the place's row and the foot, down to one row of its own. */
+@container board (max-height: 330px) {
+  .place > .telling[data-close="true"] {
+    display: flex;
+    flex: 0 1 auto;
+    min-height: var(--h-row);
+    max-height: calc(60cqh - var(--sp-2));
+    padding: var(--sp-1) var(--sp-4);
+    overflow-y: auto;
+  }
+
+  /* The chart has no room here to show its step, so the card names the stop and counts Not walked itself. */
+  .place[data-altitude] > .telling[data-close="true"] .telling-head {
+    display: flex;
+  }
+
+  .place[data-altitude] > .telling[data-close="true"] .pr-walked-title {
+    display: block;
+  }
+
+  .place > .telling[data-close="true"] .telling-words {
+    display: block;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .place > .telling[data-close="true"] .telling-close {
+    flex: none;
+    overflow: visible;
+  }
+}

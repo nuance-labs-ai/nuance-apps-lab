@@ -1,0 +1,31 @@
+{
+  "name": "nuance-app-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Example apps, and the shared code they are built on, for voice and video apps on Nuance",
+  "workspaces": [
+    "packages/avatar-media",
+    "packages/dev-panel",
+    "packages/green-screen",
+    "packages/live-driver",
+    "packages/live-transcript",
+    "packages/safari-support",
+    "packages/say-box",
+    "packages/token-server",
+    "apps/concept-store",
+    "apps/hard-talk",
+    "apps/walkthrough",
+    "apps/workroom"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.64.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

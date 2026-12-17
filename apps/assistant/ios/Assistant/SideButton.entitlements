@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Granted by Apple on request. Lets people in Japan put Mira on the side button (Settings, Side Button). -->
+	<key>com.apple.developer.side-button-access.allow</key>
+	<true/>
+	<!-- The keychain group the app shares with its widgets: her latest frames for the Dynamic Island. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(ASSISTANT_KEYCHAIN_GROUP)</string>
+	</array>
+</dict>
+</plist>

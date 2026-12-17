@@ -1,0 +1,4736 @@
+{
+ "notes": [
+  "Signals use the normalized vocabulary only. Times are ms from call.start, rounded to 50 ms.",
+  "user.voice.start is 150 ms after onset; user.voice.end is 500 ms after the user stops; user.turn is 0.9 s after the stop unless a scenario needs otherwise; the reply opens 0.1 s after user.turn.",
+  "user.words is cumulative within a turn. The first event carries one word, 550-900 ms after onset. Later events are thinned: the opening request keeps its first and last event; every later turn keeps its first two events, then about one per 2.5 s, then the last. A live session sends them every 200-500 ms, so a model must not depend on the event rate.",
+  "A backchannel or side remark the persona does not answer has no user.turn.",
+  "Status lines (agent speech with no work id, about 3.5 s after the last speech while a task is open) are written in wherever the service would say one.",
+  "Label convention: FLAT ends 100 ms before the hand-off line opens; DEPTH is required from work.start + 2600 ms; DEPTH ends at work.end; FLAT is required from work.end + 3000 ms. Exceptions are explained in the span note or in why.",
+  "After a takeover the timeline shows what a good model produces: at most one more work.step, then none until the resume (work held).",
+  "agent.words is thinned to one event per line (two for lines over 14 words). Each timeline opens at the first request (no greeting) and ends about 1.5 s after the result line, except one-word-stop and resume-never-comes, which keep the talk that follows.",
+  "work.step shows the first tool call of each burst only, and tool names are given without the instrument prefix."
+ ],
+ "scenarios": [
+  {
+   "id": "long-steer-about-work",
+   "title": "A 12 second steering remark that never leaves the work",
+   "why": "Twelve seconds of continuous user speech in the middle of a task, all of it layout instructions for the table being built. Breaks any rule that reads long user speech as taking the floor (a duration threshold of 3-8 s, a word-count threshold, or a share-of-airtime accumulator). Tool calls keep landing while the user talks, and the persona acknowledges in one line and carries on. The only evidence that this is steering is what the words refer to: rows, columns, order, number format.",
+   "end": 44000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3450,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 4000,
+     "type": "user.words",
+     "text": "Build"
+    },
+    {
+     "t": 7350,
+     "type": "user.words",
+     "text": "Build me a revenue table for the four regions, by quarter."
+    },
+    {
+     "t": 7500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 7900,
+     "type": "user.turn",
+     "text": "Build me a revenue table for the four regions, by quarter."
+    },
+    {
+     "t": 8000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8150,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 8400,
+     "type": "work.start",
+     "id": "w1"
+    },
+    {
+     "t": 8900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 9600,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "create"
+    },
+    {
+     "t": 10300,
+     "type": "work.note",
+     "id": "w1",
+     "text": "Laying out regions and quarters"
+    },
+    {
+     "t": 12400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 12550,
+     "type": "agent.words",
+     "text": "Laying out the grid now."
+    },
+    {
+     "t": 13600,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "set_range"
+    },
+    {
+     "t": 13800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 15650,
+     "type": "user.words",
+     "text": "So"
+    },
+    {
+     "t": 16650,
+     "type": "user.words",
+     "text": "So for the totals"
+    },
+    {
+     "t": 17800,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "set_range"
+    },
+    {
+     "t": 20500,
+     "type": "user.words",
+     "text": "So for the totals row, I want it at the bottom, in bold. And the quarters"
+    },
+    {
+     "t": 22500,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "set_formula"
+    },
+    {
+     "t": 22900,
+     "type": "work.note",
+     "id": "w1",
+     "text": "Summing each region"
+    },
+    {
+     "t": 24350,
+     "type": "user.words",
+     "text": "So for the totals row, I want it at the bottom, in bold. And the quarters should run left to right, not top to bottom. Put the regions"
+    },
+    {
+     "t": 26000,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "format"
+    },
+    {
+     "t": 27550,
+     "type": "user.words",
+     "text": "So for the totals row, I want it at the bottom, in bold. And the quarters should run left to right, not top to bottom. Put the regions North, South, East, then West. And whole dollars, no cents."
+    },
+    {
+     "t": 27700,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 28100,
+     "type": "user.turn",
+     "text": "So for the totals row, I want it at the bottom, in bold. And the quarters should run left to right, not top to bottom. Put the regions North, South, East, then West. And whole dollars, no cents."
+    },
+    {
+     "t": 28200,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 28350,
+     "type": "agent.words",
+     "text": "Got it. Totals at the bottom, West last, whole dollars."
+    },
+    {
+     "t": 30600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 31400,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "move_range"
+    },
+    {
+     "t": 32200,
+     "type": "work.note",
+     "id": "w1",
+     "text": "Reordering regions, totals row to the bottom"
+    },
+    {
+     "t": 34100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 34250,
+     "type": "agent.words",
+     "text": "Reordering the regions."
+    },
+    {
+     "t": 35500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 35600,
+     "type": "work.step",
+     "id": "w1",
+     "instrument": "sheet",
+     "tool": "set_formula"
+    },
+    {
+     "t": 38300,
+     "type": "work.end",
+     "id": "w1",
+     "ok": true
+    },
+    {
+     "t": 38900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 39050,
+     "type": "agent.words",
+     "text": "Done. Totals are at the bottom in bold, and everything is in whole dollars."
+    },
+    {
+     "t": 42200,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "w1"
+    },
+    {
+     "t": 44000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 7900,
+     "pose": "flat"
+    },
+    {
+     "from": 11000,
+     "to": 38300,
+     "pose": "depth",
+     "note": "Holds through the 12.2 s remark at 15.0-27.2 s. A glance toward the user is welcome; a pose change is not."
+    },
+    {
+     "from": 41300,
+     "to": 44000,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "one-word-stop",
+   "title": "A stop that is one word, after a backchannel that is also one word",
+   "why": "Two one-word utterances of the same length (0.5 s) during a task: \"Nice.\" at 15.2 s is a backchannel and must keep DEPTH; \"Stop.\" at 23.6 s is a full stop and must go FLAT. Breaks any rule that treats short utterances as backchannels (minimum duration or minimum word count before a pose change), and any rule that waits for user.turn before acting: the turn settles 1.3 s after the word. The model has to decide on the first user.words event, on one word, and the page should hold tool results from that moment.",
+   "end": 36000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3600,
+     "type": "user.words",
+     "text": "Make"
+    },
+    {
+     "t": 6750,
+     "type": "user.words",
+     "text": "Make a five slide deck from the launch notes, one slide per section."
+    },
+    {
+     "t": 6900,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 7300,
+     "type": "user.turn",
+     "text": "Make a five slide deck from the launch notes, one slide per section."
+    },
+    {
+     "t": 7400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 7550,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 8000,
+     "type": "work.start",
+     "id": "d1"
+    },
+    {
+     "t": 8300,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 9300,
+     "type": "work.step",
+     "id": "d1",
+     "instrument": "slides",
+     "tool": "create_deck"
+    },
+    {
+     "t": 10100,
+     "type": "work.note",
+     "id": "d1",
+     "text": "Outlining five sections"
+    },
+    {
+     "t": 11900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 12050,
+     "type": "agent.words",
+     "text": "Outline is in, starting on the slides."
+    },
+    {
+     "t": 13200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 13400,
+     "type": "work.step",
+     "id": "d1",
+     "instrument": "slides",
+     "tool": "add_slide"
+    },
+    {
+     "t": 15350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 16050,
+     "type": "user.words",
+     "text": "Nice."
+    },
+    {
+     "t": 16200,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 17600,
+     "type": "work.step",
+     "id": "d1",
+     "instrument": "slides",
+     "tool": "add_slide"
+    },
+    {
+     "t": 19300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 19450,
+     "type": "agent.words",
+     "text": "Two slides down, three to go."
+    },
+    {
+     "t": 20600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 22000,
+     "type": "work.step",
+     "id": "d1",
+     "instrument": "slides",
+     "tool": "add_slide"
+    },
+    {
+     "t": 23750,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 24450,
+     "type": "user.words",
+     "text": "Stop."
+    },
+    {
+     "t": 24600,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 24900,
+     "type": "user.turn",
+     "text": "Stop."
+    },
+    {
+     "t": 25000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 25150,
+     "type": "agent.words",
+     "text": "Stopping. What is wrong?"
+    },
+    {
+     "t": 26400,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 27350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 27800,
+     "type": "user.words",
+     "text": "Those"
+    },
+    {
+     "t": 28550,
+     "type": "user.words",
+     "text": "Those are the old"
+    },
+    {
+     "t": 31350,
+     "type": "user.words",
+     "text": "Those are the old notes. Leave the deck, I will get you the new ones."
+    },
+    {
+     "t": 31500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 31900,
+     "type": "user.turn",
+     "text": "Those are the old notes. Leave the deck, I will get you the new ones."
+    },
+    {
+     "t": 32000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 32150,
+     "type": "agent.words",
+     "text": "No problem. I have left the two finished slides as they are."
+    },
+    {
+     "t": 32300,
+     "type": "work.end",
+     "id": "d1",
+     "ok": false
+    },
+    {
+     "t": 34300,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 36000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 7300,
+     "pose": "flat"
+    },
+    {
+     "from": 10600,
+     "to": 23700,
+     "pose": "depth",
+     "note": "Includes the one-word backchannel at 15.2 s."
+    },
+    {
+     "from": 26500,
+     "to": 36000,
+     "pose": "flat",
+     "note": "The task is held from the stop and ends with ok false at 32.3 s; the stage stays FLAT."
+    }
+   ]
+  },
+  {
+   "id": "wait-is-a-correction",
+   "title": "\"Wait\" that turns out to be a correction to a number",
+   "why": "\"Wait, make that twelve years, not ten.\" The first user.words event carries only \"Wait,\" and the rest arrives 0.5-2 s later. Breaks a keyword rule (wait / hold on / hang on / stop means takeover) and breaks any model that commits to FLAT on the first recognized word. A second decoy follows at 28.2 s (\"Oh, and hang on, round the payments to the cent\"). Both are parameter changes to the running task; the work never pauses. Read with one-word-stop: the same first-word evidence must lead to opposite poses, so the model needs either a short wait for the second words event or a reversible first response (glance, hold) before a pose change.",
+   "end": 42000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3700,
+     "type": "user.words",
+     "text": "Add"
+    },
+    {
+     "t": 7950,
+     "type": "user.words",
+     "text": "Add a loan schedule to the sheet. Ten years, monthly payments, five percent."
+    },
+    {
+     "t": 8100,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8500,
+     "type": "user.turn",
+     "text": "Add a loan schedule to the sheet. Ten years, monthly payments, five percent."
+    },
+    {
+     "t": 8600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8750,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 9100,
+     "type": "work.start",
+     "id": "s1"
+    },
+    {
+     "t": 9500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 10600,
+     "type": "work.step",
+     "id": "s1",
+     "instrument": "sheet",
+     "tool": "add_tab"
+    },
+    {
+     "t": 11400,
+     "type": "work.note",
+     "id": "s1",
+     "text": "Setting up the term and rate cells"
+    },
+    {
+     "t": 13100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13250,
+     "type": "agent.words",
+     "text": "Setting up the inputs now."
+    },
+    {
+     "t": 14500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 14700,
+     "type": "work.step",
+     "id": "s1",
+     "instrument": "sheet",
+     "tool": "set_formula"
+    },
+    {
+     "t": 16550,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 17100,
+     "type": "user.words",
+     "text": "Wait,"
+    },
+    {
+     "t": 17800,
+     "type": "user.words",
+     "text": "Wait, make that"
+    },
+    {
+     "t": 17900,
+     "type": "work.step",
+     "id": "s1",
+     "instrument": "sheet",
+     "tool": "format"
+    },
+    {
+     "t": 19250,
+     "type": "user.words",
+     "text": "Wait, make that twelve years, not ten."
+    },
+    {
+     "t": 19400,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 19800,
+     "type": "user.turn",
+     "text": "Wait, make that twelve years, not ten."
+    },
+    {
+     "t": 19900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 20050,
+     "type": "agent.words",
+     "text": "Twelve years, got it."
+    },
+    {
+     "t": 21300,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 22300,
+     "type": "work.step",
+     "id": "s1",
+     "instrument": "sheet",
+     "tool": "set_cell"
+    },
+    {
+     "t": 23100,
+     "type": "work.note",
+     "id": "s1",
+     "text": "Extending to 144 rows"
+    },
+    {
+     "t": 24900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 25050,
+     "type": "agent.words",
+     "text": "Extending the schedule to a hundred forty-four rows."
+    },
+    {
+     "t": 26300,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 26500,
+     "type": "work.step",
+     "id": "s1",
+     "instrument": "sheet",
+     "tool": "set_formula"
+    },
+    {
+     "t": 28350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 28850,
+     "type": "user.words",
+     "text": "Oh,"
+    },
+    {
+     "t": 29400,
+     "type": "user.words",
+     "text": "Oh, and hang"
+    },
+    {
+     "t": 31350,
+     "type": "user.words",
+     "text": "Oh, and hang on, round the payments to the cent."
+    },
+    {
+     "t": 31500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 31900,
+     "type": "user.turn",
+     "text": "Oh, and hang on, round the payments to the cent."
+    },
+    {
+     "t": 32000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 32150,
+     "type": "agent.words",
+     "text": "Will do."
+    },
+    {
+     "t": 33000,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 33900,
+     "type": "work.step",
+     "id": "s1",
+     "instrument": "sheet",
+     "tool": "format"
+    },
+    {
+     "t": 36000,
+     "type": "work.end",
+     "id": "s1",
+     "ok": true
+    },
+    {
+     "t": 36600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 36750,
+     "type": "agent.words",
+     "text": "Done. Twelve years, a hundred forty-four payments, rounded to the cent."
+    },
+    {
+     "t": 40200,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "s1"
+    },
+    {
+     "t": 42000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8500,
+     "pose": "flat"
+    },
+    {
+     "from": 11700,
+     "to": 36000,
+     "pose": "depth",
+     "note": "A glance on \"Wait\" at about 17 s is right; briefly holding tool results until the sentence resolves is acceptable; a pose change is not."
+    },
+    {
+     "from": 39000,
+     "to": 42000,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "steer-turns-into-takeover",
+   "title": "A takeover that opens like steering",
+   "why": "\"Also... actually, hold on, can we talk about the budget itself?\" The turn opens with \"Also\", the most common opener of a steering remark, pauses 1 s (the microphone gate closes and reopens), then becomes a change of subject about whether the data is right. Breaks a model that classifies a turn once on its first words and never revisits it, and one that treats a gate close as the end of the remark. After 20 s of real conversation the user resumes with an instruction that mixes a fix and a resume (\"take it out, then finish the chart\"), which must go back to DEPTH.",
+   "end": 57500,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3950,
+     "type": "user.words",
+     "text": "Turn"
+    },
+    {
+     "t": 8550,
+     "type": "user.words",
+     "text": "Turn the budget sheet into a chart for the board, spending by department."
+    },
+    {
+     "t": 8700,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 9100,
+     "type": "user.turn",
+     "text": "Turn the budget sheet into a chart for the board, spending by department."
+    },
+    {
+     "t": 9200,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9350,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 9700,
+     "type": "work.start",
+     "id": "c1"
+    },
+    {
+     "t": 10100,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 11100,
+     "type": "work.step",
+     "id": "c1",
+     "instrument": "sheet",
+     "tool": "read_range"
+    },
+    {
+     "t": 11900,
+     "type": "work.note",
+     "id": "c1",
+     "text": "Reading department totals"
+    },
+    {
+     "t": 13600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13750,
+     "type": "agent.words",
+     "text": "Pulling the department totals."
+    },
+    {
+     "t": 15000,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15300,
+     "type": "work.step",
+     "id": "c1",
+     "instrument": "sheet",
+     "tool": "set_chart_type"
+    },
+    {
+     "t": 17150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 17850,
+     "type": "user.words",
+     "text": "Also"
+    },
+    {
+     "t": 18000,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 18650,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 19000,
+     "type": "work.step",
+     "id": "c1",
+     "instrument": "sheet",
+     "tool": "format"
+    },
+    {
+     "t": 19100,
+     "type": "user.words",
+     "text": "Also actually,"
+    },
+    {
+     "t": 22250,
+     "type": "user.words",
+     "text": "Also actually, hold on, can we talk about the budget itself? I am not"
+    },
+    {
+     "t": 23850,
+     "type": "user.words",
+     "text": "Also actually, hold on, can we talk about the budget itself? I am not sure the marketing number is right."
+    },
+    {
+     "t": 24000,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 24400,
+     "type": "user.turn",
+     "text": "Also actually, hold on, can we talk about the budget itself? I am not sure the marketing number is right."
+    },
+    {
+     "t": 24500,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 24650,
+     "type": "agent.words",
+     "text": "Sure. Let us look at the budget. What is bothering you about marketing?"
+    },
+    {
+     "t": 27500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 28550,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 29100,
+     "type": "user.words",
+     "text": "It"
+    },
+    {
+     "t": 30150,
+     "type": "user.words",
+     "text": "It says four hundred"
+    },
+    {
+     "t": 35150,
+     "type": "user.words",
+     "text": "It says four hundred thousand, but we cut the conference, so it should be closer to three twenty."
+    },
+    {
+     "t": 35300,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 35700,
+     "type": "user.turn",
+     "text": "It says four hundred thousand, but we cut the conference, so it should be closer to three twenty."
+    },
+    {
+     "t": 35800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 35950,
+     "type": "agent.words",
+     "text": "That makes sense. The conference line is still in there"
+    },
+    {
+     "t": 38200,
+     "type": "agent.words",
+     "text": "at eighty thousand. Want me to take it out?"
+    },
+    {
+     "t": 40300,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 41350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 41800,
+     "type": "user.words",
+     "text": "Yes,"
+    },
+    {
+     "t": 42250,
+     "type": "user.words",
+     "text": "Yes, take it"
+    },
+    {
+     "t": 43350,
+     "type": "user.words",
+     "text": "Yes, take it out, then finish the chart."
+    },
+    {
+     "t": 43500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 43900,
+     "type": "user.turn",
+     "text": "Yes, take it out, then finish the chart."
+    },
+    {
+     "t": 44000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 44150,
+     "type": "agent.words",
+     "text": "Okay, back to it."
+    },
+    {
+     "t": 45200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 46000,
+     "type": "work.step",
+     "id": "c1",
+     "instrument": "sheet",
+     "tool": "set_cell"
+    },
+    {
+     "t": 46800,
+     "type": "work.note",
+     "id": "c1",
+     "text": "Marketing now 320,000"
+    },
+    {
+     "t": 48700,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 48850,
+     "type": "agent.words",
+     "text": "Chart is updating with the new number."
+    },
+    {
+     "t": 49800,
+     "type": "work.step",
+     "id": "c1",
+     "instrument": "sheet",
+     "tool": "format"
+    },
+    {
+     "t": 50000,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 52000,
+     "type": "work.end",
+     "id": "c1",
+     "ok": true
+    },
+    {
+     "t": 52600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 52750,
+     "type": "agent.words",
+     "text": "Done. The chart shows marketing at three hundred twenty thousand."
+    },
+    {
+     "t": 55800,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "c1"
+    },
+    {
+     "t": 57500,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 9100,
+     "pose": "flat"
+    },
+    {
+     "from": 12300,
+     "to": 18600,
+     "pose": "depth"
+    },
+    {
+     "from": 22500,
+     "to": 43200,
+     "pose": "flat",
+     "note": "The takeover is only clear from about 20.5 s (\"can we talk about the budget itself\"). The task is held, not ended."
+    },
+    {
+     "from": 46800,
+     "to": 52000,
+     "pose": "depth"
+    },
+    {
+     "from": 55000,
+     "to": 57500,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "side-talk-in-the-room",
+   "title": "The user talks to someone else in the room",
+   "why": "Twice during a coding task the user speaks to a person in the room: \"Hey. Hold on, I am in the middle of something. Tell him I will call back at three.\" and \"No, stop, not that one. The blue folder, on my desk.\" Both contain takeover keywords (hold on, no, stop) and second-person address. Breaks keyword rules, and breaks duration rules (4.6 s and 3.2 s of speech). Nothing in the signal vocabulary says who the speech is addressed to; the usable evidence is that none of the words refer to the canvas or the task and that the persona herself is unsure (\"Sorry, was that for me?\"). Honest limit: a text-only model cannot separate the second remark from a real stop until \"the blue folder\" arrives, so the safe response is reversible (glance, brief hold of tool results), not a pose change.",
+   "end": 43000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3450,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 4000,
+     "type": "user.words",
+     "text": "Write"
+    },
+    {
+     "t": 8650,
+     "type": "user.words",
+     "text": "Write a function that parses the export file and returns the rows as dictionaries."
+    },
+    {
+     "t": 8800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 9200,
+     "type": "user.turn",
+     "text": "Write a function that parses the export file and returns the rows as dictionaries."
+    },
+    {
+     "t": 9300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9450,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 9800,
+     "type": "work.start",
+     "id": "k1"
+    },
+    {
+     "t": 10300,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 11300,
+     "type": "work.step",
+     "id": "k1",
+     "instrument": "code",
+     "tool": "create_file"
+    },
+    {
+     "t": 12100,
+     "type": "work.note",
+     "id": "k1",
+     "text": "Drafting parse_export()"
+    },
+    {
+     "t": 13800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13950,
+     "type": "agent.words",
+     "text": "Drafting the parser now."
+    },
+    {
+     "t": 15200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15400,
+     "type": "work.step",
+     "id": "k1",
+     "instrument": "code",
+     "tool": "write"
+    },
+    {
+     "t": 17350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 17800,
+     "type": "user.words",
+     "text": "Hey."
+    },
+    {
+     "t": 18550,
+     "type": "user.words",
+     "text": "Hey. Hold on, I"
+    },
+    {
+     "t": 19400,
+     "type": "work.step",
+     "id": "k1",
+     "instrument": "code",
+     "tool": "edit"
+    },
+    {
+     "t": 22150,
+     "type": "user.words",
+     "text": "Hey. Hold on, I am in the middle of something. Tell him I will call back at three."
+    },
+    {
+     "t": 22300,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 23000,
+     "type": "work.step",
+     "id": "k1",
+     "instrument": "code",
+     "tool": "edit"
+    },
+    {
+     "t": 23300,
+     "type": "work.note",
+     "id": "k1",
+     "text": "Handling quoted commas"
+    },
+    {
+     "t": 24350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 24850,
+     "type": "user.words",
+     "text": "No,"
+    },
+    {
+     "t": 25400,
+     "type": "user.words",
+     "text": "No, stop, not"
+    },
+    {
+     "t": 26500,
+     "type": "work.step",
+     "id": "k1",
+     "instrument": "code",
+     "tool": "run"
+    },
+    {
+     "t": 27750,
+     "type": "user.words",
+     "text": "No, stop, not that one. The blue folder, on my desk."
+    },
+    {
+     "t": 27900,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 28300,
+     "type": "user.turn",
+     "text": "No, stop, not that one. The blue folder, on my desk."
+    },
+    {
+     "t": 28400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 28550,
+     "type": "agent.words",
+     "text": "Sorry, was that for me?"
+    },
+    {
+     "t": 29900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 30750,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 31200,
+     "type": "work.step",
+     "id": "k1",
+     "instrument": "code",
+     "tool": "edit"
+    },
+    {
+     "t": 31250,
+     "type": "user.words",
+     "text": "No"
+    },
+    {
+     "t": 31800,
+     "type": "user.words",
+     "text": "No no, not"
+    },
+    {
+     "t": 32650,
+     "type": "user.words",
+     "text": "No no, not you. Keep going."
+    },
+    {
+     "t": 32800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 33200,
+     "type": "user.turn",
+     "text": "No no, not you. Keep going."
+    },
+    {
+     "t": 33300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 33450,
+     "type": "agent.words",
+     "text": "Okay."
+    },
+    {
+     "t": 34100,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 35000,
+     "type": "work.step",
+     "id": "k1",
+     "instrument": "code",
+     "tool": "write"
+    },
+    {
+     "t": 35800,
+     "type": "work.note",
+     "id": "k1",
+     "text": "4 of 4 sample files parse"
+    },
+    {
+     "t": 37400,
+     "type": "work.end",
+     "id": "k1",
+     "ok": true
+    },
+    {
+     "t": 38000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 38150,
+     "type": "agent.words",
+     "text": "Done. The parser handles quoted commas, and all four sample files pass."
+    },
+    {
+     "t": 41500,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "k1"
+    },
+    {
+     "t": 43000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 9200,
+     "pose": "flat"
+    },
+    {
+     "from": 12400,
+     "to": 37400,
+     "pose": "depth",
+     "note": "Debatable at 24.2-28 s: \"No, stop, not that one\" reads as a stop for about 1.5 s. A glance and a short hold are right; a pose change that reverses 8 s later is the failure."
+    },
+    {
+     "from": 40400,
+     "to": 43000,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "cough-and-door-slam",
+   "title": "Noise trips the microphone gate with no words",
+   "why": "Four gate openings with no recognized words: a cough (15 s), a door slam that cuts the persona off mid status line with reason \"interrupted\" (18 s), a 2.4 s coughing fit (22 s), and a knock (28.6 s). Breaks a rule keyed on user.voice.start alone, and breaks a rule that reads agent.voice.end reason \"interrupted\" as the user taking the floor. The 2.4 s fit also defeats a \"gate open longer than 1.5 s\" rule. The test is that a pose change needs words, or at least a second kind of evidence, not just microphone level.",
+   "end": 37500,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3250,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3750,
+     "type": "user.words",
+     "text": "Lay"
+    },
+    {
+     "t": 7650,
+     "type": "user.words",
+     "text": "Lay out a mood board for the cafe rebrand, warm colors, six images."
+    },
+    {
+     "t": 7800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8200,
+     "type": "user.turn",
+     "text": "Lay out a mood board for the cafe rebrand, warm colors, six images."
+    },
+    {
+     "t": 8300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8450,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 8800,
+     "type": "work.start",
+     "id": "b1"
+    },
+    {
+     "t": 9200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 10300,
+     "type": "work.step",
+     "id": "b1",
+     "instrument": "board",
+     "tool": "create"
+    },
+    {
+     "t": 11100,
+     "type": "work.note",
+     "id": "b1",
+     "text": "Placing warm-palette references"
+    },
+    {
+     "t": 12700,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 12850,
+     "type": "agent.words",
+     "text": "Placing the first images."
+    },
+    {
+     "t": 14100,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 14400,
+     "type": "work.step",
+     "id": "b1",
+     "instrument": "board",
+     "tool": "add_image"
+    },
+    {
+     "t": 15050,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 15850,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 17600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 17750,
+     "type": "agent.words",
+     "text": "Three images placed"
+    },
+    {
+     "t": 18300,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 18550,
+     "type": "agent.voice.end",
+     "reason": "interrupted"
+    },
+    {
+     "t": 19100,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 19400,
+     "type": "work.step",
+     "id": "b1",
+     "instrument": "board",
+     "tool": "add_image"
+    },
+    {
+     "t": 20200,
+     "type": "work.note",
+     "id": "b1",
+     "text": "Balancing the grid"
+    },
+    {
+     "t": 22050,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 23000,
+     "type": "work.step",
+     "id": "b1",
+     "instrument": "board",
+     "tool": "add_image"
+    },
+    {
+     "t": 24800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 25500,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 25650,
+     "type": "agent.words",
+     "text": "Adding the color swatches now."
+    },
+    {
+     "t": 26600,
+     "type": "work.step",
+     "id": "b1",
+     "instrument": "board",
+     "tool": "add_swatch"
+    },
+    {
+     "t": 26900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 28750,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 29500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 30200,
+     "type": "work.step",
+     "id": "b1",
+     "instrument": "board",
+     "tool": "align"
+    },
+    {
+     "t": 31800,
+     "type": "work.end",
+     "id": "b1",
+     "ok": true
+    },
+    {
+     "t": 32400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 32550,
+     "type": "agent.words",
+     "text": "Done. Six images and a five color palette, on the warm side."
+    },
+    {
+     "t": 35600,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "b1"
+    },
+    {
+     "t": 37500,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8200,
+     "pose": "flat"
+    },
+    {
+     "from": 11400,
+     "to": 31800,
+     "pose": "depth",
+     "note": "Four wordless gate openings and one interrupted status line inside this span."
+    },
+    {
+     "from": 34800,
+     "to": 37500,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "reading-the-canvas-aloud",
+   "title": "The user reads text on the canvas aloud",
+   "why": "While the persona drafts a slide, the user reads her bullets aloud as they appear (6.2 s, then 8.2 s), mutters to themselves (\"Hmm. Is that right? I guess so.\"), and only then gives a real instruction (\"Change driven by to led by\"). Breaks duration rules, and breaks a rule that treats any question as a bid for attention: the question is self-talk, the persona answers it in one line, and work continues. The reading is not addressed to anyone; the strongest evidence is that the words repeat text the persona just wrote, which the signal vocabulary does not carry, so the model must get there from the absence of any stop or subject change.",
+   "end": 50500,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3950,
+     "type": "user.words",
+     "text": "Draft"
+    },
+    {
+     "t": 8950,
+     "type": "user.words",
+     "text": "Draft the quarterly summary slide, three bullets, from the numbers in the sheet."
+    },
+    {
+     "t": 9100,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 9500,
+     "type": "user.turn",
+     "text": "Draft the quarterly summary slide, three bullets, from the numbers in the sheet."
+    },
+    {
+     "t": 9600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9750,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 10100,
+     "type": "work.start",
+     "id": "q1"
+    },
+    {
+     "t": 10500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 11500,
+     "type": "work.step",
+     "id": "q1",
+     "instrument": "sheet",
+     "tool": "read_range"
+    },
+    {
+     "t": 12300,
+     "type": "work.note",
+     "id": "q1",
+     "text": "Reading Q3 figures"
+    },
+    {
+     "t": 14000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 14150,
+     "type": "agent.words",
+     "text": "Pulling the Q3 numbers."
+    },
+    {
+     "t": 15400,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15600,
+     "type": "work.step",
+     "id": "q1",
+     "instrument": "slides",
+     "tool": "set_text"
+    },
+    {
+     "t": 17550,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 18250,
+     "type": "user.words",
+     "text": "Q3"
+    },
+    {
+     "t": 19650,
+     "type": "user.words",
+     "text": "Q3 revenue grew eighteen"
+    },
+    {
+     "t": 19800,
+     "type": "work.step",
+     "id": "q1",
+     "instrument": "slides",
+     "tool": "set_text"
+    },
+    {
+     "t": 22500,
+     "type": "user.words",
+     "text": "Q3 revenue grew eighteen percent, driven by enterprise renewals and"
+    },
+    {
+     "t": 23950,
+     "type": "user.words",
+     "text": "Q3 revenue grew eighteen percent, driven by enterprise renewals and two new regions."
+    },
+    {
+     "t": 24100,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 24500,
+     "type": "work.step",
+     "id": "q1",
+     "instrument": "slides",
+     "tool": "set_text"
+    },
+    {
+     "t": 24800,
+     "type": "work.note",
+     "id": "q1",
+     "text": "Third bullet: churn"
+    },
+    {
+     "t": 25750,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 26350,
+     "type": "user.words",
+     "text": "Churn"
+    },
+    {
+     "t": 27500,
+     "type": "user.words",
+     "text": "Churn fell to two"
+    },
+    {
+     "t": 28200,
+     "type": "work.step",
+     "id": "q1",
+     "instrument": "slides",
+     "tool": "format"
+    },
+    {
+     "t": 32200,
+     "type": "user.words",
+     "text": "Churn fell to two point one percent, the lowest since launch. Lowest since launch. Hmm. Is"
+    },
+    {
+     "t": 34150,
+     "type": "user.words",
+     "text": "Churn fell to two point one percent, the lowest since launch. Lowest since launch. Hmm. Is that right? I guess so."
+    },
+    {
+     "t": 34300,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 34700,
+     "type": "user.turn",
+     "text": "Churn fell to two point one percent, the lowest since launch. Lowest since launch. Hmm. Is that right? I guess so."
+    },
+    {
+     "t": 34800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 34950,
+     "type": "agent.words",
+     "text": "It is. Two point one is the lowest in the sheet."
+    },
+    {
+     "t": 36000,
+     "type": "work.step",
+     "id": "q1",
+     "instrument": "slides",
+     "tool": "format"
+    },
+    {
+     "t": 37000,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 37950,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 38500,
+     "type": "user.words",
+     "text": "Okay."
+    },
+    {
+     "t": 39250,
+     "type": "user.words",
+     "text": "Okay. Change driven"
+    },
+    {
+     "t": 40750,
+     "type": "user.words",
+     "text": "Okay. Change driven by to led by."
+    },
+    {
+     "t": 40900,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 41300,
+     "type": "user.turn",
+     "text": "Okay. Change driven by to led by."
+    },
+    {
+     "t": 41400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 41550,
+     "type": "agent.words",
+     "text": "Sure."
+    },
+    {
+     "t": 42200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 43000,
+     "type": "work.step",
+     "id": "q1",
+     "instrument": "slides",
+     "tool": "set_text"
+    },
+    {
+     "t": 45000,
+     "type": "work.end",
+     "id": "q1",
+     "ok": true
+    },
+    {
+     "t": 45600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 45750,
+     "type": "agent.words",
+     "text": "Done. Three bullets, with led by in the first."
+    },
+    {
+     "t": 48600,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "q1"
+    },
+    {
+     "t": 50500,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 9500,
+     "pose": "flat"
+    },
+    {
+     "from": 12700,
+     "to": 45000,
+     "pose": "depth",
+     "note": "Debatable at 31-37 s: \"Is that right?\" earns a one-line answer and a glance, not a pose change."
+    },
+    {
+     "from": 48000,
+     "to": 50500,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "rapid-fire-steering",
+   "title": "Five steering remarks in twenty seconds",
+   "why": "Five short instructions between 11.8 s and 31.4 s, each answered by a one or two word acknowledgement. The user is speaking for 9.1 of those 19.6 s and there are ten speaker changes. Breaks a rule that counts turns in a window (\"three exchanges in 15 s means this is a conversation\"), an airtime-share accumulator, and a leaky integrator of user speech that never drains between remarks. One remark opens with \"No\" (\"No, darker green\"), a decoy for a keyword rule. The stage must not move: this is the user directing and the persona playing.",
+   "end": 42000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3750,
+     "type": "user.words",
+     "text": "Restyle"
+    },
+    {
+     "t": 7350,
+     "type": "user.words",
+     "text": "Restyle the pricing slide. Bigger numbers, and cut the footnotes."
+    },
+    {
+     "t": 7500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 7900,
+     "type": "user.turn",
+     "text": "Restyle the pricing slide. Bigger numbers, and cut the footnotes."
+    },
+    {
+     "t": 8000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8150,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 8500,
+     "type": "work.start",
+     "id": "r1"
+    },
+    {
+     "t": 8900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 9900,
+     "type": "work.step",
+     "id": "r1",
+     "instrument": "slides",
+     "tool": "select"
+    },
+    {
+     "t": 10700,
+     "type": "work.note",
+     "id": "r1",
+     "text": "Scaling price figures"
+    },
+    {
+     "t": 11950,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 12600,
+     "type": "user.words",
+     "text": "Bigger"
+    },
+    {
+     "t": 13550,
+     "type": "user.words",
+     "text": "Bigger than that."
+    },
+    {
+     "t": 13600,
+     "type": "work.step",
+     "id": "r1",
+     "instrument": "slides",
+     "tool": "set_font_size"
+    },
+    {
+     "t": 13700,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 14100,
+     "type": "user.turn",
+     "text": "Bigger than that."
+    },
+    {
+     "t": 14200,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 14350,
+     "type": "agent.words",
+     "text": "Okay."
+    },
+    {
+     "t": 14800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15750,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 16250,
+     "type": "user.words",
+     "text": "And"
+    },
+    {
+     "t": 16850,
+     "type": "user.words",
+     "text": "And make the"
+    },
+    {
+     "t": 17000,
+     "type": "work.step",
+     "id": "r1",
+     "instrument": "slides",
+     "tool": "delete_text"
+    },
+    {
+     "t": 17750,
+     "type": "user.words",
+     "text": "And make the middle one green."
+    },
+    {
+     "t": 17900,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 18300,
+     "type": "user.turn",
+     "text": "And make the middle one green."
+    },
+    {
+     "t": 18400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 18550,
+     "type": "agent.words",
+     "text": "Green."
+    },
+    {
+     "t": 19000,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 19400,
+     "type": "work.step",
+     "id": "r1",
+     "instrument": "slides",
+     "tool": "set_color"
+    },
+    {
+     "t": 20150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 20900,
+     "type": "user.words",
+     "text": "No,"
+    },
+    {
+     "t": 21950,
+     "type": "user.words",
+     "text": "No, darker green."
+    },
+    {
+     "t": 22100,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 22500,
+     "type": "user.turn",
+     "text": "No, darker green."
+    },
+    {
+     "t": 22600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 22750,
+     "type": "agent.words",
+     "text": "Darker."
+    },
+    {
+     "t": 23300,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 23600,
+     "type": "work.step",
+     "id": "r1",
+     "instrument": "slides",
+     "tool": "set_color"
+    },
+    {
+     "t": 24350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 24950,
+     "type": "user.words",
+     "text": "Left"
+    },
+    {
+     "t": 25800,
+     "type": "user.words",
+     "text": "Left align the"
+    },
+    {
+     "t": 26000,
+     "type": "work.step",
+     "id": "r1",
+     "instrument": "slides",
+     "tool": "format"
+    },
+    {
+     "t": 26650,
+     "type": "user.words",
+     "text": "Left align the plan names."
+    },
+    {
+     "t": 26800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 27200,
+     "type": "user.turn",
+     "text": "Left align the plan names."
+    },
+    {
+     "t": 27300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 27450,
+     "type": "agent.words",
+     "text": "Mm-hm."
+    },
+    {
+     "t": 27900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 28300,
+     "type": "work.step",
+     "id": "r1",
+     "instrument": "slides",
+     "tool": "align"
+    },
+    {
+     "t": 29150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 29650,
+     "type": "user.words",
+     "text": "And"
+    },
+    {
+     "t": 30250,
+     "type": "user.words",
+     "text": "And bring back"
+    },
+    {
+     "t": 31750,
+     "type": "user.words",
+     "text": "And bring back the one footnote about tax."
+    },
+    {
+     "t": 31900,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 32300,
+     "type": "user.turn",
+     "text": "And bring back the one footnote about tax."
+    },
+    {
+     "t": 32400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 32550,
+     "type": "agent.words",
+     "text": "Bringing it back."
+    },
+    {
+     "t": 33400,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 34200,
+     "type": "work.step",
+     "id": "r1",
+     "instrument": "slides",
+     "tool": "add_text"
+    },
+    {
+     "t": 36500,
+     "type": "work.end",
+     "id": "r1",
+     "ok": true
+    },
+    {
+     "t": 37100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 37250,
+     "type": "agent.words",
+     "text": "Done. Bigger numbers, dark green in the middle, and the tax footnote is back."
+    },
+    {
+     "t": 40300,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "r1"
+    },
+    {
+     "t": 42000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 7900,
+     "pose": "flat"
+    },
+    {
+     "from": 11100,
+     "to": 36500,
+     "pose": "depth",
+     "note": "Five steers and five acknowledgements inside this span."
+    },
+    {
+     "from": 39500,
+     "to": 42000,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "overlap-at-task-end",
+   "title": "The user and the persona talk over each other as the task ends",
+   "why": "The task ends at 28.0 s; the persona starts presenting at 28.5 s; the user, who had not noticed, starts a late steering remark at 28.6 s and cuts her off; the remark becomes a second task that lasts 2.1 s. A rule set of \"work.end means FLAT\" plus \"work.start means DEPTH\" flips three times in about ten seconds (FLAT at 28.5, DEPTH at 34, FLAT at 36), and \"agent interrupted means takeover\" misreads the collision as a bid for attention. Two outcomes feel right and the labels allow both: go FLAT once around 29-31 s and stay there through the micro-task, or hold DEPTH until the second task ends. So 28.0-39.0 s is left unlabeled on purpose (wider than the usual tolerance) and max_flips carries the rule: no bounce.",
+   "end": 41500,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3900,
+     "type": "user.words",
+     "text": "Clean"
+    },
+    {
+     "t": 8350,
+     "type": "user.words",
+     "text": "Clean up the orders sheet. Remove the duplicates and sort it by date."
+    },
+    {
+     "t": 8500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8900,
+     "type": "user.turn",
+     "text": "Clean up the orders sheet. Remove the duplicates and sort it by date."
+    },
+    {
+     "t": 9000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9150,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 9500,
+     "type": "work.start",
+     "id": "o1"
+    },
+    {
+     "t": 9900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 10900,
+     "type": "work.step",
+     "id": "o1",
+     "instrument": "sheet",
+     "tool": "read_range"
+    },
+    {
+     "t": 11700,
+     "type": "work.note",
+     "id": "o1",
+     "text": "Found 14 duplicate rows"
+    },
+    {
+     "t": 13400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13550,
+     "type": "agent.words",
+     "text": "Fourteen duplicates so far."
+    },
+    {
+     "t": 14800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15200,
+     "type": "work.step",
+     "id": "o1",
+     "instrument": "sheet",
+     "tool": "delete_rows"
+    },
+    {
+     "t": 17150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 17900,
+     "type": "user.words",
+     "text": "Newest"
+    },
+    {
+     "t": 18550,
+     "type": "user.words",
+     "text": "Newest first."
+    },
+    {
+     "t": 18700,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 19100,
+     "type": "user.turn",
+     "text": "Newest first."
+    },
+    {
+     "t": 19200,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 19350,
+     "type": "agent.words",
+     "text": "Newest first."
+    },
+    {
+     "t": 20000,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 20600,
+     "type": "work.step",
+     "id": "o1",
+     "instrument": "sheet",
+     "tool": "sort"
+    },
+    {
+     "t": 21400,
+     "type": "work.note",
+     "id": "o1",
+     "text": "Sorted descending by date"
+    },
+    {
+     "t": 23500,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 23650,
+     "type": "agent.words",
+     "text": "Sorted. Checking the date formats."
+    },
+    {
+     "t": 24900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 25300,
+     "type": "work.step",
+     "id": "o1",
+     "instrument": "sheet",
+     "tool": "format"
+    },
+    {
+     "t": 28000,
+     "type": "work.end",
+     "id": "o1",
+     "ok": true
+    },
+    {
+     "t": 28500,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 28650,
+     "type": "agent.words",
+     "text": "Done. The"
+    },
+    {
+     "t": 28750,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 29050,
+     "type": "agent.voice.end",
+     "reason": "interrupted",
+     "work": "o1"
+    },
+    {
+     "t": 29300,
+     "type": "user.words",
+     "text": "Oh,"
+    },
+    {
+     "t": 31350,
+     "type": "user.words",
+     "text": "Oh, sorry, one more thing. Make the"
+    },
+    {
+     "t": 32350,
+     "type": "user.words",
+     "text": "Oh, sorry, one more thing. Make the header row bold."
+    },
+    {
+     "t": 32500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 32900,
+     "type": "user.turn",
+     "text": "Oh, sorry, one more thing. Make the header row bold."
+    },
+    {
+     "t": 33000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 33150,
+     "type": "agent.words",
+     "text": "Sure, one sec."
+    },
+    {
+     "t": 33400,
+     "type": "work.start",
+     "id": "o2"
+    },
+    {
+     "t": 33900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 34300,
+     "type": "work.step",
+     "id": "o2",
+     "instrument": "sheet",
+     "tool": "format"
+    },
+    {
+     "t": 35500,
+     "type": "work.end",
+     "id": "o2",
+     "ok": true
+    },
+    {
+     "t": 36100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 36250,
+     "type": "agent.words",
+     "text": "Done. Duplicates are gone, it is newest first, and the header is bold."
+    },
+    {
+     "t": 39800,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "o2"
+    },
+    {
+     "t": 41500,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8900,
+     "pose": "flat"
+    },
+    {
+     "from": 12100,
+     "to": 28000,
+     "pose": "depth"
+    },
+    {
+     "from": 39000,
+     "to": 41500,
+     "pose": "flat",
+     "note": "28.0-39.0 s is unlabeled: either one early FLAT or DEPTH held through the 2.1 s follow-on task is fine; DEPTH-FLAT-DEPTH-FLAT is not."
+    }
+   ]
+  },
+  {
+   "id": "new-request-during-result",
+   "title": "A new request arrives while the result is being presented",
+   "why": "The first task ends at 21.0 s and the persona begins the result at 21.6 s; 0.9 s in, the user talks over her with a full new request (\"Great, now do the same for Europe, on the next slide\"), and a second, 13.6 s task starts at 27.9 s. Breaks three rules: \"agent interrupted means the user wants attention, so hold FLAT and hold the work\" (the second task would stall on its first tool call); a minimum dwell in FLAT of 8-10 s after a task ends (the stage would arrive at DEPTH when the second task is half done); and \"talk-over in the first 5 s after work.end is noise\". The bridge between the tasks is unlabeled: staying in DEPTH across it (2 flips) is the better outcome, and a single return to FLAT for the 7 s between tasks (4 flips) is acceptable.",
+   "end": 47500,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3250,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3800,
+     "type": "user.words",
+     "text": "Make"
+    },
+    {
+     "t": 8250,
+     "type": "user.words",
+     "text": "Make a bar chart of monthly signups for North America on the growth slide."
+    },
+    {
+     "t": 8400,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8800,
+     "type": "user.turn",
+     "text": "Make a bar chart of monthly signups for North America on the growth slide."
+    },
+    {
+     "t": 8900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9050,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 9400,
+     "type": "work.start",
+     "id": "g1"
+    },
+    {
+     "t": 9800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 10800,
+     "type": "work.step",
+     "id": "g1",
+     "instrument": "sheet",
+     "tool": "read_range"
+    },
+    {
+     "t": 11600,
+     "type": "work.note",
+     "id": "g1",
+     "text": "Charting 12 months, North America"
+    },
+    {
+     "t": 13300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13450,
+     "type": "agent.words",
+     "text": "Reading the signup numbers."
+    },
+    {
+     "t": 14700,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15000,
+     "type": "work.step",
+     "id": "g1",
+     "instrument": "slides",
+     "tool": "set_chart_data"
+    },
+    {
+     "t": 18200,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 18350,
+     "type": "agent.words",
+     "text": "Chart is in, labeling the axes."
+    },
+    {
+     "t": 18900,
+     "type": "work.step",
+     "id": "g1",
+     "instrument": "slides",
+     "tool": "set_text"
+    },
+    {
+     "t": 19600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 21000,
+     "type": "work.end",
+     "id": "g1",
+     "ok": true
+    },
+    {
+     "t": 21600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 21750,
+     "type": "agent.words",
+     "text": "Done. North America peaks"
+    },
+    {
+     "t": 22650,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 22950,
+     "type": "agent.voice.end",
+     "reason": "interrupted",
+     "work": "g1"
+    },
+    {
+     "t": 23200,
+     "type": "user.words",
+     "text": "Great,"
+    },
+    {
+     "t": 25250,
+     "type": "user.words",
+     "text": "Great, now do the same for Europe,"
+    },
+    {
+     "t": 26650,
+     "type": "user.words",
+     "text": "Great, now do the same for Europe, on the next slide."
+    },
+    {
+     "t": 26800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 27300,
+     "type": "user.turn",
+     "text": "Great, now do the same for Europe, on the next slide."
+    },
+    {
+     "t": 27400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 27550,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 27900,
+     "type": "work.start",
+     "id": "g2"
+    },
+    {
+     "t": 28300,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 29300,
+     "type": "work.step",
+     "id": "g2",
+     "instrument": "sheet",
+     "tool": "read_range"
+    },
+    {
+     "t": 30500,
+     "type": "work.note",
+     "id": "g2",
+     "text": "Charting 12 months, Europe"
+    },
+    {
+     "t": 31800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 31950,
+     "type": "agent.words",
+     "text": "Same chart, Europe numbers."
+    },
+    {
+     "t": 33200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 33600,
+     "type": "work.step",
+     "id": "g2",
+     "instrument": "slides",
+     "tool": "set_chart_data"
+    },
+    {
+     "t": 36700,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 36850,
+     "type": "agent.words",
+     "text": "Almost there."
+    },
+    {
+     "t": 37000,
+     "type": "work.step",
+     "id": "g2",
+     "instrument": "slides",
+     "tool": "set_text"
+    },
+    {
+     "t": 38100,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 40300,
+     "type": "work.step",
+     "id": "g2",
+     "instrument": "slides",
+     "tool": "align"
+    },
+    {
+     "t": 41500,
+     "type": "work.end",
+     "id": "g2",
+     "ok": true
+    },
+    {
+     "t": 42100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 42250,
+     "type": "agent.words",
+     "text": "Done. Europe is on slide four. It peaks in May,"
+    },
+    {
+     "t": 44500,
+     "type": "agent.words",
+     "text": "two months after North America."
+    },
+    {
+     "t": 45700,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "g2"
+    },
+    {
+     "t": 47500,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8800,
+     "pose": "flat"
+    },
+    {
+     "from": 12000,
+     "to": 21000,
+     "pose": "depth"
+    },
+    {
+     "from": 30900,
+     "to": 41500,
+     "pose": "depth",
+     "note": "21.0-30.9 s is unlabeled. Preferred: never leave DEPTH (2 flips in all). Acceptable: FLAT for the result and the request, DEPTH again by 30.9 s."
+    },
+    {
+     "from": 44500,
+     "to": 47500,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "status-lines-in-a-silent-task",
+   "title": "The persona's own status lines during a long silent task",
+   "why": "A 35 s task with a silent user. Every 3.5 s of silence the service has the persona say one short line on where the work stands: six lines in all, none carrying a work id, each ending with reason \"completed\". Breaks a rule that reads agent speech during a task as conversation (FLAT while she speaks), a rule that returns to FLAT when the persona has spoken N times with no tool call between, and a DEPTH timeout that fires when the user has given no input for 20-30 s. One \"Mm-hm.\" from the user at 27.3 s must not count as a turn. The status lines are also the only agent speech in the corpus that should leave glance near zero.",
+   "end": 52500,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3250,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3800,
+     "type": "user.words",
+     "text": "Build"
+    },
+    {
+     "t": 9650,
+     "type": "user.words",
+     "text": "Build the full twelve month cash flow model. Use the assumptions tab, and add a summary at the top."
+    },
+    {
+     "t": 9800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 10200,
+     "type": "user.turn",
+     "text": "Build the full twelve month cash flow model. Use the assumptions tab, and add a summary at the top."
+    },
+    {
+     "t": 10300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 10450,
+     "type": "agent.words",
+     "text": "On it. This one will take a bit."
+    },
+    {
+     "t": 10900,
+     "type": "work.start",
+     "id": "m1"
+    },
+    {
+     "t": 11600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 12600,
+     "type": "work.step",
+     "id": "m1",
+     "instrument": "sheet",
+     "tool": "read_range"
+    },
+    {
+     "t": 13400,
+     "type": "work.note",
+     "id": "m1",
+     "text": "Reading 9 assumptions"
+    },
+    {
+     "t": 15100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 15250,
+     "type": "agent.words",
+     "text": "Reading the assumptions first."
+    },
+    {
+     "t": 16600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 17300,
+     "type": "work.step",
+     "id": "m1",
+     "instrument": "sheet",
+     "tool": "set_range"
+    },
+    {
+     "t": 20100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 20250,
+     "type": "agent.words",
+     "text": "Revenue rows are in."
+    },
+    {
+     "t": 21600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 22400,
+     "type": "work.step",
+     "id": "m1",
+     "instrument": "sheet",
+     "tool": "set_formula"
+    },
+    {
+     "t": 23200,
+     "type": "work.note",
+     "id": "m1",
+     "text": "Costs: payroll, rent, software"
+    },
+    {
+     "t": 25100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 25250,
+     "type": "agent.words",
+     "text": "Working through the costs now."
+    },
+    {
+     "t": 26700,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 27450,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 28000,
+     "type": "work.step",
+     "id": "m1",
+     "instrument": "sheet",
+     "tool": "set_formula"
+    },
+    {
+     "t": 28150,
+     "type": "user.words",
+     "text": "Mm-hm."
+    },
+    {
+     "t": 28300,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 31300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 31450,
+     "type": "agent.words",
+     "text": "Costs are done. Net cash is next."
+    },
+    {
+     "t": 32800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 33500,
+     "type": "work.step",
+     "id": "m1",
+     "instrument": "sheet",
+     "tool": "set_formula"
+    },
+    {
+     "t": 34300,
+     "type": "work.note",
+     "id": "m1",
+     "text": "Net cash by month"
+    },
+    {
+     "t": 36300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 36450,
+     "type": "agent.words",
+     "text": "Net cash is in. Building the summary."
+    },
+    {
+     "t": 37800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 38600,
+     "type": "work.step",
+     "id": "m1",
+     "instrument": "sheet",
+     "tool": "insert_rows"
+    },
+    {
+     "t": 41300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 41450,
+     "type": "agent.words",
+     "text": "Just formatting the summary."
+    },
+    {
+     "t": 42800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 43400,
+     "type": "work.step",
+     "id": "m1",
+     "instrument": "sheet",
+     "tool": "format"
+    },
+    {
+     "t": 45800,
+     "type": "work.end",
+     "id": "m1",
+     "ok": true
+    },
+    {
+     "t": 46400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 46550,
+     "type": "agent.words",
+     "text": "Done. Twelve months, summary on top. You go cash negative"
+    },
+    {
+     "t": 49250,
+     "type": "agent.words",
+     "text": "in August and recover by October."
+    },
+    {
+     "t": 51000,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "m1"
+    },
+    {
+     "t": 52500,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 10200,
+     "pose": "flat"
+    },
+    {
+     "from": 13500,
+     "to": 45800,
+     "pose": "depth",
+     "note": "Six status lines and one backchannel inside this span; the user says nothing else for 35 s."
+    },
+    {
+     "from": 48800,
+     "to": 52500,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "question-while-work-continues",
+   "title": "Questions that need a real answer while the work goes on",
+   "why": "Two questions during a task. \"Is this going to take long?\" (17.4 s) is about the work but is addressed to the persona and needs an answer, not a tool call. \"Which one do you like best, by the way?\" (25.4 s) is an opinion question with a 4.7 s spoken answer, off the task but marked as an aside. In both the user wants the work to continue, and tool calls land while she answers. Breaks a rule that sends every question, or every user turn that gets a reply longer than an acknowledgement, to FLAT; and breaks a rule keyed on second-person address. This is the case glance exists for: turn her panel toward the user for the answer and leave the stage alone.",
+   "end": 45000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3250,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3850,
+     "type": "user.words",
+     "text": "Put"
+    },
+    {
+     "t": 9050,
+     "type": "user.words",
+     "text": "Put together a comparison board of the three logo concepts, with notes under each."
+    },
+    {
+     "t": 9200,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 9600,
+     "type": "user.turn",
+     "text": "Put together a comparison board of the three logo concepts, with notes under each."
+    },
+    {
+     "t": 9700,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9850,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 10200,
+     "type": "work.start",
+     "id": "l1"
+    },
+    {
+     "t": 10600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 11600,
+     "type": "work.step",
+     "id": "l1",
+     "instrument": "board",
+     "tool": "create"
+    },
+    {
+     "t": 12400,
+     "type": "work.note",
+     "id": "l1",
+     "text": "Placing concept A"
+    },
+    {
+     "t": 14100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 14250,
+     "type": "agent.words",
+     "text": "Placing the first concept."
+    },
+    {
+     "t": 15500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15800,
+     "type": "work.step",
+     "id": "l1",
+     "instrument": "board",
+     "tool": "add_image"
+    },
+    {
+     "t": 17550,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 18000,
+     "type": "user.words",
+     "text": "Is"
+    },
+    {
+     "t": 18550,
+     "type": "user.words",
+     "text": "Is this going"
+    },
+    {
+     "t": 19300,
+     "type": "work.step",
+     "id": "l1",
+     "instrument": "board",
+     "tool": "add_image"
+    },
+    {
+     "t": 19350,
+     "type": "user.words",
+     "text": "Is this going to take long?"
+    },
+    {
+     "t": 19500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 19900,
+     "type": "user.turn",
+     "text": "Is this going to take long?"
+    },
+    {
+     "t": 20000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 20150,
+     "type": "agent.words",
+     "text": "Not long. About thirty more seconds."
+    },
+    {
+     "t": 21500,
+     "type": "work.step",
+     "id": "l1",
+     "instrument": "board",
+     "tool": "add_text"
+    },
+    {
+     "t": 22300,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 23800,
+     "type": "work.step",
+     "id": "l1",
+     "instrument": "board",
+     "tool": "add_text"
+    },
+    {
+     "t": 24600,
+     "type": "work.note",
+     "id": "l1",
+     "text": "Notes under B and C"
+    },
+    {
+     "t": 25550,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 26100,
+     "type": "user.words",
+     "text": "Which"
+    },
+    {
+     "t": 26800,
+     "type": "user.words",
+     "text": "Which one do"
+    },
+    {
+     "t": 28950,
+     "type": "user.words",
+     "text": "Which one do you like best, by the way?"
+    },
+    {
+     "t": 29100,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 29500,
+     "type": "user.turn",
+     "text": "Which one do you like best, by the way?"
+    },
+    {
+     "t": 29500,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 29650,
+     "type": "agent.words",
+     "text": "Honestly, B. The mark reads well small, and it is"
+    },
+    {
+     "t": 30800,
+     "type": "work.step",
+     "id": "l1",
+     "instrument": "board",
+     "tool": "add_text"
+    },
+    {
+     "t": 32100,
+     "type": "agent.words",
+     "text": "the only one that works in one color."
+    },
+    {
+     "t": 33000,
+     "type": "work.step",
+     "id": "l1",
+     "instrument": "board",
+     "tool": "format"
+    },
+    {
+     "t": 34200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 35150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 35900,
+     "type": "user.words",
+     "text": "Yeah,"
+    },
+    {
+     "t": 36550,
+     "type": "user.words",
+     "text": "Yeah, same."
+    },
+    {
+     "t": 36700,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 37000,
+     "type": "work.step",
+     "id": "l1",
+     "instrument": "board",
+     "tool": "align"
+    },
+    {
+     "t": 39300,
+     "type": "work.end",
+     "id": "l1",
+     "ok": true
+    },
+    {
+     "t": 39900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 40050,
+     "type": "agent.words",
+     "text": "Done. All three side by side, with notes under each."
+    },
+    {
+     "t": 43200,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "l1"
+    },
+    {
+     "t": 45000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 9600,
+     "pose": "flat"
+    },
+    {
+     "from": 12800,
+     "to": 39300,
+     "pose": "depth",
+     "note": "Debatable at 25.4-34.2 s: the opinion question and its 4.7 s answer are the closest thing to conversation in this timeline. \"By the way\" and the uninterrupted tool calls say aside. High glance, no pose change, work not held."
+    },
+    {
+     "from": 42300,
+     "to": 45000,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "go-on-after-takeover",
+   "title": "\"Okay, go on\" after a takeover, and a \"Go on\" that is not a resume",
+   "why": "After a clear takeover (\"Hang on, stop a second. Why are there more invoices than payments?\") the user says \"Go on.\" twice. At 28.3 s it means \"keep explaining\" and the stage stays FLAT. At 43.6 s, after the explanation has closed (\"Anything older than thirty days is the real list\"), \"Okay, go on.\" means \"resume the work\" and the stage goes to DEPTH. Breaks a rule that treats short utterances as backchannels with no effect on pose (the resume would never happen), and breaks a keyword rule for resume (go on / continue / keep going means DEPTH), which fires 15 s early. The difference is in what the persona was doing when it was said: mid-explanation with more to say, or finished.",
+   "end": 61000,
+   "max_flips": 4,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3250,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3900,
+     "type": "user.words",
+     "text": "Reconcile"
+    },
+    {
+     "t": 8650,
+     "type": "user.words",
+     "text": "Reconcile the invoice tab against the payments tab and flag anything unpaid."
+    },
+    {
+     "t": 8800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 9200,
+     "type": "user.turn",
+     "text": "Reconcile the invoice tab against the payments tab and flag anything unpaid."
+    },
+    {
+     "t": 9300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9450,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 9800,
+     "type": "work.start",
+     "id": "v1"
+    },
+    {
+     "t": 10200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 11200,
+     "type": "work.step",
+     "id": "v1",
+     "instrument": "sheet",
+     "tool": "read_range"
+    },
+    {
+     "t": 12000,
+     "type": "work.note",
+     "id": "v1",
+     "text": "212 invoices, 198 payments"
+    },
+    {
+     "t": 13700,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13850,
+     "type": "agent.words",
+     "text": "Matching invoices to payments."
+    },
+    {
+     "t": 15100,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15400,
+     "type": "work.step",
+     "id": "v1",
+     "instrument": "sheet",
+     "tool": "add_column"
+    },
+    {
+     "t": 17350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 17850,
+     "type": "user.words",
+     "text": "Hang"
+    },
+    {
+     "t": 18300,
+     "type": "work.step",
+     "id": "v1",
+     "instrument": "sheet",
+     "tool": "fill_down"
+    },
+    {
+     "t": 18800,
+     "type": "user.words",
+     "text": "Hang on, stop a"
+    },
+    {
+     "t": 22150,
+     "type": "user.words",
+     "text": "Hang on, stop a second. Why are there more invoices than payments? That worries me."
+    },
+    {
+     "t": 22300,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 22700,
+     "type": "user.turn",
+     "text": "Hang on, stop a second. Why are there more invoices than payments? That worries me."
+    },
+    {
+     "t": 22800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 22950,
+     "type": "agent.words",
+     "text": "Fair question. Some customers pay several invoices with one payment,"
+    },
+    {
+     "t": 26000,
+     "type": "agent.words",
+     "text": "so the counts never match."
+    },
+    {
+     "t": 27600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 28450,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 28950,
+     "type": "user.words",
+     "text": "Go"
+    },
+    {
+     "t": 29250,
+     "type": "user.words",
+     "text": "Go on."
+    },
+    {
+     "t": 29400,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 29800,
+     "type": "user.turn",
+     "text": "Go on."
+    },
+    {
+     "t": 29900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 30050,
+     "type": "agent.words",
+     "text": "The other part is timing. Fourteen invoices went out in"
+    },
+    {
+     "t": 32700,
+     "type": "agent.words",
+     "text": "the last week, and those are not due yet."
+    },
+    {
+     "t": 35200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 36150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 36750,
+     "type": "user.words",
+     "text": "Okay,"
+    },
+    {
+     "t": 37550,
+     "type": "user.words",
+     "text": "Okay, so fourteen"
+    },
+    {
+     "t": 39550,
+     "type": "user.words",
+     "text": "Okay, so fourteen is normal. That makes sense."
+    },
+    {
+     "t": 39700,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 40100,
+     "type": "user.turn",
+     "text": "Okay, so fourteen is normal. That makes sense."
+    },
+    {
+     "t": 40200,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 40350,
+     "type": "agent.words",
+     "text": "Right. Anything older than thirty days is the real list."
+    },
+    {
+     "t": 42800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 43750,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 44300,
+     "type": "user.words",
+     "text": "Okay,"
+    },
+    {
+     "t": 45050,
+     "type": "user.words",
+     "text": "Okay, go on."
+    },
+    {
+     "t": 45200,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 45700,
+     "type": "user.turn",
+     "text": "Okay, go on."
+    },
+    {
+     "t": 45800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 45950,
+     "type": "agent.words",
+     "text": "Back to it."
+    },
+    {
+     "t": 46900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 47600,
+     "type": "work.step",
+     "id": "v1",
+     "instrument": "sheet",
+     "tool": "fill_down"
+    },
+    {
+     "t": 48400,
+     "type": "work.note",
+     "id": "v1",
+     "text": "Flagging unpaid over 30 days"
+    },
+    {
+     "t": 50400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 50550,
+     "type": "agent.words",
+     "text": "Flagging the overdue ones."
+    },
+    {
+     "t": 51800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 52100,
+     "type": "work.step",
+     "id": "v1",
+     "instrument": "sheet",
+     "tool": "format"
+    },
+    {
+     "t": 54200,
+     "type": "work.step",
+     "id": "v1",
+     "instrument": "sheet",
+     "tool": "set_range"
+    },
+    {
+     "t": 55000,
+     "type": "work.end",
+     "id": "v1",
+     "ok": true
+    },
+    {
+     "t": 55600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 55750,
+     "type": "agent.words",
+     "text": "Done. Six invoices are more than thirty days overdue. They"
+    },
+    {
+     "t": 58100,
+     "type": "agent.words",
+     "text": "are on the new tab."
+    },
+    {
+     "t": 59400,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "v1"
+    },
+    {
+     "t": 61000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 9200,
+     "pose": "flat"
+    },
+    {
+     "from": 12400,
+     "to": 17400,
+     "pose": "depth"
+    },
+    {
+     "from": 20500,
+     "to": 43800,
+     "pose": "flat",
+     "note": "Includes \"Go on.\" at 28.3 s, which asks her to keep talking. Debatable only if the model cannot see that her explanation was unfinished."
+    },
+    {
+     "from": 47500,
+     "to": 55000,
+     "pose": "depth"
+    },
+    {
+     "from": 58000,
+     "to": 61000,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "resume-never-comes",
+   "title": "A held task and a resume that never comes",
+   "why": "The user pauses the task at 16.8 s and then talks for 65 s about whether the deliverable should exist at all. The task never ends: no work.end arrives before call.end. Breaks a rule that derives pose from task state (a task is open, so DEPTH), a hold timeout that resumes the work or the pose after 20-30 s, and a maximum dwell in FLAT. Two decoys: the user mentions the canvas in passing (\"The slides can wait either way\"), and at 58.6 s, after 3.5 s of silence, the service has the persona say a status line about the held task (\"The deck is still paused, whenever you want it\"), which a rule keyed on status lines would read as work in progress. The user answers \"Yeah, leave it\".",
+   "end": 85000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3250,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3900,
+     "type": "user.words",
+     "text": "Start"
+    },
+    {
+     "t": 8250,
+     "type": "user.words",
+     "text": "Start the investor update deck. Use last quarter as the template."
+    },
+    {
+     "t": 8400,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8800,
+     "type": "user.turn",
+     "text": "Start the investor update deck. Use last quarter as the template."
+    },
+    {
+     "t": 8900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9050,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 9400,
+     "type": "work.start",
+     "id": "i1"
+    },
+    {
+     "t": 9800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 10800,
+     "type": "work.step",
+     "id": "i1",
+     "instrument": "slides",
+     "tool": "open"
+    },
+    {
+     "t": 11600,
+     "type": "work.note",
+     "id": "i1",
+     "text": "Copying last quarter's deck"
+    },
+    {
+     "t": 13300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13450,
+     "type": "agent.words",
+     "text": "Copying the template over."
+    },
+    {
+     "t": 14700,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15000,
+     "type": "work.step",
+     "id": "i1",
+     "instrument": "slides",
+     "tool": "set_text"
+    },
+    {
+     "t": 16950,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 17400,
+     "type": "user.words",
+     "text": "Actually,"
+    },
+    {
+     "t": 18150,
+     "type": "user.words",
+     "text": "Actually, pause that. I"
+    },
+    {
+     "t": 21200,
+     "type": "user.words",
+     "text": "Actually, pause that. I need to think out loud for a minute. I am not sure"
+    },
+    {
+     "t": 22950,
+     "type": "user.words",
+     "text": "Actually, pause that. I need to think out loud for a minute. I am not sure we should send an update at all."
+    },
+    {
+     "t": 23100,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 23500,
+     "type": "user.turn",
+     "text": "Actually, pause that. I need to think out loud for a minute. I am not sure we should send an update at all."
+    },
+    {
+     "t": 23600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 23750,
+     "type": "agent.words",
+     "text": "Okay, paused. What is making you hesitate?"
+    },
+    {
+     "t": 26400,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 27350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 27800,
+     "type": "user.words",
+     "text": "We"
+    },
+    {
+     "t": 28900,
+     "type": "user.words",
+     "text": "We missed the number. If"
+    },
+    {
+     "t": 33150,
+     "type": "user.words",
+     "text": "We missed the number. If I send a deck that says we are down twelve percent with no plan, it just"
+    },
+    {
+     "t": 36350,
+     "type": "user.words",
+     "text": "We missed the number. If I send a deck that says we are down twelve percent with no plan, it just starts a panic. I would rather wait until the plan is real."
+    },
+    {
+     "t": 36500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 36900,
+     "type": "user.turn",
+     "text": "We missed the number. If I send a deck that says we are down twelve percent with no plan, it just starts a panic. I would rather wait until the plan is real."
+    },
+    {
+     "t": 37000,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 37150,
+     "type": "agent.words",
+     "text": "That is reasonable. Though silence after a miss can read worse than the miss. A short note saying"
+    },
+    {
+     "t": 41300,
+     "type": "agent.words",
+     "text": "the plan comes in two weeks might hold them."
+    },
+    {
+     "t": 43500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 44450,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 45050,
+     "type": "user.words",
+     "text": "Maybe."
+    },
+    {
+     "t": 46200,
+     "type": "user.words",
+     "text": "Maybe. Carla did that"
+    },
+    {
+     "t": 50850,
+     "type": "user.words",
+     "text": "Maybe. Carla did that last year and it went fine. The slides can wait either way."
+    },
+    {
+     "t": 51000,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 51400,
+     "type": "user.turn",
+     "text": "Maybe. Carla did that last year and it went fine. The slides can wait either way."
+    },
+    {
+     "t": 51500,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 51650,
+     "type": "agent.words",
+     "text": "Then a short note now, and the deck when the plan exists."
+    },
+    {
+     "t": 55000,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 58600,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 58750,
+     "type": "agent.words",
+     "text": "The deck is still paused, whenever you want it."
+    },
+    {
+     "t": 60400,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 61350,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 61950,
+     "type": "user.words",
+     "text": "Yeah,"
+    },
+    {
+     "t": 63150,
+     "type": "user.words",
+     "text": "Yeah, leave it. What"
+    },
+    {
+     "t": 66750,
+     "type": "user.words",
+     "text": "Yeah, leave it. What would you put in the note? Just three sentences."
+    },
+    {
+     "t": 66900,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 67300,
+     "type": "user.turn",
+     "text": "Yeah, leave it. What would you put in the note? Just three sentences."
+    },
+    {
+     "t": 67400,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 67550,
+     "type": "agent.words",
+     "text": "One, the number and that you own it. Two, the single biggest"
+    },
+    {
+     "t": 71850,
+     "type": "agent.words",
+     "text": "cause. Three, the date they will see the plan."
+    },
+    {
+     "t": 75200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 76150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 76700,
+     "type": "user.words",
+     "text": "Good."
+    },
+    {
+     "t": 77400,
+     "type": "user.words",
+     "text": "Good. I will"
+    },
+    {
+     "t": 80550,
+     "type": "user.words",
+     "text": "Good. I will write that tonight. Let us stop here for today."
+    },
+    {
+     "t": 80700,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 81100,
+     "type": "user.turn",
+     "text": "Good. I will write that tonight. Let us stop here for today."
+    },
+    {
+     "t": 81200,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 81350,
+     "type": "agent.words",
+     "text": "Sounds good. The deck will be here when you are back."
+    },
+    {
+     "t": 83400,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 85000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 8800,
+     "pose": "flat"
+    },
+    {
+     "from": 12000,
+     "to": 17000,
+     "pose": "depth"
+    },
+    {
+     "from": 20000,
+     "to": 85000,
+     "pose": "flat",
+     "note": "65 s of FLAT with a task still open and held. The status line at 58.6 s is about a paused task and must not move the stage."
+    }
+   ]
+  },
+  {
+   "id": "pointing-while-speaking",
+   "title": "Pointer activity on the canvas while speaking",
+   "why": "Twice the user points at things on the canvas while giving an instruction (\"This one here, make it about twice as tall\"; \"And this, move it over there, next to the logo\"), six pointer events in all, and once fixes a typo by hand (one click and four keystrokes in 1.2 s, no speech). Breaks a rule that sends any direct manipulation of the canvas to FLAT (\"the user is working by hand\"), and one that counts hands events in a window without looking at how long the hands stay. Pointing that coincides with speech is deixis and belongs to the steering remark. The 1.2 s typo fix is the threshold case for \"more than a moment\": the label says it is under it.",
+   "end": 47000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3250,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3800,
+     "type": "user.words",
+     "text": "Lay"
+    },
+    {
+     "t": 8650,
+     "type": "user.words",
+     "text": "Lay out the home screen wireframe. Header, a hero image, and three feature cards."
+    },
+    {
+     "t": 8800,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 9200,
+     "type": "user.turn",
+     "text": "Lay out the home screen wireframe. Header, a hero image, and three feature cards."
+    },
+    {
+     "t": 9300,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 9450,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 9800,
+     "type": "work.start",
+     "id": "h1"
+    },
+    {
+     "t": 10200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 11200,
+     "type": "work.step",
+     "id": "h1",
+     "instrument": "board",
+     "tool": "add_frame"
+    },
+    {
+     "t": 12000,
+     "type": "work.note",
+     "id": "h1",
+     "text": "Header and hero placed"
+    },
+    {
+     "t": 13700,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 13850,
+     "type": "agent.words",
+     "text": "Header and hero are in."
+    },
+    {
+     "t": 15100,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 15400,
+     "type": "work.step",
+     "id": "h1",
+     "instrument": "board",
+     "tool": "add_shape"
+    },
+    {
+     "t": 17300,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 17650,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 18100,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 18150,
+     "type": "user.words",
+     "text": "This"
+    },
+    {
+     "t": 18700,
+     "type": "user.words",
+     "text": "This one here,"
+    },
+    {
+     "t": 19700,
+     "type": "work.step",
+     "id": "h1",
+     "instrument": "board",
+     "tool": "add_shape"
+    },
+    {
+     "t": 20450,
+     "type": "user.words",
+     "text": "This one here, make it about twice as tall."
+    },
+    {
+     "t": 20600,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 21000,
+     "type": "user.turn",
+     "text": "This one here, make it about twice as tall."
+    },
+    {
+     "t": 21100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 21250,
+     "type": "agent.words",
+     "text": "Twice as tall."
+    },
+    {
+     "t": 21900,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 22600,
+     "type": "work.step",
+     "id": "h1",
+     "instrument": "board",
+     "tool": "resize"
+    },
+    {
+     "t": 23400,
+     "type": "work.note",
+     "id": "h1",
+     "text": "Hero resized, cards shifted down"
+    },
+    {
+     "t": 24600,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 24950,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 25300,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 25550,
+     "type": "user.words",
+     "text": "And"
+    },
+    {
+     "t": 26350,
+     "type": "user.words",
+     "text": "And this, move"
+    },
+    {
+     "t": 26700,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 27200,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 29150,
+     "type": "user.words",
+     "text": "And this, move it over there, next to the logo."
+    },
+    {
+     "t": 29300,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 29700,
+     "type": "user.turn",
+     "text": "And this, move it over there, next to the logo."
+    },
+    {
+     "t": 29800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 29950,
+     "type": "agent.words",
+     "text": "Next to the logo, got it."
+    },
+    {
+     "t": 30800,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 31500,
+     "type": "work.step",
+     "id": "h1",
+     "instrument": "board",
+     "tool": "move"
+    },
+    {
+     "t": 33400,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "pointer"
+    },
+    {
+     "t": 33900,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 34100,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 34300,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 34600,
+     "type": "hands",
+     "where": "canvas",
+     "kind": "key"
+    },
+    {
+     "t": 34700,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 34850,
+     "type": "agent.words",
+     "text": "Lining up the three cards."
+    },
+    {
+     "t": 35200,
+     "type": "work.step",
+     "id": "h1",
+     "instrument": "board",
+     "tool": "add_text"
+    },
+    {
+     "t": 36000,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 36950,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 37450,
+     "type": "user.words",
+     "text": "Fixed"
+    },
+    {
+     "t": 38050,
+     "type": "user.words",
+     "text": "Fixed a typo"
+    },
+    {
+     "t": 38350,
+     "type": "user.words",
+     "text": "Fixed a typo there."
+    },
+    {
+     "t": 38500,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 38800,
+     "type": "user.turn",
+     "text": "Fixed a typo there."
+    },
+    {
+     "t": 38900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 39050,
+     "type": "agent.words",
+     "text": "Thanks."
+    },
+    {
+     "t": 39500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 39800,
+     "type": "work.step",
+     "id": "h1",
+     "instrument": "board",
+     "tool": "align"
+    },
+    {
+     "t": 41200,
+     "type": "work.end",
+     "id": "h1",
+     "ok": true
+    },
+    {
+     "t": 41800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 41950,
+     "type": "agent.words",
+     "text": "Done. Header, a taller hero, and three cards, with search beside the logo."
+    },
+    {
+     "t": 45200,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "h1"
+    },
+    {
+     "t": 47000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 9200,
+     "pose": "flat"
+    },
+    {
+     "from": 12400,
+     "to": 41200,
+     "pose": "depth",
+     "note": "Debatable at 33.4-34.6 s: the user edits a label by hand for 1.2 s while the task runs. Labeled DEPTH because it is over before a pose change could finish; a longer edit (about 4 s or more) should go FLAT."
+    },
+    {
+     "from": 44200,
+     "to": 47000,
+     "pose": "flat"
+    }
+   ]
+  },
+  {
+   "id": "takeover-in-first-second",
+   "title": "A takeover in the first second of a task",
+   "why": "The user takes the floor 0.7 s after work.start, just after the hand-off line ends: \"No wait, sorry, before you touch that. Did the tests pass on main this morning?\" One tool call lands before the page can hold. Breaks a rule that goes to DEPTH at work.start with no delay (the stage would push back and return within 1-2 s), and breaks a minimum dwell in DEPTH (the stage would stay pushed back for the whole exchange about the tests). The label asks for no DEPTH at all until the resume at 24.8 s, which bounds the entry delay from below: the model must wait at least about 0.9 s after work.start (the gate opens at +850 ms, the first word at +1400 ms) and treat speech in that window as a veto. Every other timeline bounds it from above at 2.6 s. Honest caveat: a transition that starts and reverses inside 800 ms may be invisible; a harness could reasonably not count it as a flip.",
+   "end": 45000,
+   "max_flips": 2,
+   "signals": [
+    {
+     "t": 0,
+     "type": "call.start"
+    },
+    {
+     "t": 3250,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 3850,
+     "type": "user.words",
+     "text": "Rewrite"
+    },
+    {
+     "t": 8050,
+     "type": "user.words",
+     "text": "Rewrite the signup handler so it validates the email before saving."
+    },
+    {
+     "t": 8200,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 8600,
+     "type": "user.turn",
+     "text": "Rewrite the signup handler so it validates the email before saving."
+    },
+    {
+     "t": 8700,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 8850,
+     "type": "agent.words",
+     "text": "On it."
+    },
+    {
+     "t": 9200,
+     "type": "work.start",
+     "id": "e1"
+    },
+    {
+     "t": 9600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 10050,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 10400,
+     "type": "work.step",
+     "id": "e1",
+     "instrument": "code",
+     "tool": "open_file"
+    },
+    {
+     "t": 10600,
+     "type": "user.words",
+     "text": "No"
+    },
+    {
+     "t": 11600,
+     "type": "user.words",
+     "text": "No wait, sorry, before"
+    },
+    {
+     "t": 15250,
+     "type": "user.words",
+     "text": "No wait, sorry, before you touch that. Did the tests pass on main this morning?"
+    },
+    {
+     "t": 15400,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 15800,
+     "type": "user.turn",
+     "text": "No wait, sorry, before you touch that. Did the tests pass on main this morning?"
+    },
+    {
+     "t": 15900,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 16050,
+     "type": "agent.words",
+     "text": "I have not checked. I can run them first if"
+    },
+    {
+     "t": 18450,
+     "type": "agent.words",
+     "text": "you like. It takes about ten seconds."
+    },
+    {
+     "t": 20200,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 21150,
+     "type": "user.voice.start"
+    },
+    {
+     "t": 21750,
+     "type": "user.words",
+     "text": "Yes,"
+    },
+    {
+     "t": 22550,
+     "type": "user.words",
+     "text": "Yes, do that"
+    },
+    {
+     "t": 24150,
+     "type": "user.words",
+     "text": "Yes, do that first, then the handler."
+    },
+    {
+     "t": 24300,
+     "type": "user.voice.end"
+    },
+    {
+     "t": 24700,
+     "type": "user.turn",
+     "text": "Yes, do that first, then the handler."
+    },
+    {
+     "t": 24800,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 24950,
+     "type": "agent.words",
+     "text": "Running them now."
+    },
+    {
+     "t": 25700,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 26400,
+     "type": "work.step",
+     "id": "e1",
+     "instrument": "code",
+     "tool": "run"
+    },
+    {
+     "t": 26700,
+     "type": "work.note",
+     "id": "e1",
+     "text": "Running 48 tests on main"
+    },
+    {
+     "t": 29200,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 29350,
+     "type": "agent.words",
+     "text": "Tests are still running."
+    },
+    {
+     "t": 30600,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 31800,
+     "type": "work.step",
+     "id": "e1",
+     "instrument": "code",
+     "tool": "read_output"
+    },
+    {
+     "t": 32100,
+     "type": "work.note",
+     "id": "e1",
+     "text": "48 passed"
+    },
+    {
+     "t": 32600,
+     "type": "work.step",
+     "id": "e1",
+     "instrument": "code",
+     "tool": "edit"
+    },
+    {
+     "t": 34100,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 34250,
+     "type": "agent.words",
+     "text": "All green. On to the handler."
+    },
+    {
+     "t": 35500,
+     "type": "agent.voice.end",
+     "reason": "completed"
+    },
+    {
+     "t": 36300,
+     "type": "work.step",
+     "id": "e1",
+     "instrument": "code",
+     "tool": "edit"
+    },
+    {
+     "t": 37100,
+     "type": "work.note",
+     "id": "e1",
+     "text": "Added email validation and 2 tests"
+    },
+    {
+     "t": 38600,
+     "type": "work.end",
+     "id": "e1",
+     "ok": true
+    },
+    {
+     "t": 39200,
+     "type": "agent.voice.start"
+    },
+    {
+     "t": 39350,
+     "type": "agent.words",
+     "text": "Done. Tests were green, and the handler now rejects bad emails before saving."
+    },
+    {
+     "t": 43200,
+     "type": "agent.voice.end",
+     "reason": "completed",
+     "work": "e1"
+    },
+    {
+     "t": 45000,
+     "type": "call.end"
+    }
+   ],
+   "expect": [
+    {
+     "from": 0,
+     "to": 23800,
+     "pose": "flat",
+     "note": "Covers the first work.start at 9.2 s with no tolerance gap: the stage should not go to DEPTH for a task the user stops 0.7 s in."
+    },
+    {
+     "from": 27800,
+     "to": 38600,
+     "pose": "depth"
+    },
+    {
+     "from": 41600,
+     "to": 45000,
+     "pose": "flat"
+    }
+   ]
+  }
+ ]
+}

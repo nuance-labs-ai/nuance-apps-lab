@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- The page's address holds the room's key. A page in a frame here (the code's preview) takes this as
+         its base in place of the address, so it cannot read the key from it. -->
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Workroom canvas</title>
+    <link rel="icon" type="image/svg+xml" href="./src/icons/icon.svg" />
+  </head>
+  <!--
+    The canvas of a Workroom call, copied to a device in the hand. data-state: connecting | open | away |
+    closed | lost | full. data-following: whether the front goes with the big screen's. data-edit: whether
+    the canvas may be changed here. The instruments'
+    tabs and the surface are filled by src/remote/page.js.
+  -->
+  <body class="remote-page" data-state="connecting">
+    <header class="remote-top">
+      <div class="segmented remote-tabs" id="tabs" role="tablist" aria-label="Instruments"></div>
+      <button type="button" class="btn quiet remote-follow" id="follow" aria-pressed="true">Following</button>
+    </header>
+    <main class="remote-surface" id="surface"></main>
+    <footer class="remote-foot">
+      <span class="dot" id="light" aria-hidden="true"></span>
+      <span class="remote-says" id="says" role="status">Connecting to the big screen…</span>
+      <!-- Shown where the canvas may be changed here: the steps are the big screen's, and are asked of it. -->
+      <span class="remote-steps">
+        <button type="button" class="btn quiet" id="remove" aria-label="Delete what is chosen" title="Delete">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="M6 7l1 13h10l1-13" /></svg>
+        </button>
+        <button type="button" class="btn quiet" id="undo" aria-label="Undo" title="Undo">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5 3 10l5 5" /><path d="M3 10h11a5 5 0 0 1 0 10h-3" /></svg>
+        </button>
+        <button type="button" class="btn quiet" id="redo" aria-label="Redo" title="Redo">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 5 5 5-5 5" /><path d="M21 10H10a5 5 0 0 0 0 10h3" /></svg>
+        </button>
+      </span>
+    </footer>
+    <script type="module" src="./src/remote/page.js"></script>
+  </body>
+</html>

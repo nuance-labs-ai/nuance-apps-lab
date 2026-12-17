@@ -1,0 +1,238 @@
+/*
+ * The place: the one view of the project that the Project tab, every
+ * walkthrough's tab and every draft's share. Its row (the altitude control,
+ * where the subject is, the altitude's tools), the pane that holds the three
+ * levels, the cue to what is out of sight, and where the cards under the
+ * pane stand. What each level draws is its own sheet's: map.css, flow.css
+ * and code.css; the card under the map is map.css's, and the stop's card and
+ * the foot are walk.css's.
+ *
+ * The move from one level to another is made by the place's script, on the
+ * two levels alone, in the page's own time and curve; nothing here moves.
+ */
+
+/* One column that fills the board's surface: the row, the pane, and under it whatever the tab lays there. */
+.place {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ───────────── the row ───────────── */
+
+/* The altitude control first, at every width; then where the subject is, in words; then this altitude's tools.
+   One control height and a little air, with the hairline under it. */
+.place-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+  min-height: calc(var(--h-sm) + var(--sp-2));
+  padding: var(--sp-1) var(--sp-2);
+  border-bottom: 1px solid var(--line-1);
+}
+
+/* The page's own segmented control. Its three parts keep one width whichever is chosen. */
+.altitude {
+  flex: none;
+}
+
+.altitude > * {
+  position: relative;
+  min-width: 56px;
+}
+
+/* The mark for a map nobody has looked at yet hangs at the Map segment's corner, so its label does not move. */
+.altitude .pane-news {
+  top: var(--sp-1);
+  right: var(--sp-1);
+}
+
+/* While the person watches a walkthrough from an altitude of their own, the segment the persona's stop is shown
+   at wears her mark at the same corner: the dot in her violet, the ink of the line that says she is driving
+   (8.4:1 on the card in light, 9.6:1 in dark). Its words are the segment's description and its hover; a press
+   on the segment gives the view back to her. Beside the mark for a new map it stands one dot further in. */
+.altitude .persona-view {
+  position: absolute;
+  top: var(--sp-1);
+  right: var(--sp-1);
+  border-color: var(--violet-text);
+  background: var(--violet-text);
+}
+
+.altitude .pane-news:not([hidden]) ~ .persona-view {
+  right: calc(var(--sp-1) + var(--sp-3));
+}
+
+/* Where the subject is at this altitude: its name in the first ink, what more there is in the second. The more
+   gives way first, and whole; a name too long for what is left ends in an ellipsis. Until the more is gone the
+   name keeps its whole width, and never a part of a px less: its ellipsis would take two letters for that. */
+.where {
+  display: flex;
+  flex: 1 1 0;
+  align-items: baseline;
+  gap: var(--sp-1);
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-lg);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.where-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--w-medium);
+  text-overflow: ellipsis;
+}
+
+/* A file's name is code, at the code's size. */
+.where-name.mono {
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+}
+
+.where-more {
+  flex: 0 1000000 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  text-overflow: ellipsis;
+}
+
+.where-more.mono {
+  font-size: var(--fs-sm);
+}
+
+.where-more:empty {
+  display: none;
+}
+
+/* The tools keep to the row's end. Each altitude's stand in a group of their own, and one group shows. */
+.place-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-left: auto;
+}
+
+.place-tools-of {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+/* ───────────── the pane ───────────── */
+
+/* The three levels lie one over another and one shows, or two while the pane moves from one to the other. The
+   pane clips them, so a level that grows as it leaves stays inside it. Each stands on the card's own ground:
+   the level that leaves fades over the one that arrives, never through it. */
+.place-pane {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.place-pane > .level {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface-2);
+}
+
+/* A level's own drawing fills it, and scrolls inside itself. */
+.level > * {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ───────────── the cue to what is out of sight ───────────── */
+
+/* One text button, the last thing in the row on a board with the room. */
+.cue {
+  flex: none;
+}
+
+/* On a narrow board the place's script puts it in the pane, where it floats over the lower corner: a plate
+   with a hairline and no shadow, which would grey what lies beside it. */
+.place-pane > .cue {
+  position: absolute;
+  right: var(--sp-2);
+  bottom: var(--sp-2);
+  z-index: 2;
+  border-color: var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+}
+
+/* ───────────── a diagram's size control ───────────── */
+
+/* On a board with room it is the first of its altitude's tools, in the row. On a narrow one the place's
+   script puts it inside its level, where it floats over the pane's lower left corner (zoom.css draws the
+   plate): over the diagram, under the sentence the map says at its foot, and under the cue, which has the
+   lower right corner and lies over it on a board too narrow for the two. */
+.level > .zoom[data-floats="true"] {
+  left: var(--sp-2);
+  bottom: var(--sp-2);
+}
+
+/* ───────────── under the pane ───────────── */
+
+/* The card under the map, a walkthrough's stop and its foot keep their own height: the pane has the rest. */
+.place > .about,
+.place > .telling,
+.place > .place-foot {
+  flex: none;
+}
+
+/* Which of them stand there is the place's to say, on itself: the card under the map on the project's tab at
+   the map; with a walkthrough the stop's card (or, while a part or a link is picked at the map, the card
+   under the map in its place) and the foot. What the place has not named is not drawn, whatever its own
+   module last did with it. */
+.place:not([data-under~="about"]) > .about,
+.place:not([data-under~="telling"]) > .telling,
+.place:not([data-under~="foot"]) > .place-foot {
+  display: none;
+}
+
+/* ───────────── a narrow board ───────────── */
+
+/* The row holds the control, the subject's name and one tool: what more there is to say of the subject is in
+   the pane itself, or in the card under it. */
+@container board (max-width: 699px) {
+  .place-row {
+    gap: var(--sp-2);
+    padding-right: var(--sp-1);
+  }
+
+  .where-more {
+    display: none;
+  }
+}
+
+/* ───────────── a short board ───────────── */
+
+/* On a short board the cards under the pane step aside, and the pane has their room. When each does, and when
+   the stop's card comes back, is its own sheet's to say: map.css for the card under the map, walk.css for
+   the stop's card and the foot. */
+
+/* With next to no height the board is its row and a walkthrough's buttons, and the pane has less than the
+   cue's plate is tall: the plate steps aside, where it would be cut through. So does a size control's. */
+@container board (max-height: 200px) {
+  .place-pane > .cue,
+  .level > .zoom[data-floats="true"] {
+    display: none;
+  }
+}

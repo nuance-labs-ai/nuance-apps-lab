@@ -1,0 +1,360 @@
+/* What stands in the room: the bar across its head, the persona's panel and the canvas's frame. The panels'
+   places and poses are stage.css's; this file dresses what is inside them. */
+
+/* --- The bar: the page's name, and the stage's own controls ------------------- */
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  block-size: var(--stage-head);
+  padding-inline: var(--stage-margin);
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+.mark {
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+  letter-spacing: 0.02em;
+}
+
+.bar-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+/* In a narrow window the bar's tools would run past its edge: the label gives way (the choices keep its name)
+   and the tools stand closer. */
+@media (max-width: 680px) {
+  .bar {
+    gap: var(--sp-2);
+  }
+
+  .bar-tools {
+    gap: var(--sp-1);
+  }
+
+  .bar-tools > .label {
+    display: none;
+  }
+
+  .bar-tools > .btn {
+    padding-inline: var(--sp-2);
+  }
+}
+
+/* A tool's name stays on one line. */
+.bar-tools > .btn {
+  white-space: nowrap;
+}
+
+/* Narrower still, the switch for her glance gives way: the lab still has the three thresholds it stands
+   for. And where less motion is asked for the stage makes no glance, so there is nothing for it to turn on. */
+@media (max-width: 500px) {
+  #turn-toggle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #turn-toggle {
+    display: none;
+  }
+}
+
+/* The switch says on in shape as well as in tint: a light before its name, a ring while it is off and full
+   while it is on. A tint is not seen without colour and is not drawn in a forced palette; the light is a
+   border, which both keep. */
+#turn-toggle::before {
+  content: "";
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+  border: 2px solid currentColor;
+  border-radius: var(--r-pill);
+}
+
+#turn-toggle[aria-pressed="true"]::before {
+  border-width: 5px;
+}
+
+/* --- The persona's panel: her picture, her words, the call -------------------- */
+
+.persona {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The panel's edge says who has the floor: violet while she speaks, teal while she hears the person. It is
+   light, so it is seen before any motion is, and the floor mirrors it. */
+.persona[data-hearing] {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 1px var(--teal);
+}
+
+.persona[data-speaking] {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 1px var(--violet);
+}
+
+/* Her picture is shown whole, at its own shape: the notice in its corner stays in view. When the panel is
+   short the box gives up height and the picture sits inside it, never cropped. */
+.picture {
+  position: relative;
+  flex: 0 1 auto;
+  aspect-ratio: 704 / 640;
+  min-block-size: 96px;
+}
+
+.picture img,
+.picture video {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.picture video {
+  opacity: 0;
+  transition: opacity 240ms var(--ease);
+}
+
+.persona[data-playing] .picture video {
+  opacity: 1;
+}
+
+/* Her shoulders run into the panel under her, below the notice. */
+.picture::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  block-size: 9%;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
+
+.persona-body {
+  flex: 1 1 0;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4) var(--sp-4);
+}
+
+.who {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+}
+
+.who strong {
+  font-weight: var(--w-medium);
+  font-size: var(--fs-xl);
+}
+
+/* The line beside her name runs to two lines when it must, and ends in an ellipsis after that. The second line
+   lies in the gap under the row: the row is spared one line of it and keeps its height, so nothing below moves
+   when the line wraps. */
+.status {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-inline-size: 0;
+  margin-block-end: -1.2em;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  line-height: 1.2;
+}
+
+/* What she can be asked for, shown until a call is under way. */
+.asks {
+  display: none;
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+}
+
+body[data-call="idle"] .asks,
+body[data-call="ended"] .asks,
+body[data-call="problem"] .asks {
+  display: block;
+}
+
+.asks ul {
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asks li {
+  padding-block: var(--sp-1);
+  border-block-start: 1px solid var(--line-1);
+}
+
+/* Her words, newest at the foot; older lines leave by the top. */
+.captions {
+  flex: 1 1 0;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: var(--fs-xl);
+  line-height: 1.35;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+.heard {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-block-size: 20px;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+
+/* A remark too long for the row is cut at its start, so the newest words are the ones shown: the row is laid
+   out right to left and cut on its left, around words that keep their own direction. */
+.heard-words {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+}
+
+/* A remark written right to left starts on the right: its row is laid out left to right, and cut on its right. */
+.heard[data-rtl] .heard-words {
+  direction: ltr;
+}
+
+.tag {
+  flex: none;
+  padding: 1px calc(var(--sp-2) - 1px);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--text-2-strong);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* --- The dock: the call's controls, on the floor in front of the panels --------- */
+
+/* A solid pill, not glass: it lies over the floor's mirror image of her video, and a blur behind it would
+   have to read that video back every frame. It is a layer of its own (`translateZ(0)`): a browser that draws
+   the panels' mirror image as layers draws those over anything that is not one, and the mirror image then
+   shows through the pill. */
+.dock {
+  position: absolute;
+  inset: auto auto clamp(14px, 3.2cqh, 44px) 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  border: 1px solid var(--line-1);
+  border-radius: calc(var(--r-md) + var(--sp-2));
+  background: var(--surface-1);
+  box-shadow: var(--shadow-pop);
+  transform: translateX(-50%) translateZ(0);
+}
+
+.dock .btn.primary {
+  min-inline-size: 104px;
+}
+
+/* A control's name stays on one line. The dock is half the room wide before it is any wider, so in a window
+   too narrow for it something in it gives way, and a name of two words (a call's Mic button) is what would. */
+.dock .btn {
+  white-space: nowrap;
+}
+
+.say {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.say input {
+  inline-size: clamp(180px, 22cqw, 340px);
+  min-block-size: 36px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: var(--fs-lg);
+}
+
+/* The second ink, at full strength in every browser: the third is too faint on the box's ground. */
+.say input::placeholder {
+  color: var(--text-2);
+  opacity: 1;
+}
+
+/* --- The canvas: a bar of instruments over the surface they share ------------- */
+
+.canvas {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+}
+
+.canvas-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-block-size: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  border-block-end: 1px solid var(--line-1);
+  background: var(--surface-1);
+}
+
+/* What the worker is doing on the canvas, said in a few words beside the instruments' tabs. */
+.work {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-inline-size: 0;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+
+.work[data-state="idle"] {
+  visibility: hidden;
+}
+
+/* Work is under way and the desk has nothing to say of it: the task's next step is being written. The light
+   stays up, and the bar says Working. */
+.stage[data-work="running"] .work[data-state="idle"] {
+  visibility: visible;
+}
+
+.stage[data-work="running"] .work[data-state="idle"] #work-words:empty::before {
+  content: "Working";
+}
+
+.surface {
+  position: relative;
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow: auto;
+}

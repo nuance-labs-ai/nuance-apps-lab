@@ -1,0 +1,1512 @@
+/*
+ * The Project tab on the page for something new (src/make/view.js): its row, the brief's chips, the edge that
+ * says a sketch is being made, the pane at its four positions (the sketch on its hatched ground, the plan, and
+ * nothing yet), the one card under the pane, and the foot. Tokens only. Nothing here moves: a change of
+ * position is the view's script's, in the page's own time.
+ */
+
+/* One column that fills the board's surface, as the place does on every other page. */
+.make {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ───────────── the row and the chips ───────────── */
+
+.make-row .make-control > * {
+  min-width: 56px;
+}
+
+/* The pill says what the Page is: a name for now, then a sketch, drawn as a sketch is, with a dashed edge. */
+.make-pill {
+  flex: none;
+  margin-left: auto;
+}
+
+.make-pill-sketch {
+  border: 1px dashed var(--line-2);
+  background: transparent;
+}
+
+.make-chips {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-2);
+  border-bottom: 1px solid var(--line-1);
+  list-style: none;
+}
+
+.make-chip {
+  font-weight: var(--w-regular);
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  max-width: 100%;
+  padding: 3px var(--sp-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: var(--fs-md);
+}
+
+.make-chip-kind {
+  flex: none;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* The person's words are read whole: they wrap, and only a long quote stops at its third line. */
+.make-chip-words {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+
+/* What the person decided is theirs: the person's teal. What she chose when told to is hers: her violet. */
+.make-chip-yours {
+  border-color: var(--teal-text);
+}
+
+.make-chip-yours .make-chip-kind {
+  color: var(--teal-text);
+}
+
+.make-chip-hers .make-chip-kind {
+  color: var(--violet-text);
+}
+
+/* ───────────── the edge ───────────── */
+
+/* A sketch on its way: one line on the pane's top edge, in the caution's quiet fill, with its Cancel. */
+.make-edge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-4);
+  min-height: var(--h-md);
+  border-bottom: 1px solid var(--line-1);
+  background: var(--amber-surface);
+  color: var(--amber-text);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+}
+
+/* ───────────── the pane ───────────── */
+
+.make-pane {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.make-view {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+/* The Page's ground: hatched, so that what lies on it reads as not yet real. */
+.make-ground {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: var(--sp-5) var(--sp-6);
+  background: repeating-linear-gradient(135deg, var(--surface-1) 0 14px, var(--bg) 14px 28px);
+}
+
+.make-ground[data-mode="sketch"] {
+  height: 100%;
+  padding: var(--sp-4) var(--sp-6);
+}
+
+.make-rest {
+  font-weight: var(--w-regular);
+  margin: auto;
+  max-width: 34em;
+  color: var(--text-1);
+  font-size: var(--fs-xl);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.make-rest[data-tone="caution"] {
+  color: var(--amber-text);
+}
+
+.make-rest-plain {
+  margin: var(--sp-6) auto;
+  padding: 0 var(--sp-4);
+  color: var(--text-2);
+}
+
+/* The blank sheet a sketch is coming to, headed by the person's own words. */
+.make-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.make-asked {
+  font-weight: var(--w-regular);
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-2xl);
+  line-height: 1.4;
+}
+
+.make-blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-md);
+}
+
+.make-blank-low {
+  min-height: 64px;
+}
+
+.make-coming {
+  font-weight: var(--w-regular);
+  margin: 0;
+  padding: 0 var(--sp-4);
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+  text-align: center;
+}
+
+/* A sketch that will not come says so on the sheet it was coming to, in the caution's ink. */
+.make-sheet[data-missed="true"] .make-coming {
+  color: var(--amber-text);
+  font-weight: var(--w-medium);
+}
+
+/* The sketch: its page in a frame on a sheet with a dashed edge, nothing written. The model draws for a light
+   ground, so the sheet stays light in either scheme, as a drawing's does. */
+.make-framed {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--sp-1);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.make-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--r-md);
+}
+
+/* The Map: the plan's things in their two areas, each dashed and planned. */
+.make-areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+}
+
+.make-area {
+  padding: var(--sp-3);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+}
+
+.make-area-title {
+  margin: 0 0 var(--sp-3);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.make-things {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.make-thing {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--sp-2);
+  padding: var(--sp-3);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.make-thing-name {
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+}
+
+.make-thing-says {
+  font-weight: var(--w-regular);
+  grid-column: 1;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+
+.make-planned {
+  font-weight: var(--w-regular);
+  grid-row: 1;
+  grid-column: 2;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+/* ───────────── the card under the pane ───────────── */
+
+.make-card {
+  flex: none;
+  max-height: 55%;
+  overflow: auto;
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--line-1);
+  background: var(--surface-2);
+}
+
+.make-card-title {
+  margin: 0 0 var(--sp-3);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.make-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-3);
+}
+
+/* A card of the decision: a press while it is open; the chosen one in the person's teal, the others faded. */
+.make-option {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font: inherit;
+  font-size: var(--fs-lg);
+  text-align: left;
+  cursor: pointer;
+}
+
+.make-option:disabled {
+  cursor: default;
+}
+
+.make-option[data-state="chosen"] {
+  border-color: var(--teal-text);
+  background: var(--teal-surface);
+  box-shadow: inset 0 0 0 1px var(--teal-text);
+}
+
+.make-option[data-state="faded"] {
+  opacity: 0.55;
+}
+
+.make-option-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+}
+
+.make-num {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-pill);
+  background: var(--text-1);
+  color: var(--surface-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+}
+
+.make-option-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+}
+
+.make-hers {
+  flex: none;
+  background: var(--violet-surface);
+  color: var(--violet-text);
+}
+
+.make-line {
+  font-weight: var(--w-regular);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+}
+
+.make-line strong {
+  font-weight: var(--w-medium);
+}
+
+.make-not-here {
+  font-weight: var(--w-regular);
+  margin: var(--sp-3) 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+
+/* The plan's card: what they'll have, what waits, what she settled; Build it at its side. */
+.make-plan {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+}
+
+.make-plan-words {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.make-plan-title {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+}
+
+.make-plan-line {
+  font-weight: var(--w-regular);
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-lg);
+  line-height: 1.45;
+}
+
+.make-plan-line strong {
+  font-weight: var(--w-medium);
+}
+
+.make-later,
+.make-say-if-not {
+  color: var(--text-2);
+}
+
+.make-build {
+  flex: none;
+}
+
+/* ───────────── the foot ───────────── */
+
+.make-foot {
+  font-weight: var(--w-regular);
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+  min-height: var(--h-md);
+  border-top: 1px solid var(--line-1);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+}
+
+.make-heard-words {
+  color: var(--text-1);
+  font-weight: var(--w-medium);
+}
+
+.make-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--text-3);
+}
+
+/* What can be said is asked for in her violet: it is her question that stands. */
+.make-foot[data-kind="say"] .make-dot {
+  background: var(--violet);
+}
+
+/* ───────────── on a narrow board ───────────── */
+
+/* ───────────── a build ───────────── */
+
+/* The state word of a build, read from across a room: the pill's type a step up and heavier, in its state's ink. */
+.make-pill[data-state]:not([data-state=""]) {
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+}
+
+.make-pill[data-state="starting"],
+.make-pill[data-state="building"] {
+  background: var(--gold-surface);
+  color: var(--gold-text);
+}
+
+.make-pill[data-state="held"] {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+.make-pill[data-state="built"] {
+  background: var(--green-deep);
+  color: var(--green-text);
+}
+
+.make-pill[data-state="missing"],
+.make-pill[data-state="broken"],
+.make-pill[data-state="failed"] {
+  background: var(--red-surface);
+  color: var(--red-text);
+}
+
+/* On a screen drawn at twice the page's size or more (a wall screen), the state word is read from across the room:
+   its capitals some 25 mm tall on a 48-inch screen. */
+@media (min-width: 3360px) and (min-height: 1720px) {
+  :root[data-scales] .make-pill[data-state]:not([data-state=""]) {
+    padding: 0.12em 0.45em;
+    font-size: 56px;
+    font-weight: var(--w-medium);
+    line-height: 1.1;
+  }
+
+  /* The clock's line, the one notice meant for the room, as large as the state word. */
+  :root[data-scales] .make-clock {
+    font-size: 56px;
+    line-height: 1.1;
+  }
+}
+
+.make-pill[data-state="cut"] {
+  border: 1px dashed var(--line-2);
+  background: transparent;
+  color: var(--text-1);
+}
+
+.make-try {
+  flex: none;
+  margin-left: auto;
+}
+
+.make-try[aria-pressed="true"] {
+  background: var(--teal-surface);
+  color: var(--teal-text);
+}
+
+.make-try:not([hidden]) ~ .make-pill {
+  margin-left: 0;
+}
+
+/* A link as tall as a button, so that a finger finds it. */
+.make-open-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--h-md);
+  flex: none;
+  color: var(--teal-text);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+}
+
+/* The build's edge: who builds what, how far, what is next, with Wait and Stop; grey and held; or how it ended. */
+.make-build-edge {
+  flex: none;
+  border-bottom: 1px solid var(--line-1);
+}
+
+.make-build-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-4);
+  min-height: var(--h-md);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+}
+
+.make-build-edge[data-tone="work"] .make-build-line {
+  background: var(--gold-surface);
+  color: var(--gold-text);
+}
+
+.make-build-edge[data-tone="held"] .make-build-line,
+.make-build-edge[data-tone="done"] .make-build-line {
+  background: var(--surface-1);
+  color: var(--text-1);
+}
+
+.make-build-edge[data-tone="caution"] .make-build-line {
+  background: var(--amber-surface);
+  color: var(--amber-text);
+}
+
+.make-build-words {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.make-build-presses {
+  display: flex;
+  flex: none;
+  gap: var(--sp-2);
+}
+
+.make-build-next {
+  font-weight: var(--w-regular);
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+}
+
+/* While the first page is not written yet the sketch stays, dimmed under the work. */
+.make-ground[data-building="true"] .make-framed {
+  opacity: 0.55;
+}
+
+/* The made page: its frame on a solid sheet, and under it the places not in yet. */
+.make-ground[data-mode="made"] {
+  height: 100%;
+  padding: var(--sp-4) var(--sp-6);
+  background: var(--surface-1);
+}
+
+.make-made-box {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 0;
+}
+
+.make-made {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 120px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.make-made-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Until Try it, a press reaches the board and not the made page. */
+.make-made-cover {
+  position: absolute;
+  inset: 0;
+}
+
+.make-made-cover[hidden] {
+  display: none;
+}
+
+.make-made[data-trying="true"] {
+  border-color: var(--teal);
+}
+
+.make-away {
+  flex: none;
+  margin: 0;
+  color: var(--amber-text);
+  font-size: var(--fs-lg);
+}
+
+.make-strip {
+  display: grid;
+  flex: none;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.make-place {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-4);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-xl);
+}
+
+/* The thing being written wears the model's gold ring, and its word on a tag at the ring's corner. */
+.make-place[data-how="writing"] {
+  border: 1px dashed var(--line-2);
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.make-place[data-how="missing"] {
+  border-style: solid;
+  border-color: var(--red-line);
+  color: var(--red-text);
+  font-weight: var(--w-medium);
+}
+
+.make-tag {
+  position: absolute;
+  top: -14px;
+  right: var(--sp-3);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--gold-deep);
+  color: #fff; /* white on the gold's deep shade, as the stop's badge is: 5.3:1 */
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+}
+
+/* The Map of a started project: built things solid, the one being written ringed, one that didn't show red. */
+.make-thing[data-state="built"],
+.make-thing[data-state="building"] {
+  border-style: solid;
+  border-color: var(--line-2);
+}
+
+.make-thing[data-state="now"] {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.make-thing[data-state="now"] .make-planned {
+  color: var(--gold-text);
+  font-weight: var(--w-medium);
+}
+
+.make-thing[data-state="missing"] {
+  border-style: solid;
+  border-color: var(--red-line);
+}
+
+.make-thing[data-state="missing"] .make-planned {
+  color: var(--red-text);
+  font-weight: var(--w-medium);
+}
+
+/* The card of a build: Built, a decision of the page's own, or a cut. */
+.make-built .make-plan-title,
+.make-cut .make-plan-title {
+  margin-bottom: var(--sp-2);
+}
+
+.make-cut {
+  padding: var(--sp-3);
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-md);
+}
+
+.make-need-words {
+  color: var(--violet-text);
+}
+
+/* What the made page says of itself stands apart, as its own words. */
+.make-page-says {
+  font-weight: var(--w-regular);
+  margin: 0 0 var(--sp-3);
+  padding-left: var(--sp-3);
+  border-left: 2px solid var(--line-2);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  overflow-wrap: anywhere;
+}
+
+.make-page-says-who {
+  font-weight: var(--w-medium);
+}
+
+.make-plan-where {
+  font-weight: var(--w-regular);
+  margin: var(--sp-2) 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+
+/* A started project's Flow and Code. */
+.make-steps,
+.make-files {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-5);
+  list-style: none;
+}
+
+.make-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.make-step-title {
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+}
+
+.make-step-day {
+  font-weight: var(--w-regular);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+}
+
+.make-step-now,
+.make-step-kind {
+  margin-left: auto;
+}
+
+.make-file {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  text-align: left;
+}
+
+.make-file.is-open {
+  border-color: var(--teal-text);
+}
+
+.make-file-text {
+  margin: 0 var(--sp-5) var(--sp-5);
+  padding: var(--sp-3);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: var(--fs-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ───────────── changes and the way back ───────────── */
+
+/* Point and Before · After stand in the row beside Try it; Before · After as a pair, the one on in the person's teal. */
+.make-point {
+  flex: none;
+  margin-left: auto;
+}
+
+.make-point[aria-pressed="true"],
+.make-see[aria-pressed="true"] {
+  background: var(--teal-surface);
+  color: var(--teal-text);
+}
+
+.make-point:not([hidden]) ~ .make-try {
+  margin-left: 0;
+}
+
+.make-compare {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-left: auto;
+}
+
+.make-compare[hidden] {
+  display: none;
+}
+
+.make-compare:not([hidden]) ~ .make-point,
+.make-compare:not([hidden]) ~ .make-try {
+  margin-left: 0;
+}
+
+.make-one-back {
+  margin-right: var(--sp-1);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+}
+
+.make-one-back[hidden] {
+  display: none;
+}
+
+/* The board's own marks over the made page: they take no press, and the page's words stay in its own ink. */
+.make-marks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.make-mark {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: var(--r-md);
+}
+
+/* The thing being changed wears the model's gold ring; a pick is the person's teal; what a change reached, green. */
+.make-mark[data-tone="ring"] {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.make-mark[data-tone="picked"] {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+
+.make-mark[data-tone="changed"] {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
+/* A wide change: a green line under each word people read that changed, and nothing around it. */
+.make-mark[data-tone="line"] {
+  border-radius: 0;
+  border-bottom: 2px solid var(--green);
+}
+
+.make-mark-tag {
+  position: absolute;
+  top: -22px;
+  right: 0;
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-pill);
+  color: var(--surface-2); /* the ground's own shade on each mark's ink, in either scheme */
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+}
+
+.make-mark[data-tone="ring"] .make-mark-tag {
+  background: var(--gold-deep);
+  color: #fff; /* white on the gold's deep shade, as the tag of the thing being written is */
+}
+
+.make-mark[data-tone="picked"] .make-mark-tag {
+  background: var(--teal-text);
+}
+
+.make-mark[data-tone="changed"] .make-mark-tag {
+  background: var(--green-text);
+}
+
+.make-made[data-pointing="true"] .make-made-cover {
+  cursor: crosshair;
+}
+
+/* A page that didn't open after a change: its two sentences in a red-edged box no taller than they need. */
+.make-broke-box {
+  flex: none;
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--red-line);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+}
+
+.make-broke-box[hidden],
+.make-made[hidden] {
+  display: none;
+}
+
+.make-broke-title {
+  margin: 0 0 var(--sp-1);
+  color: var(--red-text);
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+}
+
+.make-broke-fault {
+  font-weight: var(--w-regular);
+  margin: 0;
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+}
+
+/* What was picked goes with what is said next: said under the pane, in the person's teal, with Let go. */
+.make-picking {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-4);
+  min-height: var(--h-md);
+  border-top: 1px solid var(--line-1);
+  background: var(--teal-surface);
+  color: var(--teal-text);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+}
+
+.make-picking[hidden] {
+  display: none;
+}
+
+/* The Map after a change: Changed in green, New solid green, "not said" neutral: a status, never a fault. */
+.make-thing[data-picked="true"] {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.make-thing[data-badge="changed"],
+.make-thing[data-badge="added"] {
+  border-style: solid;
+  border-color: var(--green-text);
+}
+
+.make-badge {
+  align-self: start;
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+}
+
+.make-badge[data-badge="changed"] {
+  background: var(--green-deep);
+  color: var(--green-text);
+}
+
+.make-badge[data-badge="added"] {
+  background: var(--green-text);
+  color: var(--surface-2); /* the ground's own shade on the green's ink, in either scheme */
+}
+
+.make-badge[data-badge="notSaid"],
+.make-not-said {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+/* A change's card: Undo under its lines, standing at the card's foot however far its lines scroll; a wide change's
+   table of what people read now. */
+.make-ways {
+  position: sticky;
+  bottom: calc(-1 * var(--sp-3));
+  margin: var(--sp-2) 0 calc(-1 * var(--sp-3));
+  padding: var(--sp-2) 0 var(--sp-3);
+  background: var(--surface-2);
+}
+
+/* A row with Point and Before · After beside the rest takes a second line rather than drop a press, and the project's
+   name keeps about eight letters: the presses wrap before it gives way. */
+.make-row[data-crowded="true"] {
+  flex-wrap: wrap;
+}
+
+.make-row[data-crowded="true"] .where {
+  min-width: 8ch;
+}
+
+/* A page that didn't open: the pane is as tall as its box, and the card stands under it. */
+.make[data-broke="true"][data-position="page"] .make-pane {
+  flex: none;
+}
+
+.make[data-broke="true"][data-position="page"] .make-view[data-view="page"] {
+  position: relative;
+  inset: auto;
+}
+
+.make[data-broke="true"][data-position="page"] .make-ground[data-mode="made"] {
+  height: auto;
+}
+
+.make[data-broke="true"][data-position="page"] .make-card {
+  flex: 1 1 auto;
+  max-height: none;
+}
+
+/* A wide change's card is what the person judges by, and the page is where they look to believe it: the card takes half
+   the board at most and scrolls inside itself, its title at its head and its Undo at its foot always in sight. */
+.make-card[data-wide="true"] {
+  max-height: 50%;
+  overscroll-behavior: contain;
+}
+
+.make-card[data-wide="true"] .make-card-title {
+  position: sticky;
+  z-index: 1;
+  top: calc(-1 * var(--sp-3));
+  margin: calc(-1 * var(--sp-3)) 0 var(--sp-2);
+  padding: var(--sp-3) 0 var(--sp-2);
+  background: var(--surface-2);
+}
+
+.make-card[data-wide="true"] .make-ways {
+  z-index: 1;
+}
+
+/* Its ring drawn inside: the card meets the board's edges. */
+.make-card[data-wide="true"]:focus-visible {
+  outline-offset: -2px;
+}
+
+.make-reads {
+  width: 100%;
+  margin: 0 0 var(--sp-3);
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+
+.make-reads th {
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) 0;
+  border-bottom: 1px solid var(--line-1);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-caps);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.make-reads td {
+  font-weight: var(--w-regular);
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) 0;
+  border-bottom: 1px solid var(--line-1);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.make-read-was {
+  color: var(--text-2);
+}
+
+.make-read-tick {
+  color: var(--green-text);
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+}
+
+.make-read-missing {
+  color: var(--text-2);
+}
+
+.make-step-broke {
+  margin-left: auto;
+  background: var(--red-surface);
+  color: var(--red-text);
+}
+
+.make-step-broke + .make-step-now {
+  margin-left: 0;
+}
+
+/* The notebook's block of a build. */
+.notebook-build {
+  margin: var(--sp-3) 0;
+  padding: 0 var(--sp-4);
+}
+
+.notebook-build-title {
+  margin: 0 0 var(--sp-1);
+  font-weight: var(--w-medium);
+}
+
+.notebook-build-lines {
+  margin: 0;
+  padding-left: var(--sp-5);
+}
+
+.notebook-build-lines .is-now {
+  font-weight: var(--w-medium);
+}
+
+/* A phone's board offers none of a change's own presses (Point and Names, Before · After): the made page is the computer's. A
+   tablet, upright or not, is no phone (`WIDE_BOARD` in src/make/view.js says the same of the words and of Names). */
+@media (max-width: 600px), (max-height: 500px) {
+  .make-point,
+  .make-names-press,
+  .make-compare {
+    display: none !important;
+  }
+
+  .make-row .make-compare ~ .make-try,
+  .make-row .make-point ~ .make-try {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 860px) {
+
+  /* The row takes a second line for the pill rather than cut its words; the chips wrap as whole chips, each
+     quote to two lines; the card under the pane leaves the sketch room, but a decision's cards, which the person
+     is asked to choose from by number, stand whole, side by side. */
+  .make-row {
+    flex-wrap: wrap;
+  }
+
+  .make-chips {
+    gap: var(--sp-1);
+    padding: var(--sp-1) var(--sp-2);
+  }
+
+  .make-chip {
+    padding: 2px var(--sp-2);
+    font-size: var(--fs-sm);
+  }
+
+  .make-chip-words {
+    -webkit-line-clamp: 2;
+  }
+
+  .make-pane {
+    min-height: 180px;
+  }
+
+  .make-card {
+    max-height: 34%;
+  }
+
+  .make-card[data-wide="true"] {
+    max-height: 34%;
+  }
+
+  .make[data-card="decision"] .make-pane {
+    min-height: 96px;
+  }
+
+  .make-card[data-kind="decision"] {
+    max-height: 62%;
+  }
+
+  .make-card[data-kind="decision"] .make-options {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--sp-2);
+  }
+
+  .make-card[data-kind="decision"] .make-option {
+    padding: var(--sp-2);
+    font-size: var(--fs-md);
+  }
+
+  .make-card[data-kind="decision"] .make-option-head {
+    flex-wrap: wrap;
+  }
+
+  .make-card[data-kind="decision"] .make-option-name {
+    font-size: var(--fs-lg);
+  }
+
+  .make-card[data-kind="decision"] .make-line {
+    font-size: var(--fs-sm);
+    line-height: 1.35;
+  }
+
+  .make-ground {
+    padding: var(--sp-3);
+  }
+
+  .make-ground[data-mode="sketch"] {
+    padding: var(--sp-2);
+  }
+
+  .make-plan {
+    flex-direction: column;
+  }
+
+  .make-card {
+    padding: var(--sp-3);
+  }
+}
+
+/* While a sketch is being made, or a build is at work, the view's own edge says so, with its Cancel or its Wait and
+   Stop: the board's strip for the question at work stands aside. */
+.board[data-building="true"] .board-work[data-on="true"],
+.board[data-sketching="true"] .board-work[data-on="true"] {
+  display: none;
+}
+
+/* On the page for something new the Project tab is named whatever stands beside it: what the project is, a
+   sketch, is said under its name from the first. */
+@media (min-width: 860.1px) and (min-height: 500.1px) {
+  .board[data-make="true"][data-tabs="1"] .board-head {
+    display: flex;
+  }
+}
+
+/* ───────────── the sheet that opens a project ───────────── */
+
+/* Its first row leads to the page for something new: a list of one, over the field, with room to its sides as
+   the lists under the field have. */
+.opener-fresh {
+  flex: none;
+  margin: var(--sp-4) var(--sp-4) 0;
+}
+
+.opener-fresh .opener-where {
+  font-weight: var(--w-regular);
+}
+
+/* ───────────── the record ───────────── */
+
+/* "The story so far": whole at the Flow above the steps, short as the card under the Page. Heads in capitals as the
+   chips' kinds are; the person's words in quotation marks; what she says beside a line, in the second ink. */
+.make-flow-story:not(:empty) {
+  padding: var(--sp-5) var(--sp-5) 0;
+}
+
+.make-story {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.make-story-title {
+  margin: 0;
+}
+
+.make-story-part {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.make-story-head {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  letter-spacing: var(--tracking-caps);
+}
+
+.make-story-lines {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.make-story-line {
+  font-weight: var(--w-regular);
+  font-size: var(--fs-md);
+  overflow-wrap: anywhere;
+}
+
+.make-story-label {
+  font-weight: var(--w-medium);
+}
+
+.make-story-said,
+.make-story-why,
+.make-story-was,
+.make-story-changed {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+/* What she chose when told to is hers until the person keeps it: her violet. */
+.make-story-part[data-key="chose"] .make-story-head,
+.make-story-foot {
+  color: var(--violet-text);
+}
+
+.make-story-foot {
+  font-weight: var(--w-regular);
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+/* The short story under the Page: a section to a line, its head before its lines. */
+.make-story-short {
+  gap: var(--sp-2);
+}
+
+.make-story-short .make-story-part {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-3);
+}
+
+.make-story-short .make-story-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-3);
+  min-width: 0;
+}
+
+/* The short story leaves the made page in sight: a line to a line, cut with an ellipsis (the whole story is at the
+   Flow), and the card a third of the board at most. */
+.make-story-short .make-story-line {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.make-card[data-kind="story"] {
+  max-height: 33%;
+}
+
+/* A changed brief line on a chip: the words it replaced, struck, and the day. The old words take no more room than the
+   new: two lines at most. */
+.make-chip-was,
+.make-chip-changed {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.make-chip-was {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+/* The call's clock, once under two minutes: one line under the row, in the caution's ink. */
+.make-clock {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--line-1);
+  color: var(--gold-text);
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+}
+
+.make-clock:empty {
+  padding: 0;
+  border-bottom: 0;
+}
+
+.make-story-short .make-story-line + .make-story-line::before {
+  content: "· ";
+  color: var(--text-2);
+}
+
+/* ───────────── the travel between the Page and the Map (src/make/travel.js) ───────────── */
+
+/* A position that travels is moved and drawn smaller about its own corner: the script writes where that corner goes.
+   The Page is the top of the stack, over the Map: it closes into a card there, and opens out of one, over the Map and
+   its own shadow; the frame that runs with it is over both. */
+.make-pane > .make-view {
+  transform-origin: 0 0;
+}
+
+.make-pane > .make-view[data-view="page"],
+.make-pane > .thread-edge {
+  z-index: 1;
+}
+
+.make-pane > .thread-frame {
+  z-index: 2;
+}
+
+/* The Page out of the pane stays laid out and unseen: its made page keeps its size and goes on as it was, and where
+   a part stands on it can be measured while the Map is in front. */
+.make-pane > .make-view[data-view="page"][hidden] {
+  display: block !important;
+  visibility: hidden;
+}
+
+/* ───────────── the parts' names over the made page (src/make/names.js) ───────────── */
+
+/* Names stands beside Point while Point is on, and is on in the person's teal as Point is. */
+.make-names-press {
+  flex: none;
+}
+
+.make-names-press[aria-pressed="true"] {
+  background: var(--teal-surface);
+  color: var(--teal-text);
+}
+
+/* The names are the board's, over the page, in neutral ink: neither her gold nor the person's teal. They take no press,
+   stand on one line, and a name longer than its part, or than the frame leaves it, is cut with "…". */
+.make-names {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.make-name {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed var(--text-3);
+  border-radius: var(--r-md);
+}
+
+.make-name-plate {
+  position: absolute;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--text-2);
+  color: var(--surface-2); /* the ground's own shade on the neutral ink, as the marks' tags are, in either scheme */
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The made page keeps its own ground in either scheme: in the dark one the names keep a solid ink that reads on it. */
+@media (prefers-color-scheme: dark) {
+  .make-name {
+    border-color: var(--surface-3);
+  }
+
+  .make-name-plate {
+    background: var(--surface-3);
+    color: var(--text-1);
+  }
+}

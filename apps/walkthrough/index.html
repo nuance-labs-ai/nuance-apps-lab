@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Walkthrough</title>
+    <!-- The drawn icon for browsers that take one, and two sizes of it as pictures for those that do not. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./src/icons/icon-32.png" />
+    <link rel="icon" type="image/svg+xml" href="./src/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./src/icons/icon-180.png" />
+    <!--
+      Says so when the page's own script does not arrive: when the browser reports that it, or the stylesheet,
+      failed to load, or when it has not run after fifteen seconds. Until it runs, Start and the personas
+      cannot be pressed. The script says that it has run with the event `walkthrough-ready` (src/app.js).
+    -->
+    <script>
+      (function () {
+        var banner = null;
+        function show() {
+          var notices = document.getElementById("notices");
+          if (!notices || banner) return;
+          banner = document.createElement("div");
+          banner.className = "banner caution";
+          banner.setAttribute("role", "alert");
+          banner.innerHTML = '<span class="banner-mark" aria-hidden="true">&#9650;</span><p>This page did not finish loading. Check your connection and reload.</p>';
+          notices.appendChild(banner);
+        }
+        function say() {
+          if (document.getElementById("notices")) show();
+          else document.addEventListener("DOMContentLoaded", show);
+        }
+        function heard(event) {
+          var tag = event.target && event.target.tagName;
+          if (tag === "SCRIPT" || tag === "LINK") say();
+        }
+        var waiting = setTimeout(say, 15000);
+        window.addEventListener("error", heard, true);
+        window.addEventListener("walkthrough-ready", function () {
+          clearTimeout(waiting);
+          window.removeEventListener("error", heard, true);
+          document.removeEventListener("DOMContentLoaded", show);
+          if (banner) banner.remove();
+        });
+      })();
+    </script>
+    <!--
+      A window larger than the design's largest shows the whole page larger (src/styles/layout.css, the page's
+      scale). That is done with `zoom`, and only a browser that measures a zoomed page as the standard says is
+      let do it: one that has `currentCSSZoom` (Chrome 128, Firefox 126, Safari 26.4). Any other keeps the page
+      as it is drawn. The mark is on the root before the stylesheet is read, so no frame is drawn without it.
+    -->
+    <script>
+      if ("currentCSSZoom" in document.documentElement) document.documentElement.setAttribute("data-scales", "");
+    </script>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <!--
+    data-call: idle | joining | live | ended. data-view: which pane a one-column screen shows, board | notebook.
+    The ids are the driver's contract (scripts/play.mjs, scripts/shots.mjs). Where each part sits, wide and
+    narrow, is src/styles/layout.css: main's two columns are boxes on a wide screen only; everywhere else the
+    page places their four sections itself, and on one column the children of the call's section too.
+  -->
+  <body data-call="idle" data-view="board">
+    <!-- Shown only when the keyboard is on it. Where it leads follows the call (src/app.js). -->
+    <a class="skip visually-hidden" id="skip" href="#start">Skip to Start</a>
+
+    <header class="bar">
+      <h1 class="mark">Walkthrough</h1>
+    </header>
+
+    <main class="page">
+      <!-- Her column on a wide screen. Every other arrangement takes this box apart. -->
+      <div class="col col-her">
+        <!-- The call: her picture, her words, the call's one action. A panel on the right of a wide screen. -->
+        <section class="side" aria-labelledby="side-title">
+          <h2 class="visually-hidden" id="side-title">The call</h2>
+
+          <!-- Nothing is drawn over her picture, and it is never cropped: its own AI notice stays in view.
+               Nothing of it comes away either: her still is not picked up and dragged. -->
+          <div class="stage island" id="frame" data-speaking="false">
+            <div class="picture">
+              <img id="still" src="./src/stills/mira.webp" alt="Mira, an AI" draggable="false" />
+              <video id="video" playsinline autoplay muted aria-hidden="true"></video>
+              <audio id="audio" autoplay></audio>
+            </div>
+            <!-- Which model does the thinking. The name is written once the server has said which. -->
+            <p class="nameplate" id="brain" data-state="idle">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="credit"><span class="brain-role" id="brain-role">Thinking by…</span> <strong id="brain-name"></strong></span>
+              <span class="visually-hidden" id="brain-work"></span>
+            </p>
+          </div>
+
+          <span class="clock count" id="clock" role="timer" aria-live="off"></span>
+
+          <!-- What the page is for, then how the call is going: one sentence for each state. -->
+          <div class="words" id="intro">
+            <p class="promise" id="intro-line">Ask Mira how this code works.</p>
+            <p class="sentence" id="intro-sentence"></p>
+            <p class="status" id="status" role="status"></p>
+            <noscript>
+              <div class="banner caution">
+                <span class="banner-mark" aria-hidden="true">&#9650;</span>
+                <p>This page needs JavaScript. Turn it on in your browser, then reload.</p>
+              </div>
+            </noscript>
+          </div>
+
+          <!-- What is wrong with the call, or about to be: one banner for each thing, by its key. -->
+          <div class="banners notices" id="notices" role="status"></div>
+
+          <!-- Her words, which always end on the newest; what she said last, where the room for it is kept; and
+               under them the last thing the person said. -->
+          <div class="captions">
+            <p class="caption" id="caption"></p>
+            <p class="caption caption-past" id="caption-past"></p>
+            <p class="heard" id="heard">
+              <span class="tag user">You</span><span class="heard-window"><span class="heard-words" id="heard-words"></span></span>
+            </p>
+          </div>
+
+          <div class="picker" id="picker">
+            <span class="label" id="picker-label">Explained by</span>
+            <div class="segmented wide faces" role="radiogroup" aria-labelledby="picker-label">
+              <button type="button" role="radio" aria-checked="true" data-persona="mira" disabled>Mira</button>
+            </div>
+          </div>
+
+          <!-- The call's one action, by state: Start, Cancel, then Mic, Camera and End, then Talk again. -->
+          <div class="action">
+            <button type="button" id="start" class="btn big wide" aria-describedby="start-note" disabled>Start</button>
+            <button type="button" id="mic" class="btn quiet" disabled>Mic on</button>
+            <button type="button" id="camera" class="btn quiet" aria-describedby="self-note" disabled>Camera off</button>
+            <button type="button" id="end" class="btn danger" disabled>End</button>
+            <p class="fine note" id="start-note">Uses your microphone while the call is on. Mira is an AI.</p>
+          </div>
+        </section>
+
+        <section class="notebook-pane" aria-labelledby="notebook-title">
+          <!-- For the keyboard, where both panes show: past the notebook to the tab that is in front. -->
+          <a class="skip visually-hidden" href="#board" data-focus='#tabs [aria-selected="true"]'>Skip to the board</a>
+          <!-- The way back to the board wears a mark while something new is there (src/app.js shows it). -->
+          <div class="pane-head">
+            <button type="button" class="btn text to-board" data-show="board">&#8249; Board<span class="pane-news" hidden><span class="dot on" aria-hidden="true"></span><span class="visually-hidden">, new</span></span></button>
+            <h2 class="pane-title" id="notebook-title">Notebook</h2>
+          </div>
+          <!-- A record to read and to scroll by key, not a region that speaks: each line is said once elsewhere. -->
+          <div class="notebook" id="notebook" role="log" aria-live="off" aria-labelledby="notebook-title" tabindex="0">
+            <p class="notebook-empty" id="notebook-empty">
+              The call is written down here as it happens: what you ask, what is said back, and what gets read to answer you.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- The board's column on a wide screen, taken apart likewise. -->
+      <div class="col col-board">
+        <!-- The board can be given the focus by the link that skips to it; Tab does not stop on it. -->
+        <section class="board card" id="board" aria-labelledby="board-title" data-busy="false" tabindex="-1">
+          <h2 class="visually-hidden" id="board-title">The board</h2>
+          <!-- The head is the tabs' alone; on a one-column screen it also holds the way to the notebook. -->
+          <div class="board-head">
+            <div class="tabs" id="tabs" role="tablist" aria-label="What is on the board"></div>
+            <button type="button" class="btn text to-notebook" data-show="notebook">Notebook &#8250;<span class="pane-news" hidden><span class="dot on" aria-hidden="true"></span><span class="visually-hidden">, new</span></span></button>
+          </div>
+          <!-- The board's top edge says when the model is at work. -->
+          <p class="board-work" id="board-work">
+            <span class="dot on breathes" aria-hidden="true"></span>
+            <span id="board-work-words">Working on your question…</span>
+          </p>
+          <!-- Until the page's script draws the board, it says what it is waiting for. -->
+          <div class="surface" id="surface"><p class="loading">Loading the code…</p></div>
+          <!-- The tools of what is showing sit on the board's bottom edge, off the tab row. -->
+          <div class="board-tools" id="board-tools" hidden>
+            <span class="versions" id="versions" hidden>
+              <button type="button" class="btn text icon" id="older" aria-label="Older version">&#8249;</button>
+              <span class="count" id="version-label"></span>
+              <button type="button" class="btn text icon" id="newer" aria-label="Newer version">&#8250;</button>
+            </span>
+            <button type="button" class="btn text" id="mode" hidden aria-pressed="false">Source</button>
+            <button type="button" class="btn text" id="copy">Copy</button>
+            <button type="button" class="btn text" id="save">Download</button>
+          </div>
+          <!-- Shown while a file is dragged over the page. It lies over the board only, never over her picture. -->
+          <div class="drop glass" id="drop" hidden><p class="plate">Drop the file here, then ask about it</p></div>
+        </section>
+
+        <!-- The person's things: what they attach, their camera, the box they type in, and how hard the model thinks. -->
+        <section class="composer" aria-label="Your side of the call">
+          <div class="tray-row">
+            <span class="label">With your next question</span>
+            <ul class="tray" id="tray" aria-label="Attached to your next question" hidden></ul>
+            <p class="tray-problem" id="tray-problem" role="status"></p>
+          </div>
+          <div class="camera-row">
+            <video id="self" class="self island" playsinline autoplay muted hidden aria-label="Your camera"></video>
+            <p class="fine" id="self-note">The model sees this</p>
+          </div>
+          <form id="say" class="say field-box" aria-label="Ask in writing">
+            <button type="button" id="attach" class="btn text icon" aria-label="Attach a file">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l9.3-9.3a3.7 3.7 0 015.2 5.2l-9.2 9.2a1.8 1.8 0 01-2.6-2.6l8.5-8.5" /></svg>
+            </button>
+            <input type="file" id="files" multiple hidden />
+            <textarea id="words" rows="1" autocomplete="off" enterkeyhint="send" placeholder="Or type to Mira…" aria-label="Type a question to Mira" disabled></textarea>
+            <button type="submit" id="send" class="btn icon" aria-label="Ask" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </form>
+          <div class="depth">
+            <span class="label" id="depth-label">Depth</span>
+            <div class="segmented" id="depth" role="radiogroup" aria-labelledby="depth-label" aria-describedby="depth-hint">
+              <button type="button" role="radio" aria-checked="false" data-value="low">Quick</button>
+              <button type="button" role="radio" aria-checked="true" data-value="medium">Balanced</button>
+              <button type="button" role="radio" aria-checked="false" data-value="high">Deep</button>
+            </div>
+            <input type="hidden" id="effort" value="medium" />
+            <span class="visually-hidden" id="depth-hint">Quick answers sooner. Deep reads more of the code first.</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

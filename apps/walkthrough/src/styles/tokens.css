@@ -1,0 +1,261 @@
+/* ============================================================================
+   Cupertino 7 tokens, from the Dyad design system (v4). The :root
+   block and the dark block are kept verbatim, so a retheme there can be
+   copied here. The page follows the OS scheme. Every colour on the page is
+   one of these tokens; a literal in another stylesheet needs a comment
+   defending it.
+
+   The rules the other stylesheets follow:
+   - One blue tint for action, focus and links. Red is for ending the call
+     and nothing else. Amber is caution, and a failure is a caution. Green is
+     health, gold marks what the model points at, violet is the persona, teal
+     is the person.
+   - Cards and rows get a hairline, never a shadow. Shadow and glass are for
+     what floats.
+   - Spacing sits on the 4px grid. One type scale, no half pixels.
+   - Values marked "derived" are shades computed from Cupertino 7 colours for
+     small-text contrast; everything else is canonical.
+   ============================================================================ */
+
+:root {
+  /* --- Surfaces — the C7 light set ---------------------------------------- */
+  --bg: #efeff4;               /* --bg-base */
+  --surface-1: #f7f7f7;        /* --bg-bar-opaque: bars, shelves, panels */
+  --surface-2: #ffffff;        /* --bg-content: cards, inputs, rows */
+  --surface-3: #e5e5ea;        /* gray-5: control fills */
+  --surface-3-hover: #d1d1d6;  /* gray-4 */
+  --line-1: rgba(0, 0, 0, 0.1);/* --hairline-soft: seams, row separators */
+  --line-2: #c7c7cc;           /* --hairline / --border-field: control edges */
+  --text-1: #000000;           /* --fg */
+  --text-2: #6f6f74;           /* --fg-2 */
+  --text-3: #8e8e93;           /* --fg-3 — C7's own tertiary grade */
+
+  /* --- The tint — one blue, the iOS way ----------------------------------- */
+  --accent: #007aff;
+  --accent-strong: #0062cc;    /* --blue-press */
+  --accent-surface: rgba(0, 122, 255, 0.1);
+  --accent-text: #0062cc;
+  --link: #007aff;
+
+  /* --- Semantics — tinted fills with deep text; solid only where it must -- */
+  /* RECORDING and destruction. C7 --red. */
+  --red: #ff3b30;
+  --red-strong: #c0362c;       /* derived: white small text needs the shade */
+  --red-deep: #c0362c;
+  --red-surface: rgba(255, 59, 48, 0.12);
+  --red-line: #ff3b30;
+  --red-text: #c0362c;         /* derived from --red */
+
+  /* Caution — C7 --orange. */
+  --amber: #ff9500;
+  --amber-deep: #8f5600;       /* derived */
+  --amber-surface: rgba(255, 149, 0, 0.14);
+  --amber-text: #8f5600;       /* derived */
+
+  /* Health — C7 --green. */
+  --green: #4cd964;
+  --green-deep: rgba(76, 217, 100, 0.16);
+  --green-line: #2f9e46;       /* derived */
+  --green-text: #1e7f36;       /* derived */
+
+  /* Marks worth keeping — C7 --yellow, shaded for text. */
+  --gold: #cc9f00;             /* derived from #FFCC00 */
+  --gold-deep: #8f6a00;        /* derived */
+  --gold-text: #8f6a00;
+
+  /* Script identities: AGENT is C7 --purple, USER is C7 --teal. */
+  --violet: #8e44e0;
+  --violet-surface: rgba(142, 68, 224, 0.14);
+  --violet-text: #6a2fb8;      /* derived */
+  --teal: #5ac8fa;
+  --teal-surface: rgba(90, 200, 250, 0.18);
+  --teal-text: #086289;        /* derived */
+
+  /* --- Video scrims + materials ------------------------------------------- */
+  --scrim: #000000aa;
+  --scrim-soft: #00000099;
+  --pill-scrim: rgba(28, 28, 34, 0.72);   /* --bg-bar (dark) over video */
+  --material: rgba(255, 255, 255, 0.72);  /* --bg-overlay: floating panels */
+  --blur-panel: saturate(180%) blur(20px);
+
+  /* --- Type — the C7 voice: Helvetica thin -------------------------------- */
+  --font-ui: "Helvetica Neue", Helvetica, "Hanken Grotesk", -apple-system,
+    BlinkMacSystemFont, Arial, sans-serif;
+  --w-light: 300;   /* body default — the iOS 7 thinness */
+  --w-regular: 400;
+  --w-medium: 500;  /* buttons, emphasis */
+  --fs-micro: 10px;
+  --fs-xs: 11px;    /* --fs-micro in C7 */
+  --fs-sm: 12px;    /* caption */
+  --fs-md: 13px;    /* footnote — the console default */
+  --fs-lg: 14px;    /* subhead */
+  --fs-xl: 16px;    /* body */
+  --fs-2xl: 18px;
+  --tracking-caps: 0.06em;
+
+  /* --- Spacing — the 4px grid --------------------------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* --- Shape — C7 radii ---------------------------------------------------- */
+  --r-sm: 6px;      /* tags, chips */
+  --r-md: 10px;     /* buttons, fields, segmented */
+  --r-lg: 14px;     /* cards, sheets, popovers */
+  --r-pill: 999px;
+
+  /* --- Elevation — hairlines on cards; shadow only on floaters ------------- */
+  --shadow: none;
+  --shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.18);
+
+  /* --- Motion — the iOS curve ---------------------------------------------- */
+  --dur: 180ms;                                /* --c7-dur-fast */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);      /* --c7-ease */
+
+  color-scheme: light;
+}
+
+/* DARK MODE — the Cupertino 7 dark set, following the OS. Semantic
+   surfaces become translucent tints over the dark grounds (the C7 dark
+   idiom); the video/studio ISLANDS keep their scoped SOLID grounds — a
+   tint over live video washes out — and are no-ops when the whole app
+   is already dark. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16161a;
+    --surface-1: #1c1c22;
+    --surface-2: #1f1f25;
+    --surface-3: #3a3a40;
+    --surface-3-hover: #48484e;
+    --line-1: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.22);
+    --text-1: rgba(255, 255, 255, 0.93);
+    --text-2: rgba(235, 235, 245, 0.6);
+    --text-3: rgba(235, 235, 245, 0.48);
+    --accent: #0a84ff;
+    --accent-strong: #0a84ff;
+    --accent-surface: rgba(10, 132, 255, 0.24);
+    --accent-text: #9cc8ff;
+    --link: #0a84ff;
+    --red: #ff453a;
+    --red-strong: #d93a30;   /* derived: 11px white chips need the shade */
+    --red-deep: #7e221c;
+    --red-surface: rgba(255, 69, 58, 0.18);
+    --red-line: #ff453a;
+    --red-text: #ff8a82;
+    --amber: #ff9f0a;
+    --amber-deep: #8f5600;
+    --amber-surface: rgba(255, 159, 10, 0.16);
+    --amber-text: #ffb340;
+    --green: #30d158;
+    --green-deep: rgba(48, 209, 88, 0.18);
+    --green-line: #30d158;
+    --green-text: #6bdb8d;
+    --gold: #ffd60a;
+    --gold-deep: #8f6a00;
+    --gold-text: #ffd60a;
+    --violet: #bf5af2;
+    --violet-surface: rgba(191, 90, 242, 0.2);
+    --violet-text: #dcaef8;
+    --teal: #64d2ff;
+    --teal-surface: rgba(100, 210, 255, 0.18);
+    --teal-text: #9be0ff;
+    --material: rgba(44, 44, 52, 0.62);
+    --shadow-pop: 0 12px 34px rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+}
+
+/* The DARK-ISLAND set: the Cupertino 7 dark values, scoped where an island
+   begins, so what sits with live video stays dark in light mode too. Islands
+   re-declare `color` itself: descendants would otherwise inherit the body's
+   computed ink and paint black on the dark ground. Semantic grounds are
+   solid here; a tint washes out beside moving video.
+
+   This page has two islands: the frame of the persona's picture, which holds
+   the picture and, on a wide screen, the line that names the model; and the
+   preview of the person's own camera. Only what those wear is re-declared:
+   the ladder, the tint and caution. Every other hue keeps the page's value
+   inside an island, so nothing in one may use it. `--violet` is left to the
+   page on purpose: the ring that says she is speaking is drawn around her
+   frame, against the page. */
+.island {
+  --bg: #16161a;
+  --surface-1: #1c1c22;
+  --surface-2: #1f1f25;
+  --surface-3: #3a3a40;
+  --surface-3-hover: #48484e;
+  --line-1: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.22);
+  --text-1: rgba(255, 255, 255, 0.93);
+  --text-2: rgba(235, 235, 245, 0.6);
+  --text-3: rgba(235, 235, 245, 0.48);
+  --accent: #0a84ff;
+  --accent-strong: #0a84ff;
+  --accent-surface: rgba(10, 132, 255, 0.24);
+  --accent-text: #9cc8ff;
+  --amber-surface: #4a3410;      /* solid */
+  --amber-text: #ffb340;
+  color: var(--text-1);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+/* --- Additions for Walkthrough ------------------------------------------------
+   What this page needs that the system does not name. Each is built from the
+   system's own values and says how. */
+:root {
+  /* Code is set in the system's monospace: Cupertino 7 names one family, for interface text. */
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* What the model marks on the board: the lines a stop lights and the stop in play. Derived: the Cupertino 7
+     yellow (#FFCC00) at 0.14 alpha, a wash for --surface-2 only. The system has no gold fill, and 0.14 is the
+     strongest alpha on which --text-2 and every code ink keep 4.5:1. Its bar, numbers and disc are --gold-text. */
+  --gold-surface: rgba(255, 204, 0, 0.14);
+
+  /* The lines the person picked in the code. Derived: the Cupertino 7 teal (#5AC8FA) at 0.16 alpha, over
+     --surface-2. The system's own --teal-surface (0.18) leaves --text-2 at 4.45:1 on it; 0.16 gives 4.51:1.
+     Its bar and numbers are --teal-text. */
+  --pick-surface: rgba(90, 200, 250, 0.16);
+
+  /* Syntax vocabulary. Four inks borrowed from the system's text-grade shades for their measured contrast
+     (4.5:1 or better on --surface-2 and on the gold wash). In code they carry no role: a keyword is not an
+     action, a string is not health, a number is not a caution. */
+  --code-keyword: var(--accent-text);
+  --code-string: var(--green-text);
+  --code-number: var(--amber-text);
+  --code-comment: var(--text-2);
+
+  /* The page's own values under second names. An island re-declares the ladder for everything inside it. The
+     line that names the model sits in the island on a wide screen and beside it on a narrow one, where it
+     reads these to dress for the page again. Each is the token it is named after, as the page has it. */
+  --page-text-1: var(--text-1);
+  --page-text-2: var(--text-2);
+  --page-line-2: var(--line-2);
+  --page-accent: var(--accent);
+  --page-amber-surface: var(--amber-surface);
+  --page-amber-text: var(--amber-text);
+
+  /* How long the board's own moves take, and their curve (src/board/thread.js). The system names one time and
+     one curve, for a control's own change: its curve is a quarter of the way there in the first tenth of the
+     time, which suits a thing the finger is on. A thing that travels across the board is followed by the eye,
+     which has to see it leave: it takes longer, on a curve that is a seventh of the way after one frame, still
+     by the block it came out of and plainly moving, and settles long. Each time is named for the move it
+     times. What only changes where it stands (a file in another's place, a level with no block to come out
+     of) keeps --dur, in even steps. */
+  --dur-travel: 300ms;  /* a sheet out of its block, or back into it: one altitude to another */
+  --dur-across: 400ms;  /* her stop's way from a file of one part to a file of another, by way of the map */
+  --dur-step: 240ms;    /* a move inside one altitude: to other lines, a frame from a file's row, a dot along a link */
+  --dur-linger: 720ms;  /* how long the ring of what the model just read takes to step back */
+  --ease-travel: cubic-bezier(0.25, 0.1, 0.1, 1);  /* whatever leaves one place for another */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gold-surface: rgba(255, 214, 10, 0.14);   /* derived as above, from the dark yellow (#FFD60A) */
+    --pick-surface: rgba(100, 210, 255, 0.16);  /* derived as above, from the dark teal (#64D2FF): 4.61:1 */
+  }
+}

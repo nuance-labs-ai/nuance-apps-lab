@@ -1,0 +1,253 @@
+/* The desk's own drawing on the canvas: where each instrument sits on the surface, the persona's cursor and
+   the ring she points with, and the states of the instruments' tabs and of the canvas bar's line.
+
+   Everything here is a child of the canvas panel and plain 2D inside it, so it turns with the panel when the
+   stage folds back. Nothing here blurs what is behind it or casts a shadow: the floor mirrors the panel, and
+   a panel that reads back its own pixels tears beside live video. */
+
+/* --- The instruments on the surface -------------------------------------------- */
+
+/* Every instrument keeps its place and its size whether or not it is in front, so a view can measure itself
+   and say where a place is before it is shown. */
+.desk-instrument {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+.desk-instrument[data-front="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* --- The tabs ------------------------------------------------------------------- */
+
+.desk-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* She is working on an instrument that is not in front: a light on its tab. */
+.desk-tab[data-busy="true"]:not([aria-selected="true"])::after {
+  content: "";
+  flex: none;
+  inline-size: var(--sp-2);
+  block-size: var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--violet);
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+/* --- The canvas bar's line -------------------------------------------------------- */
+
+/* Read from across the room when the canvas is folded back, so not in the page's thin weight. */
+.desk-work-words {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: var(--w-regular);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work[data-state="working"] {
+  color: var(--text-1);
+}
+
+/* Held: the light stops breathing and loses her colour. So it does while the bar says a call was kept from the person's change. */
+.work[data-state="held"] .dot,
+.work[data-state="kept"] .dot {
+  background: var(--text-3);
+  animation: none;
+}
+
+/* --- What is drawn over the instruments ------------------------------------------- */
+
+.desk-over {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A lead stands at each corner of the surface and draws nothing. The browser is asked where each is drawn,
+   so that a point of the window can be read as a place on the surface while the canvas is turned. */
+.desk-lead {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+/* --- The cursor --------------------------------------------------------------------- */
+
+/* Placed by its tip: desk.js writes the transform and how long the glide takes. */
+.desk-cursor {
+  /* The cursor is seen mostly on a canvas that is folded back and so drawn smaller: on a large room it is
+     drawn a little larger, in step with the room's width, between two sizes of the scale. */
+  --desk-mark: clamp(var(--sp-5), 1.1cqw, var(--sp-6));
+  --desk-name: clamp(var(--fs-lg), 0.62cqw, var(--fs-2xl));
+
+  position: absolute;
+  inset: 0 auto auto 0;
+  color: var(--violet);
+  transition:
+    transform var(--desk-glide, var(--dur)) var(--ease),
+    opacity var(--dur) var(--ease);
+}
+
+/* She let go: the cursor rests where it was for a moment, then fades. */
+.desk-cursor[data-state="gone"] {
+  opacity: 0;
+  transition:
+    transform var(--desk-glide, var(--dur)) var(--ease),
+    opacity calc(var(--dur) * 2) var(--ease) calc(var(--dur) * 3);
+}
+
+/* She is on an instrument that is not in front: nothing of her is drawn over this one. */
+.desk-cursor[data-state="away"] {
+  opacity: 0;
+}
+
+.desk-cursor-mark {
+  display: block;
+  inline-size: var(--desk-mark);
+  block-size: var(--desk-mark);
+  /* The path's tip is one and a half units in from the corner of a 24-unit box. */
+  margin: calc(var(--desk-mark) / -16) 0 0 calc(var(--desk-mark) / -16);
+  overflow: visible;
+  fill: currentColor;
+  stroke: var(--surface-2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill var(--dur) var(--ease), stroke var(--dur) var(--ease);
+}
+
+/* Her name hangs off the tip's lower right, clear of what the tip points at. */
+.desk-cursor-flag {
+  position: absolute;
+  inset: calc(var(--desk-mark) * 0.8) auto auto calc(var(--desk-mark) * 0.6);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm);
+  outline: 1px solid var(--surface-2);
+  background: var(--violet);
+  color: var(--surface-2);
+  font-size: var(--desk-name);
+  font-weight: var(--w-medium);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+/* Near the surface's right or lower edge the name turns to the side that has room. */
+.desk-cursor[data-side="left"] .desk-cursor-flag {
+  inset-inline: auto calc(var(--desk-mark) * 0.1);
+}
+
+.desk-cursor[data-rise="up"] .desk-cursor-flag {
+  inset-block: auto var(--sp-1);
+}
+
+.desk-cursor-pause {
+  display: none;
+  align-items: center;
+  gap: var(--sp-1);
+  font-weight: var(--w-regular);
+}
+
+/* Two upright bars: the sign for a pause. */
+.desk-cursor-bars {
+  inline-size: var(--sp-2);
+  block-size: calc(var(--sp-2) + 2px);
+  border-inline: 2px solid currentColor;
+}
+
+/* Held: the mark empties to an outline and the name goes quiet, with the word beside it. */
+.desk-cursor[data-state="paused"] .desk-cursor-mark {
+  fill: var(--surface-2);
+  stroke: var(--violet);
+}
+
+.desk-cursor[data-state="paused"] .desk-cursor-flag {
+  outline-color: var(--line-2);
+  background: var(--surface-1);
+  color: var(--text-1);
+}
+
+.desk-cursor[data-state="paused"] .desk-cursor-pause {
+  display: inline-flex;
+  color: var(--text-2);
+}
+
+/* --- The ring ------------------------------------------------------------------------- */
+
+/* Round a place she is pointing at, a little outside it so the place's own edges show. */
+.desk-ring {
+  position: absolute;
+  margin: calc(var(--sp-1) * -1);
+  padding: var(--sp-1);
+  box-sizing: content-box;
+  border-radius: var(--r-sm);
+  outline: 2px solid var(--violet);
+  background: var(--violet-surface);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.desk-ring[data-on="true"] {
+  opacity: 1;
+  animation: desk-ring calc(var(--dur) * 5) var(--ease) 2;
+}
+
+@keyframes desk-ring {
+  0% {
+    outline-offset: 0;
+  }
+  45% {
+    outline-offset: var(--sp-2);
+  }
+  100% {
+    outline-offset: 0;
+  }
+}
+
+/* Her words about the place stand over it, clear of her cursor at its lower corner. */
+.desk-ring-note {
+  position: absolute;
+  inset: auto auto calc(100% + var(--sp-2)) 0;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--violet);
+  color: var(--surface-2);
+  font-size: clamp(var(--fs-lg), 0.62cqw, var(--fs-2xl));
+  font-weight: var(--w-medium);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.desk-ring[data-rise="down"] .desk-ring-note {
+  inset-block: calc(100% + var(--sp-2)) auto;
+}
+
+.desk-ring[data-side="left"] .desk-ring-note {
+  inset-inline: auto 0;
+}
+
+/* --- Less motion ------------------------------------------------------------------------ */
+
+/* No glide: the cursor is where she is working, and comes and goes with a short fade. */
+@media (prefers-reduced-motion: reduce) {
+  .desk-cursor,
+  .desk-cursor[data-state="gone"] {
+    transition: opacity var(--dur) linear;
+  }
+
+  .desk-ring[data-on="true"],
+  .desk-tab[data-busy="true"]:not([aria-selected="true"])::after {
+    animation: none;
+  }
+}

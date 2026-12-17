@@ -1,0 +1,110 @@
+/*
+ * A diagram's zoom (src/board/zoom.js): the control of three (Smaller, the
+ * size as a percent, which goes back to the board's own, and Larger), and
+ * what the pane of a diagram needs for the person's pinch and drag.
+ *
+ * The control is three text buttons in one group, with no ground of its own
+ * in a row of tools. Where its home says that it floats (a narrow board) it
+ * is a plate with a hairline and no shadow, as the cue is, and shows only
+ * while the diagram is not at the board's own size or the keyboard is on
+ * it. Where a plate stands is its home's to say: place.css for the Map and
+ * the Flow, piece.css for a drawing.
+ */
+
+.zoom {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+/* The size, in the first ink and in figures that keep their places (.count): as wide as "400%" needs, so the
+   two marks beside it stay where they are from one size to the next. */
+.zoom .zoom-fit {
+  min-width: 52px;
+  padding: 0 var(--sp-1);
+  color: var(--text-1);
+}
+
+/* At an end a button stays in its place and can still be focused: it is dimmed, and a press does nothing. */
+.zoom .btn[aria-disabled="true"],
+.zoom .btn[aria-disabled="true"]:active {
+  background: transparent;
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The size at the board's own is said, and is nothing to press: its figures are whole, in the second ink. */
+.zoom .zoom-fit[aria-disabled="true"] {
+  opacity: 1;
+  color: var(--text-2);
+}
+
+/* Over the lower left corner of a pane: a plate with a hairline and no shadow, which would grey what lies
+   beside it. */
+.zoom[data-floats="true"] {
+  position: absolute;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+}
+
+/* The plate is the way back to the board's own size. At that size it is out of sight, and still in the page
+   for the keyboard and for assistive technology: it shows again as soon as the keyboard is on it, which its
+   script says (data-keyed). The focus a finger's press leaves on a button shows nothing: the plate that
+   brought the diagram back goes with it. */
+.zoom[data-floats="true"][data-home="true"]:not([data-keyed="true"]) {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* ───────────── a diagram's pane ───────────── */
+
+/* Under a finger the browser pans a diagram's pane, with its own momentum. A pinch and a double tap there are
+   the page's: they change the diagram's size, and never the page's. The Flow's pane is a diagram's only while
+   it shows a chart. */
+.atlas-box,
+.flow-pane[data-mode="chart"],
+.piece-pane {
+  touch-action: pan-x pan-y;
+}
+
+/* A pane with somewhere to go keeps its rubber band inside itself, and a pan that reaches its edge moves
+   nothing behind it. One with nowhere to go is left as the browser draws any pane: a browser gives a pane
+   that contains its overscroll a layer of its own, and draws a diagram at rest a hair otherwise in one. */
+.atlas-box[data-pans="true"],
+.flow-pane[data-pans="true"],
+.piece-pane[data-pans="true"] {
+  overscroll-behavior: contain;
+}
+
+/* A drag across a diagram selects no words on its way, and a double press on a drawing does not select its
+   frame, which a browser would then wash over in the selection's colour. */
+.atlas-world,
+.flow-world,
+.piece-world {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* With a mouse the ground can be dragged wherever there is somewhere to go; what is pressed on it keeps its
+   own pointer until a drag has begun. */
+@media (hover: hover) {
+  .atlas-box[data-pans="true"],
+  .flow-pane[data-pans="true"],
+  .piece-pane[data-pans="true"] {
+    cursor: grab;
+  }
+
+  .atlas-box[data-dragging="true"],
+  .flow-pane[data-dragging="true"],
+  .piece-pane[data-dragging="true"],
+  .atlas-box[data-dragging="true"] .part,
+  .flow-pane[data-dragging="true"] .step {
+    cursor: grabbing;
+  }
+}

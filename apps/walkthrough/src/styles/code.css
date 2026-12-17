@@ -1,0 +1,628 @@
+/*
+ * Code on the board: one file with its line numbers, in 13px on a 20px line.
+ * While a call is on it is set larger, to be read from across a room: its
+ * type and its line grow together with the board's width (the talk scale,
+ * near the end of this sheet). The file is named in the place's row
+ * (place.css), which also holds the view's tools: the hint, the pick in
+ * words, the button that lets it go and the way to ask about it.
+ *
+ * What the model marks is gold: the lines a stop lights wear the gold wash, a
+ * gold bar on their leading edge and gold numbers, and the lines around them
+ * stay readable in the secondary ink. What the person picks is teal: the same
+ * three marks in their own hue, kept after the browser's highlight has gone.
+ * A line wears one wash, never two. Marks show at once: nothing here fades.
+ *
+ * Syntax is coloured with the four --code-* inks, which hold 4.5:1 on the
+ * card, on the gold wash and on the teal one.
+ */
+
+/* The size the code is set in: its type, the height of its line, and the width of its numbers' cell. The
+   rules below read the three here, so they change together. */
+.code {
+  --code-size: var(--fs-md);
+  --code-line: 20px;
+  --code-no: 67px;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* As tall as a line of the code and as wide as its type is high, and never drawn: the view's script reads the
+   line's height from it, and hears from it when the code is set in another size. */
+.code-gauge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--code-size);
+  height: var(--code-line);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ───────────── the view's tools, in the place's row ───────────── */
+
+/* They stand together in the row, spaced as the row's other tools are, and go together when no file's lines
+   are on screen. */
+.file-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.code-hint {
+  padding-right: var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  white-space: nowrap;
+}
+
+/* Where a finger can press, a line is picked by its number, and the hint says that: a second number takes the
+   lines between. With a mouse alone the lines are dragged over, as text is. */
+.code-hint-finger {
+  display: none;
+}
+
+@media (any-pointer: coarse) {
+  .code-hint-mouse {
+    display: none;
+  }
+
+  .code-hint-finger {
+    display: inline;
+  }
+}
+
+/* The pick in words, in the person's hue (6.00:1 in light, 7.53:1 in dark). */
+.code-pick {
+  background: var(--teal-surface);
+  color: var(--teal-text);
+}
+
+/* Asking is for a call that is on. */
+.code-ask {
+  display: none;
+}
+
+body[data-call="live"] .code-ask {
+  display: inline-flex;
+}
+
+/* On a board where the row cannot hold the file's name beside a pick and its tools, the button that leads to
+   the typed box keeps its verb alone, and under that it steps aside: the box is under the board, and names
+   what is picked itself. The hint steps aside before the name is cut. */
+@container board (max-width: 959px) {
+  .place-tools .code-ask-rest {
+    display: none;
+  }
+}
+
+/* The selector names the call, as the rule that shows the button in one does: without it that rule would win. */
+@container board (max-width: 759px) {
+  body[data-call="live"] .place-tools .code-ask {
+    display: none;
+  }
+}
+
+@container board (max-width: 699px) {
+  .place-tools .code-hint {
+    display: none;
+  }
+}
+
+/* A stop whose lines the file no longer has. */
+.code-stale {
+  flex: none;
+  margin: var(--sp-2) var(--sp-4) 0;
+}
+
+/* ───────────── the code ───────────── */
+
+.code-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.code-body:focus-visible {
+  outline-offset: -2px;
+}
+
+/* An open file scrolls sideways, under line numbers that stay. */
+.code-body pre {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: var(--sp-2) 0 var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: var(--code-size);
+  font-weight: var(--w-regular);
+  line-height: var(--code-line);
+  tab-size: 2;
+}
+
+/* A file that is on its way or is gone, in a sentence; one that did not load, in a banner. */
+.code-note,
+.code-body .banner {
+  margin: var(--sp-4);
+}
+
+/* A line: its number, then its text. */
+.ln {
+  display: flex;
+  padding-right: var(--sp-4);
+}
+
+/* The number's cell holds five digits and the line's bar, and is the whole of what a press on the number can
+   hit. While the code is scrolled sideways the cells of the lines in view are held at the view's leading edge
+   (code.js marks those lines), on a ground of their own so the code passes under them. */
+.no {
+  flex: none;
+  width: var(--code-no);
+  padding-right: var(--sp-4);
+  border-left: 3px solid transparent;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.ln.held .no {
+  position: sticky;
+  left: 0;
+}
+
+.tx {
+  white-space: pre;
+}
+
+/* A line's indent never wraps, so a line that wraps starts beside its number and not on the row below. */
+.tx .indent {
+  white-space: pre;
+}
+
+/* The rest of a line too long to draw whole, on a row of its own under what is drawn. A copy of the code does
+   not carry its label. */
+.code-more {
+  display: flex;
+  width: max-content;
+  margin: var(--sp-1) 0;
+  font-family: var(--font-ui);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Said to assistive technology around the lit lines; never part of a copy of the code. */
+.code-mark {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ───────────── syntax ───────────── */
+
+.tx .comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.tx .string {
+  color: var(--code-string);
+}
+
+.tx .number {
+  color: var(--code-number);
+}
+
+.tx .keyword {
+  color: var(--code-keyword);
+}
+
+/* ───────────── a stop's lines ───────────── */
+
+/* The wash was measured to keep every ink on it at 4.5:1; the bar and the numbers, in the gold text shade, reach
+   3:1 without leaning on the wash. The number's cell lays the wash over its own ground. */
+.ln.lit {
+  background: var(--gold-surface);
+}
+
+.ln.lit .no {
+  border-left-color: var(--gold-text);
+  background: linear-gradient(var(--gold-surface), var(--gold-surface)), var(--surface-2);
+  color: var(--gold-text);
+  font-weight: var(--w-medium);
+}
+
+/* The rest of the file steps back by ink, not by opacity: it can still be read to find one's place. */
+.code.has-lit .ln:not(.lit) .tx,
+.code.has-lit .ln:not(.lit) .tx span {
+  color: var(--text-2);
+}
+
+/* While a stop is lit nothing scrolls sideways: a lit line wraps and hangs two columns past its own start
+   (--indent is how far the line is indented, set on each line), and an unlit one is cut with an ellipsis. */
+.code.has-lit pre {
+  width: auto;
+  min-width: 0;
+}
+
+.code.has-lit .tx {
+  flex: 1;
+  min-width: 0;
+}
+
+.code.has-lit .ln.lit .tx {
+  padding-left: min(calc((var(--indent, 0) + 2) * 1ch), 40%);
+  text-indent: calc(-1 * min(calc((var(--indent, 0) + 2) * 1ch), 40%));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code.has-lit .ln:not(.lit) .tx {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ───────────── the lines the person picked ───────────── */
+
+/* The teal wash takes the place of the gold one on a line that is both: laid over each other, the secondary ink
+   would fall under 4.5:1. */
+.ln.picked,
+.ln.lit.picked {
+  background: var(--pick-surface);
+}
+
+.ln.picked .no,
+.ln.lit.picked .no {
+  border-left-color: var(--teal-text);
+  background: linear-gradient(var(--pick-surface), var(--pick-surface)), var(--surface-2);
+  color: var(--teal-text);
+  font-weight: var(--w-medium);
+}
+
+/* The browser's selection wears the same wash, and the text under it keeps its own inks. While the selection
+   draws the pick, the lines leave the wash to it, for the same reason a line never wears two. */
+.code ::selection {
+  background: var(--pick-surface);
+}
+
+.code.selecting .ln.picked,
+.code.selecting .ln.lit.picked {
+  background: none;
+}
+
+.code.selecting .ln.picked .no,
+.code.selecting .ln.lit.picked .no {
+  background: var(--surface-2);
+}
+
+@media (hover: hover) {
+  .ln:not(.lit):not(.picked) .no:hover {
+    color: var(--text-1);
+  }
+}
+
+/* ───────────── the talk scale ───────────── */
+
+/* While a call is on, the code is set larger. Its type and its line grow together with the board's width, in
+   whole pixels, the line on the 4px grid, and the numbers' cell grows to hold five digits of the type. With
+   no call, and on a board under 700px, the code is 13px on 20px, as set at the top of this sheet. The size
+   changes at once: nothing here moves. */
+@container board (min-width: 700px) {
+  body[data-call="live"] .code {
+    --code-size: 15px; /* the scale's first step, between the footnote's size and the body's */
+    --code-line: 24px;
+    --code-no: 76px;
+  }
+
+  /* From 14px up the first ink is set light, as the page's own words are. The second ink and the syntax inks
+     keep the regular weight: thin strokes in them do not reach their colour. */
+  body[data-call="live"] .code .tx {
+    font-weight: var(--w-light);
+  }
+
+  body[data-call="live"] .code .tx span,
+  body[data-call="live"] .code.has-lit .ln:not(.lit) .tx {
+    font-weight: var(--w-regular);
+  }
+}
+
+@container board (min-width: 900px) {
+  body[data-call="live"] .code {
+    --code-size: var(--fs-xl);
+    --code-line: 24px;
+    --code-no: 80px;
+  }
+}
+
+@container board (min-width: 1200px) {
+  body[data-call="live"] .code {
+    /* The size of the page's one headline (base.css). It is the step a large screen uses: where the page is
+       drawn larger (layout.css, the page's scale), a board is 1238 to 1406px of the page's own. */
+    --code-size: 20px;
+    --code-line: 28px;
+    --code-no: 92px;
+  }
+}
+
+@container board (min-width: 1440px) {
+  body[data-call="live"] .code {
+    --code-size: 20px;
+    --code-line: 32px;
+    --code-no: 92px;
+  }
+}
+
+@container board (min-width: 1800px) {
+  body[data-call="live"] .code {
+    --code-size: 22px; /* the scale's last step, for a board as wide as a large screen */
+    --code-line: 32px;
+    --code-no: 96px;
+  }
+}
+
+/* ───────────── a narrow board ───────────── */
+
+/* The numbers' cell holds five digits beside its bar and the room after it, in whichever code face the browser
+   has: Safari's is the wider, 40.2px for five digits at 13px. */
+@container board (max-width: 599px) {
+  .no {
+    width: 56px;
+    padding-right: var(--sp-3);
+  }
+
+  .ln {
+    padding-right: var(--sp-3);
+  }
+
+  /* With no room to scroll sideways in, every line of an open file wraps, hanging as a lit one does. */
+  .code:not(.has-lit) pre {
+    width: auto;
+    min-width: 0;
+  }
+
+  .code:not(.has-lit) .tx {
+    flex: 1;
+    min-width: 0;
+    padding-left: min(calc((var(--indent, 0) + 2) * 1ch), 40%);
+    text-indent: calc(-1 * min(calc((var(--indent, 0) + 2) * 1ch), 40%));
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* The row has room for the file's name and one tool, the way to the files. What the person picked is said
+     under the board, by the typed box, where the question is asked: the chip that goes with the next question
+     names it and lets it go, so the row does not say it a second time. */
+  .place-tools .code-pick,
+  .place-tools .code-forget {
+    display: none;
+  }
+}
+
+/* ───────────── forced colours ───────────── */
+
+/* A system that paints its own colours drops the washes: the bars carry the marks, solid for lit lines and
+   doubled for picked ones, and a line that is neither shows none. */
+@media (forced-colors: active) {
+  .no {
+    border-left-color: Canvas;
+  }
+
+  .ln.lit .no {
+    border-left-color: Highlight;
+  }
+
+  .ln.picked .no,
+  .ln.lit.picked .no {
+    border-left-style: double;
+    border-left-color: Highlight;
+  }
+}
+
+/* ───────────── an open pull request's change ───────────── */
+
+/* Its files at the head of the list: each group under its name, each row with its kind in the second ink, and a
+   file not read with why, in the caution's. */
+.pr-files[hidden] {
+  display: none;
+}
+
+.pr-files-group + .pr-files-group {
+  margin-top: var(--sp-2);
+}
+
+/* The file's own name and its kind stand whole: the folder between them takes what room is left, down to none, and
+   when the row is too narrow for the name and the kind both, the kind goes under the name. */
+.pr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-2);
+  align-items: baseline;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.pr-row .file-name {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.pr-row .file-in {
+  flex: 1 1 0;
+}
+
+/* With no folder, the kind keeps to the row's end. */
+.pr-row .file-name + .pr-row-kind {
+  margin-left: auto;
+}
+
+.pr-row-kind {
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+}
+
+/* On the row of the file on screen, its kind is in the row's own ink. */
+.pr-row[aria-current="true"] .pr-row-kind {
+  color: inherit;
+}
+
+.pr-row-note {
+  color: var(--amber-text);
+  font-weight: var(--w-regular);
+}
+
+/* The change view: its file's name and kind over the switch, then the hunks. */
+.pr-change {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pr-change[hidden] {
+  display: none;
+}
+
+.pr-change-head {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--line-1);
+}
+
+.pr-change-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  align-items: baseline;
+  min-width: 0;
+}
+
+.pr-change-name {
+  overflow-wrap: anywhere;
+}
+
+.pr-change-kind {
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+  font-size: var(--fs-sm);
+}
+
+.pr-sides[hidden],
+.pr-side[hidden] {
+  display: none;
+}
+
+.pr-side[aria-pressed="true"] {
+  background: var(--accent-surface);
+  color: var(--accent-text);
+}
+
+.pr-change-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--sp-2) 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  line-height: 20px;
+}
+
+.pr-only {
+  padding: 0 var(--sp-4) var(--sp-2);
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+  font-family: var(--font-ui);
+}
+
+.pr-hunk {
+  display: grid;
+  gap: 0;
+  margin-bottom: var(--sp-3);
+}
+
+/* A wide pane sets Before and Now side by side, each in its own column. */
+.pr-change[data-layout="side"] .pr-hunk {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+}
+
+.pr-change[data-layout="side"][data-kind="new"] .pr-hunk,
+.pr-change[data-layout="side"][data-kind="gone"] .pr-hunk {
+  grid-template-columns: 1fr;
+}
+
+.pr-line {
+  display: flex;
+  min-width: 0;
+}
+
+.pr-no {
+  flex: none;
+  width: 4em;
+  padding-right: var(--sp-2);
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.pr-text {
+  flex: 1;
+  min-width: 0;
+  padding-right: var(--sp-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Lines taken out on the danger's wash, lines put in on the green's. On a narrow pane, where Before stands above
+   Now, the lines taken out are struck. */
+.pr-out .pr-line {
+  background: var(--red-surface);
+}
+
+.pr-in .pr-line {
+  background: var(--green-deep);
+}
+
+.pr-change[data-layout="stacked"] .pr-out .pr-text {
+  text-decoration: line-through;
+  text-decoration-color: var(--text-3);
+}
+
+.pr-whole .pr-line {
+  background: none;
+}
+
+/* A large pull request's groups, folded: each a row of the tree's own kind, with its count. */
+.pr-group.folder {
+  list-style: none;
+  cursor: pointer;
+}
+
+.pr-group.folder::-webkit-details-marker {
+  display: none;
+}
+
+/* On the danger's wash the second ink falls under its floor: the numbers of lines taken out are in the first. */
+.pr-out .pr-no {
+  color: var(--text-1);
+}

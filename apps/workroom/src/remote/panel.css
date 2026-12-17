@@ -1,0 +1,130 @@
+/* The remote canvas's panel on the big screen: it hangs under the bar's Remote button. Its ground is solid
+   and it is a layer of its own, as whatever lies over the floor's mirror image must be. */
+
+.remote {
+  position: absolute;
+  inset-block-start: calc(var(--stage-head) / 2 + 18px + var(--sp-2));
+  inset-inline-end: var(--sp-4);
+  z-index: 4;
+  inline-size: min(300px, 100% - 2 * var(--sp-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-pop);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 1.35;
+  transform: translateZ(0);
+}
+
+.remote[hidden] {
+  display: none;
+}
+
+.remote-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+}
+
+.remote-lead,
+.remote-note,
+.remote-address,
+.remote-watching,
+.remote-heavy {
+  margin: 0;
+}
+
+.remote-lead {
+  color: var(--text-2);
+}
+
+/* The code is dark on white in both schemes, with the light margin a camera needs inside its own square. */
+.remote-code {
+  align-self: center;
+  inline-size: 208px;
+  block-size: 208px;
+  padding: var(--sp-1);
+  border-radius: var(--r-md);
+  background: #fff;
+}
+
+.remote-code[hidden],
+.remote-address[hidden],
+.remote-watching[hidden],
+.remote-heavy[hidden] {
+  display: none;
+}
+
+.remote-code svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.remote-address {
+  overflow-wrap: anywhere;
+  color: var(--text-2);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: var(--fs-sm);
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.remote-watching {
+  font-weight: var(--w-medium);
+}
+
+/* What of the canvas the devices do not have as it is drawn here: a caution. */
+.remote-heavy {
+  color: var(--amber-text);
+}
+
+.remote-may {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+}
+
+.remote-may input {
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  accent-color: var(--accent-strong);
+}
+
+.remote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.remote-actions .btn {
+  min-block-size: 32px;
+  font-size: var(--fs-md);
+}
+
+.remote-actions .btn[hidden] {
+  display: none;
+}
+
+.remote-note {
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}
+
+/* The bar's button carries her colour while the canvas is shared. */
+#remote-toggle[data-sharing="true"]::after {
+  content: "";
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+}

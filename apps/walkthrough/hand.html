@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Walkthrough: the board</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./src/icons/icon-32.png" />
+    <link rel="icon" type="image/svg+xml" href="./src/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./src/icons/icon-180.png" />
+    <link rel="stylesheet" href="./src/hand.css" />
+  </head>
+  <!--
+    The board alone, for a phone or a tablet in the hand, while the call stays on another screen (src/hand.js).
+    It holds nothing of the call: no Start, no microphone, no picture of her, no box to type in.
+
+    data-call is the other screen's call (idle | joining | live | ended), so the board's own sheets read it as
+    they do there. data-hand is how this page stands to the other screen:
+    code | joining | connecting | live | lost | ended.
+  -->
+  <body data-call="idle" data-hand="code">
+    <!-- Her line: what stands under her picture on the other screen, in one line, with at most one button. -->
+    <header class="hand-head" id="hand-head" data-tone="plain">
+      <span class="dot hand-dot" id="hand-dot" aria-hidden="true"></span>
+      <p class="hand-line" id="hand-line" role="status"></p>
+      <button type="button" class="btn text small hand-act" id="hand-act" hidden></button>
+    </header>
+
+    <main class="hand-page">
+      <section class="board card" id="board" aria-labelledby="board-title" data-busy="false" tabindex="-1">
+        <h1 class="visually-hidden" id="board-title">The board</h1>
+        <div class="board-head">
+          <div class="tabs" id="tabs" role="tablist" aria-label="What is on the board"></div>
+          <!-- On a phone on its side her line has no row of its own: it stands here, at the tabs' end. -->
+          <p class="hand-chip" id="hand-chip" aria-hidden="true"></p>
+        </div>
+        <p class="board-work" id="board-work">
+          <span class="dot on breathes" aria-hidden="true"></span>
+          <span id="board-work-words">Working on your question…</span>
+        </p>
+        <div class="surface" id="surface"><p class="loading">Loading the code…</p></div>
+        <div class="board-tools" id="board-tools" hidden>
+          <span class="versions" id="versions" hidden>
+            <button type="button" class="btn text icon" id="older" aria-label="Older version">&#8249;</button>
+            <span class="count" id="version-label"></span>
+            <button type="button" class="btn text icon" id="newer" aria-label="Newer version">&#8250;</button>
+          </span>
+          <button type="button" class="btn text" id="mode" hidden aria-pressed="false">Source</button>
+          <button type="button" class="btn text" id="copy">Copy</button>
+          <button type="button" class="btn text" id="save">Download</button>
+        </div>
+        <!-- What stands in the board's place while there is no board to show: the way in, that the board is
+             being opened, or that it is shown here no more. -->
+        <div class="hand-away" id="hand-away">
+          <p class="hand-away-title" id="hand-away-title"></p>
+          <p class="hand-away-words" id="hand-away-words"></p>
+          <!-- A code is given when the person presses Open the board, and at no other time. -->
+          <form class="hand-way" id="hand-way" novalidate hidden>
+            <label class="label" for="hand-code">The code on the other screen</label>
+            <input class="field mono hand-code" id="hand-code" name="code" inputmode="numeric" autocomplete="off" maxlength="12" enterkeyhint="go" aria-describedby="hand-problem" />
+            <button type="submit" class="btn big wide" id="hand-open">Open the board</button>
+            <p class="hand-problem" id="hand-problem" role="alert"></p>
+          </form>
+          <button type="button" class="btn quiet" id="hand-here" hidden>Follow it here</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- What is pointed at for the next question, where the box to type in stands on the other screen: shown
+         only while something is. -->
+    <footer class="hand-pick" id="hand-pick" hidden>
+      <span class="label">With your next question</span>
+      <span class="chip chip-pick">
+        <span class="chip-name" id="hand-pick-name"></span>
+        <button type="button" class="chip-remove" id="hand-pick-forget">&#10005;</button>
+      </span>
+      <span class="fine hand-pick-how" id="hand-pick-how"></span>
+    </footer>
+
+    <script type="module" src="./src/hand.js"></script>
+  </body>
+</html>

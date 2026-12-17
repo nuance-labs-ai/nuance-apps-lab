@@ -1,0 +1,14 @@
+{
+  "name": "@nuance-app-library/safari-support",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The few built-ins an iPhone on Safari 16 does not have, added back before any session code runs",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@nuance-app-library/green-screen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The persona over a green screen: take the green out of her video on a canvas, and tell whether a frame really is over the green.",
+  "main": "src/views.js",
+  "exports": {
+    ".": "./src/views.js",
+    "./views": "./src/views.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

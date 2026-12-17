@@ -1,0 +1,741 @@
+/*
+ * The notebook: the call written down, as one grouped list. Each line of
+ * the conversation is a cell behind its speaker's tag, and each question's
+ * work is a cell on the bar grey: a head that says who did the thinking and
+ * how it stands, then what stays in view (what is under way with its Cancel,
+ * what was put on the board, cautions, a failure's reason), with the
+ * reasoning, the steps and the sources folded behind the head.
+ *
+ * Where the notebook takes the pane in the board's place (one column,
+ * sideways) it is a sheet with a head: the way back to the board and its
+ * name. In her column on a wide screen it is a card under a caps label, on
+ * her panel.
+ */
+
+/* ───────────── the pane ───────────── */
+
+.notebook-pane {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+/* With room around it the sheet stands as a card, as the board does. */
+@media (min-width: 560.1px) {
+  .notebook-pane {
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+  }
+}
+
+.pane-head {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: var(--h-md);
+  padding: 0 var(--sp-2);
+  border-bottom: 1px solid var(--line-1);
+}
+
+.to-board {
+  justify-self: start;
+}
+
+.pane-title {
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+  letter-spacing: 0;
+}
+
+/* What scrolls. Room is kept above and below what is scrolled to, so a row is never sliced by a bare hairline.
+   It is a container, so what is in it can tell a narrow notebook from a roomy one. --cell is a cell's padding
+   at its sides: 16px, or as much as keeps the words to a measure of 640px in the middle of a wide sheet, whose
+   seams and grounds still run from edge to edge. --mark is the column a block keeps for its chevron and its
+   marks. */
+.notebook {
+  --cell: max(var(--sp-4), calc(50% - 320px));
+  --mark: calc(var(--sp-3) + var(--sp-2));
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--sp-3);
+  container: notebook / inline-size;
+}
+
+/* The scroller takes the keyboard's focus so it can be scrolled by key; it clips, so its ring is drawn inside. */
+.notebook:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Scrolled away from its top, the notebook fades out over its first 16px, so an entry cut by the edge reads as
+   more above. The first entry is never dimmed: at the top there is no fade. */
+.notebook::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  height: var(--sp-4);
+  margin-bottom: calc(-1 * var(--sp-4));
+  background: linear-gradient(var(--surface-2), transparent);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.notebook[data-above="true"]::before {
+  visibility: visible;
+}
+
+/* Entries are cells of one list, split by seams. */
+.line,
+.work,
+.notebook-empty {
+  flex: none;
+}
+
+.notebook > :not([hidden]) ~ .line,
+.notebook > :not([hidden]) ~ .work {
+  border-top: 1px solid var(--line-1);
+}
+
+.notebook-empty {
+  padding: var(--sp-3) var(--cell);
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-regular);
+  line-height: 20px;
+}
+
+/* The log that says each finished line to assistive technology stays in the page's tree while a one-column
+   screen shows the board and the pane is not seen: someone listening hears the call on either pane. */
+.notebook-said {
+  visibility: visible;
+}
+
+/* ───────────── a line of the conversation ───────────── */
+
+.line {
+  padding: var(--sp-3) var(--cell);
+  overflow-wrap: anywhere;
+}
+
+/* The speaker's tag and, for a typed line, the word that says so beside it. */
+.line-who {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.line-how {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+}
+
+/* Her words are thin, as the page's text is; the person's own are a weight up, so a question stands out. */
+.line-text {
+  min-width: 0;
+  margin-top: var(--sp-1);
+  font-size: var(--fs-xl);
+  font-weight: var(--w-light);
+  line-height: 22px;
+}
+
+.line[data-who="person"] .line-text {
+  font-weight: var(--w-regular);
+}
+
+/* A typed question keeps the lines it was typed in. */
+.line[data-typed] .line-text {
+  white-space: pre-wrap;
+}
+
+/* A line that follows one by the same speaker shares its cell: no seam, no second tag, 8px under the line
+   before it. */
+.notebook > .line[data-run="more"] {
+  margin-top: calc(var(--sp-2) - var(--sp-3));
+  padding-top: 0;
+  border-top: 0;
+}
+
+.line[data-run="more"] .line-who {
+  display: none;
+}
+
+.line[data-run="more"] .line-text {
+  margin-top: 0;
+}
+
+/* ───────────── a question's work ───────────── */
+
+/* A block on the bar grey, a step of ground apart from the conversation around it, in every state. */
+.work {
+  padding-bottom: var(--sp-2);
+  background: var(--surface-1);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* The head opens and closes the block. It is pressed across the block's whole width, and is 44px tall for a
+   finger: its row and the room around it. */
+.work-head {
+  display: block;
+  padding: var(--sp-3) var(--cell) var(--sp-2);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+/* Safari draws its own triangle unless told not to; the other browsers' goes with list-style. */
+.work-head::-webkit-details-marker {
+  display: none;
+}
+
+.work-head:focus-visible {
+  outline-offset: -2px;
+}
+
+.work-head:active {
+  background: var(--surface-3);
+}
+
+/* The row: a chevron, the model's name, which never shrinks or breaks, then how the work stands and how long
+   it took. If the row is too narrow for all of it, what follows the name wraps under it. */
+.work-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--sp-2); /* a hairline of air between the name and a state that wrapped under it */
+  min-height: var(--sp-5);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.work-chevron,
+.work-go {
+  flex: none;
+  width: var(--sp-3);
+  color: var(--text-2);
+  font-size: var(--fs-xl);
+  line-height: 18px;
+  text-align: center;
+}
+
+.work-chevron {
+  transition: transform var(--dur) var(--ease);
+}
+
+.work-fold[open] .work-chevron {
+  transform: rotate(90deg);
+}
+
+.work-who {
+  flex: none;
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+}
+
+/* How the work stands: a mark and a word, changed at once. Plain is a quiet grey; at work is the tinted pill;
+   a caution is the amber one; done is green text (a green pill would be 4.30:1 here). Each pair is 4.67:1 or
+   better on the block's grey. */
+.work-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-left: auto;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.work-status[data-tone="tint"],
+.work-status[data-tone="caution"] {
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-pill);
+}
+
+.work-status[data-tone="tint"] {
+  background: var(--accent-surface);
+  color: var(--accent-text);
+}
+
+.work-status[data-tone="caution"] {
+  background: var(--amber-surface);
+  color: var(--amber-text);
+}
+
+.work-status[data-tone="done"] {
+  color: var(--green-text);
+}
+
+/* A stopped block's mark: a small square, drawn in the colour of its word. */
+.work-square {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}
+
+.work-time {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Behind the head: the reasoning, the steps with their sources, what the persona was given to say, and the
+   depth. Everything under the head stands in the text column, past the column the chevron and the marks keep. */
+.work-more,
+.work-view {
+  display: grid;
+  gap: var(--sp-1);
+  padding: 0 var(--cell) 0 calc(var(--cell) + var(--mark));
+}
+
+.work-more {
+  padding-bottom: var(--sp-1);
+}
+
+.work-more > .label:not(:first-child) {
+  margin-top: var(--sp-1);
+}
+
+/* The model's reasoning, in short: prose at its full length, with the breaks between its parts. */
+.thought {
+  color: var(--text-2);
+  white-space: pre-line;
+}
+
+.steps {
+  display: grid;
+  gap: var(--sp-1);
+  list-style: none;
+}
+
+.steps:empty,
+.work-made:empty,
+.work-cautions:empty {
+  display: none;
+}
+
+/* A row with a mark: the mark sits in the column under the chevron, the words in the text column. */
+.step,
+.work-now,
+.work-caution,
+.work-reason {
+  display: grid;
+  grid-template-columns: var(--sp-3) minmax(0, 1fr);
+  column-gap: var(--sp-2);
+  margin-left: calc(-1 * var(--mark));
+}
+
+/* The marks are typographic: a tick for done, a cross for failed, a dash for left unfinished. They are quiet;
+   the block's own state carries the colour. */
+.step-mark {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 18px;
+  text-align: center;
+}
+
+/* A file's name, a path or a search string is in the code face, a size down so it sits level with the words
+   around it. */
+.work .mono {
+  font-size: var(--fs-sm);
+}
+
+/* A step under way: a dot in the tint, drawn, so it is the same dot in every typeface. */
+.step[data-state="doing"] .step-mark::before,
+.work-now .step-mark::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* A step that failed is a caution, not an alarm: an amber cross before plain words. */
+.step[data-state="failed"] .step-mark,
+.work-reason .step-mark,
+.work-caution .step-mark {
+  color: var(--amber-text);
+}
+
+/* A draft the model dropped, and a note it left between its steps, are asides. */
+.step[data-state="dropped"] .step-text,
+.step-note {
+  color: var(--text-2);
+}
+
+.step-note {
+  display: block;
+  margin-left: 0;
+}
+
+/* What the search found, under the step that searched: each source a row that opens it. */
+.sources {
+  grid-column: 2;
+  margin-top: var(--sp-1);
+}
+
+.sources-list {
+  margin-inline: calc(-1 * var(--sp-2));
+  list-style: none;
+}
+
+.sources-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--h-sm);
+  padding: 0 var(--sp-2);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.sources-link:focus-visible {
+  outline-offset: -2px;
+}
+
+.sources-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sources-out {
+  flex: none;
+}
+
+.sources-host {
+  flex: none;
+  max-width: 40%;
+  margin-left: auto;
+  padding-left: var(--sp-2);
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What the persona was given to say, and what went with the question. */
+.said,
+.work-with {
+  color: var(--text-2);
+}
+
+/* What is under way, with the button that cancels it at its right. The row is as tall as its button. */
+.work-now {
+  grid-template-columns: var(--sp-3) minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: var(--h-sm);
+}
+
+.work-now .btn,
+.notebook-atwork .btn {
+  min-width: 64px;
+}
+
+/* The row is a glance at the step under way: two lines of it at the most. The whole of it is in the list
+   behind the head. */
+.work-doing {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* A question that waits has no step to mark. */
+.work-now[data-shows="wait"] .step-mark {
+  visibility: hidden;
+}
+
+/* With the block open the list above says which step is under way; the row keeps its button where it was. */
+.work-fold[open] ~ .work-view .work-now[data-shows="step"] > :not(.btn) {
+  visibility: hidden;
+}
+
+/* What the model put on the board: a row across the block that opens it. Its press reaches a little past its
+   words on both sides. */
+.work-made {
+  display: grid;
+  margin-inline: calc(-1 * var(--sp-2));
+  list-style: none;
+}
+
+.work-result {
+  min-height: var(--h-sm);
+  padding: var(--sp-1) var(--sp-2);
+  border-left: 0;
+  color: var(--accent-text);
+  font-weight: var(--w-medium);
+  line-height: 18px;
+}
+
+.work-result-what {
+  flex: 1;
+  min-width: 0;
+}
+
+/* What was made, where nothing leads to it: the row's place and the page's ink, and no taller than its words. */
+.work-result-plain {
+  min-height: 0;
+  color: var(--text-1);
+  font-weight: var(--w-regular);
+}
+
+/* Something the person should know about how the work went: said in amber, with its mark. */
+.work-cautions {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.work-caution {
+  color: var(--amber-text);
+}
+
+.work-again {
+  justify-self: start;
+  margin-top: var(--sp-1);
+}
+
+/* The one mark that breathes is the step under way in the block at work; where motion is not wanted it holds
+   steady. */
+@media (prefers-reduced-motion: no-preference) {
+  .work[data-state="running"] .work-now .step-mark::before {
+    animation: breathe 1.6s ease-in-out infinite;
+  }
+}
+
+/* ───────────── the notebook's foot ───────────── */
+
+/* It keeps to the notebook's bottom edge. While the button of the question at work is out of view, a row here
+   offers it; while there is something new below what the person scrolled to, a button floats over it. */
+.notebook-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.notebook-atwork {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: calc(var(--h-sm) + var(--sp-2));
+  padding: var(--sp-1) var(--cell);
+  border-top: 1px solid var(--line-2);
+  background: var(--surface-1);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+}
+
+.atwork-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atwork-state {
+  flex: none;
+  color: var(--text-2);
+}
+
+.notebook-atwork .btn {
+  flex: none;
+  margin-left: auto;
+}
+
+/* It floats, so it is glass: the system's material, blur and shadow, as a pill. */
+.notebook .notebook-new {
+  position: absolute;
+  bottom: calc(100% + var(--sp-2));
+  left: 50%;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: var(--material);
+  -webkit-backdrop-filter: var(--blur-panel);
+  backdrop-filter: var(--blur-panel);
+  box-shadow: var(--shadow-pop);
+  transform: translateX(-50%);
+}
+
+.notebook .notebook-new:active:not(:disabled) {
+  background: linear-gradient(var(--accent-surface), var(--accent-surface)), var(--material);
+}
+
+/* ───────────── hover, where a pointer hovers ───────────── */
+
+/* On the block's grey a hover is a step lighter, and a press a step darker. */
+@media (hover: hover) {
+  .work-head:hover:not(:active),
+  .work-made .work-result:hover:not(:active),
+  .sources-link:hover:not(:active) {
+    background: var(--surface-2);
+  }
+
+  .sources-link:hover .sources-title {
+    text-decoration: underline;
+  }
+}
+
+/* ───────────── a narrow notebook ───────────── */
+
+/* Narrower than a phone's pane (her column on a laptop, the glimpse beside her picture on a tablet), the
+   notebook is set as it is in her column: 12px at a cell's sides and 14px lines. A block's head keeps to one
+   row: the depth, which is also said behind the head, gives way to the time. */
+@container notebook (max-width: 343px) {
+  .line,
+  .work,
+  .notebook-empty,
+  .notebook-foot {
+    --cell: var(--sp-3);
+  }
+
+  .line-text {
+    font-size: var(--fs-lg);
+    line-height: 20px;
+  }
+
+  .work-effort {
+    display: none;
+  }
+}
+
+/* ───────────── beside her picture, on a tablet held upright ───────────── */
+
+/* A glimpse of the newest lines: the sheet with no head. Its own height is kept out of her strip's
+   (layout.css), so what is in it scrolls. */
+@media (min-width: 720px) and (max-width: 860px) and (orientation: portrait) {
+  body[data-view="board"] .pane-head {
+    display: none;
+  }
+}
+
+/* ───────────── wide: in her column ───────────── */
+
+@media (min-width: 860.1px) and (min-height: 500.1px) {
+  /* The pane is the rest of her panel: the notebook's name as a caps label, and the notebook as a card. */
+  .notebook-pane {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .pane-head {
+    display: flex;
+    min-height: 32px;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .to-board {
+    display: none;
+  }
+
+  .pane-title {
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--w-regular);
+    line-height: 16px;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .notebook {
+    --cell: var(--sp-3);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+    background: var(--surface-2);
+  }
+
+  .line-text {
+    font-size: var(--fs-lg);
+    line-height: 20px;
+  }
+
+  /* Before a call there is nothing written and little room: the pane waits, padding and all, and her panel
+     runs on. */
+  body:not([data-call="live"]) .notebook-pane:has(.notebook-empty:not([hidden])) {
+    display: none;
+  }
+}
+
+/* With a mouse a button is 32px, and need not be as wide; the head is 40px, and a block with one row under
+   it 80px. */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (pointer: fine) {
+  @media not all and (any-pointer: coarse) {
+    .work-head {
+      padding-bottom: var(--sp-1);
+    }
+
+    .work-now .btn,
+    .notebook-atwork .btn {
+      min-width: 56px;
+    }
+  }
+}
+
+/* A wide window that is short: the notebook's name gives its row to the notebook, and is kept for assistive
+   technology. */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (max-height: 720px) {
+  .pane-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* ───────────── forced colours ───────────── */
+
+/* A contrast theme paints every ground its own, which would take a drawn dot away: the dot of a step under way
+   keeps a colour of the theme's. */
+@media (forced-colors: active) {
+  .step[data-state="doing"] .step-mark::before,
+  .work-now .step-mark::before {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+/* Where the page is drawn larger (layout.css, the page's scale: this is its first step), a browser's own
+   anchoring is switched off in the notebook, which keeps its own place (notebook.js): WebKit's moves a notebook
+   that is scrolled up when the scale changes over it. */
+@media (min-width: 1848px) and (min-height: 946px) {
+  :root[data-scales] .notebook {
+    overflow-anchor: none;
+  }
+}

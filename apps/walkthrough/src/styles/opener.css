@@ -1,0 +1,333 @@
+/*
+ * Opening a project: the one control that leads to it, and its sheet.
+ *
+ * The control is the project's name in the place's row, where the server
+ * lets a project be opened and no call is on. The sheet lies over the board
+ * alone, never over her picture: glass that covers the board, and on it a
+ * solid sheet with a field for a folder on this computer, the projects
+ * opened before, and the folders the server found.
+ *
+ * The glass is the board's own size and shape, so the whole board steps back
+ * behind it. With room the sheet is a card that floats near the board's top;
+ * on a phone, where the board runs from edge to edge, so does the sheet: it
+ * takes the screen's width and hangs from the board's top edge.
+ *
+ * The sheet comes into place by its script, in the page's own time and
+ * curve, and goes at once.
+ */
+
+/* ───────────── the control ───────────── */
+
+/* The project's name as a button: the same words in the same ink, with a small chevron after them, drawn in
+   the tint, which says they open something. The button's ground reaches a little past its words, and the
+   row's words step back by as much, so the name stands exactly where it stands as words. */
+.where[data-opens] {
+  margin-left: calc(-1 * var(--sp-1));
+}
+
+/* Before a part's or a file's name the button stands at the row's head, and its own name gives way before that
+   one does: the name after it is what the row is about. That name keeps its whole width until the button is
+   down to its least width, and never a fraction less, which would cut it for nothing. */
+.where[data-opens="ahead"] > .where-name {
+  flex-shrink: 0;
+  max-width: calc(100% - var(--h-sm) - 2 * var(--sp-1));
+}
+
+/* What more there is to say gives way whole before the button's name loses a letter. */
+.where[data-opens] > .where-more {
+  flex-shrink: 1000000;
+}
+
+/* A narrow board's row says no more than the name (place.css), so nothing stands after it there: the name has
+   the room of the gap that would. */
+@container board (max-width: 699px) {
+  .where[data-opens="ahead"] > .where-name {
+    max-width: calc(100% - var(--h-sm) - var(--sp-1));
+  }
+}
+
+.where-open {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: var(--h-sm);
+  min-height: var(--h-sm);
+  padding: 0 var(--sp-1);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-1);
+  font-size: var(--fs-lg);
+  line-height: 20px;
+  text-align: left;
+  transition: background-color var(--dur) var(--ease);
+}
+
+/* The row's words clip, so the ring is drawn inside. */
+.where-open:focus-visible {
+  outline-offset: -2px;
+}
+
+.where-open:active {
+  background: var(--surface-3);
+}
+
+.where-open-mark {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--accent-text);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .where-open:hover:not(:active) {
+    background: var(--surface-1);
+  }
+}
+
+/* ───────────── the glass ───────────── */
+
+/* The system's material, over the whole board, which clips it to its own corners: it has no edge, corner or
+   shadow of its own. Every press that misses the sheet lands on it, and closes the sheet. It stands under the
+   sheet a file is dropped on, which has to show while a file is dragged over the page. */
+.opener {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--sp-5) var(--sp-4);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Where glass is not wanted, or cannot be drawn, the ground is a panel's: the sheet's hairline still tells it
+   from what it stands on. */
+@media (prefers-reduced-transparency: reduce) {
+  .opener {
+    background: var(--surface-1);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .opener {
+    background: var(--surface-1);
+  }
+}
+
+/* ───────────── the sheet ───────────── */
+
+/* A plate: solid, with a hairline, so its words never depend on what is behind the glass, and the one shadow
+   on the board, since it floats. It is as tall as what is in it and never taller than the glass leaves it;
+   past that it scrolls, under its own head. What the keyboard goes to is brought into sight clear of that
+   head, by the head's height, the height of the label that stands over the field and the room the form
+   keeps over that label: the field comes back with all that stands over it. */
+.opener-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: calc(var(--h-sm) + var(--sp-2) + var(--sp-5) + var(--sp-4));
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-pop);
+}
+
+/* The sheet clips, so the ring it wears when the focus is on it is drawn inside. */
+.opener-sheet:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The head stays while the lists scroll under it: the sheet's name, and the button that closes it. */
+.opener-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: calc(var(--h-sm) + var(--sp-2));
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-4);
+  border-bottom: 1px solid var(--line-1);
+  background: var(--surface-2);
+}
+
+.opener-title {
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+  letter-spacing: 0;
+}
+
+/* The button stands in the head's own padding, so its ring is drawn inside. */
+.opener-close:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ───────────── a folder on this computer ───────────── */
+
+.opener-form {
+  display: grid;
+  flex: none;
+  gap: var(--sp-2);
+  padding: var(--sp-4) var(--sp-4) var(--sp-2);
+}
+
+/* The field and the sheet's one action share a row and a height. */
+.opener-entry {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.opener-path {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The button holds both of its labels in one place and draws one, so it is as wide when it says the folder is
+   being opened as when it waits, and the field keeps its width. */
+.opener-go {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.opener-go > span {
+  grid-area: 1 / 1;
+}
+
+.opener-go[aria-disabled="true"] .opener-go-rest,
+.opener-go:not([aria-disabled="true"]) .opener-go-busy {
+  visibility: hidden;
+}
+
+/* While the server is opening a folder the button takes no second press, and keeps the focus it may hold. */
+.opener-go[aria-disabled="true"],
+.opener-go[aria-disabled="true"]:active {
+  opacity: 0.45;
+  filter: none;
+  cursor: default;
+}
+
+/* Why a folder was not opened, under the field, in the caution's ink (6.00:1 on the sheet in light, 9.19:1 in
+   dark), regular as a caution's text is at every size. */
+.opener-problem {
+  color: var(--amber-text);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.opener-problem:empty {
+  display: none;
+}
+
+/* ───────────── the projects ───────────── */
+
+.opener-lists {
+  display: grid;
+  flex: none;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4) var(--sp-4);
+}
+
+.opener-list + .opener-label {
+  margin-top: var(--sp-2);
+}
+
+/* A row: the project's name, and under it where it is, as a path in the second ink. Both are whole: a long
+   one takes another line and is never cut, since two folders of one name differ only in where they are. */
+.opener-row {
+  min-height: var(--h-cell);
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.opener-words {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.opener-name,
+.opener-where {
+  overflow-wrap: anywhere;
+}
+
+.opener-where {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 16px;
+}
+
+/* The project on the board says so in a word, and leads nowhere. */
+.opener-here {
+  flex: none;
+}
+
+/* ───────────── a pull request of the project on the board ───────────── */
+
+/* Under the project on the board, inside its cell: its field for a pull request's number, or the server's
+   sentence for why there is none. */
+.opener-pr {
+  display: grid;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4) var(--sp-3);
+}
+
+.opener-pr-form {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.opener-pr-form[hidden],
+.opener-pr-why[hidden] {
+  display: none;
+}
+
+.opener-pr-number {
+  flex: 1;
+  min-width: 0;
+}
+
+.opener-pr-note,
+.opener-pr-why {
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+  font-size: var(--fs-sm);
+  line-height: 16px;
+}
+
+.opener-pr-note:empty {
+  display: none;
+}
+
+/* ───────────── a phone ───────────── */
+
+/* The sheet takes the screen's width and hangs from the board's top, with a hairline and round corners at its
+   foot alone. */
+@media (max-width: 560px) {
+  .opener {
+    padding: 0;
+  }
+
+  .opener-sheet {
+    max-width: none;
+    border-width: 0 0 1px;
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+  }
+}

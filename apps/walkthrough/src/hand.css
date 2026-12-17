@@ -1,0 +1,22 @@
+/*
+ * The board alone, on a phone or a tablet, drawn in Cupertino 7. The sheets,
+ * in the order they are read: the tokens, what every element starts from,
+ * the primitives, this page's own shell, then the board's parts as the
+ * call's page has them, and last what the board leaves out or says
+ * otherwise here.
+ */
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/controls.css";
+@import "./styles/hand.css";
+@import "./styles/board.css";
+@import "./styles/code.css";
+@import "./styles/place.css";
+@import "./styles/zoom.css";
+@import "./styles/map.css";
+@import "./styles/flow.css";
+@import "./styles/walk.css";
+@import "./styles/thread.css";
+@import "./styles/piece.css";
+@import "./styles/hand-board.css";
+@import "./styles/hand-made.css";

@@ -1,0 +1,15 @@
+{
+  "name": "@nuance-app-library/live-transcript",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Collect live_transcript data events into lines a page can show",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./notes": "./src/notes.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

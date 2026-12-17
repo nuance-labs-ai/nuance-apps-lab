@@ -1,0 +1,14 @@
+{
+  "name": "@nuance-app-library/live-driver",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Start and stop a session safely from a headless driver: never press the toggle on a page that is not live",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

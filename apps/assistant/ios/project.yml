@@ -1,0 +1,120 @@
+# Mira, the iPhone's assistant, as XcodeGen makes it: run `xcodegen generate`
+# here for Assistant.xcodeproj (gitignored). For a device, copy
+# Config/Signing.xcconfig.example to Config/Signing.xcconfig and set your team.
+name: Assistant
+options:
+  bundleIdPrefix: ai.nuancelabs
+  deploymentTarget:
+    # 26.2: the side button's assistant schema, and AlarmKit's alert without a stop button.
+    iOS: "26.2"
+  createIntermediateGroups: true
+  xcodeVersion: "27.0"
+
+configFiles:
+  Debug: Config/Assistant.xcconfig
+  Release: Config/Assistant.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    # The main actor unless said otherwise.
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    IPHONEOS_DEPLOYMENT_TARGET: "26.2"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "3"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+
+packages:
+  LiveKit:
+    url: https://github.com/livekit/client-sdk-swift
+    # The version this client was written and checked against.
+    exactVersion: 2.17.0
+
+targets:
+  Assistant:
+    type: application
+    platform: iOS
+    sources:
+      - path: Assistant
+      - path: Shared
+    dependencies:
+      - package: LiveKit
+        product: LiveKit
+      - target: AssistantWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(ASSISTANT_BUNDLE_ID)
+        PRODUCT_NAME: Assistant
+        # The keychain group, and the side button when Signing.xcconfig names its entitlements (the app's alone).
+        CODE_SIGN_ENTITLEMENTS: $(ASSISTANT_ENTITLEMENTS)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+    info:
+      path: Assistant/Info.plist
+      properties:
+        CFBundleDisplayName: Mira
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Light
+        # A conversation goes on when you leave the app, with her in the Dynamic Island.
+        UIBackgroundModes: [audio]
+        NSSupportsLiveActivities: true
+        # Where her latest frames for the Dynamic Island go: the keychain group shared with the widgets.
+        AssistantKeychainGroup: $(ASSISTANT_KEYCHAIN_GROUP)
+        NSMicrophoneUsageDescription: Mira listens while you talk to her.
+        NSContactsUsageDescription: Mira finds the people you ask her to message or call.
+        NSRemindersFullAccessUsageDescription: Mira adds the reminders you ask her for.
+        NSCalendarsFullAccessUsageDescription: Mira reads your calendar when you ask what's coming up, and adds the events you ask for.
+        NSCalendarsWriteOnlyAccessUsageDescription: Mira adds the events you ask her for.
+        NSLocationWhenInUseUsageDescription: Mira uses where you are to find places nearby and to tell you the weather.
+        NSCameraUsageDescription: Take a photo to show Mira.
+        NSAlarmKitUsageDescription: Mira sets the timers you ask her for.
+        NSLocalNetworkUsageDescription: Mira asks the token server on your Mac for each conversation.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        # ai.nuancelabs.assistant://talk calls her up; …://connect?server=…&secret=… points the app at a token server.
+        CFBundleURLTypes:
+          - CFBundleURLName: ai.nuancelabs.assistant
+            CFBundleURLSchemes: [ai.nuancelabs.assistant]
+
+  # Her Live Activity and Dynamic Island, the timer's countdown, and the control
+  # for Control Center, the Lock Screen and the Action button.
+  AssistantWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      - path: Shared
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(ASSISTANT_BUNDLE_ID).widgets
+        PRODUCT_NAME: AssistantWidgets
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        # The keychain group, to read her latest frames.
+        CODE_SIGN_ENTITLEMENTS: Widgets/Widgets.entitlements
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Mira
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AssistantKeychainGroup: $(ASSISTANT_KEYCHAIN_GROUP)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

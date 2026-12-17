@@ -1,0 +1,233 @@
+/*
+ * The thread: what travels when the board moves, and what stays to say
+ * where a thing came from (src/board/thread.js).
+ *
+ * What travels: a level as a sheet, with its shadow; the frame of four
+ * hairlines that runs from a block's outline to the outline of what it
+ * becomes; and the dot that runs a line of the map. Each is drawn here and
+ * moved by the script, by transform and opacity alone; nothing in this
+ * sheet moves by itself. What stays: the seat, the part's own card at the
+ * head of its files beside the code; the ring on a part the model is
+ * reading; and the bar on the lines of stops already heard.
+ *
+ * The model's moves are gold and the person's teal, as their marks are.
+ */
+
+/* ───────────── what travels ───────────── */
+
+/* A level that travels is moved and drawn smaller about its own corner: the script writes where that corner
+   goes. At rest a level has no transform, and this says nothing. */
+.place-pane > .level {
+  transform-origin: 0 0;
+}
+
+/* A frame's four lines lie at the pane's corner, each 100px long and 2px thick, and the script draws each
+   where its side of the frame is, as long as that side, by a transform. Over the levels, under the cue. */
+.thread-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.thread-frame[data-tone="persona"],
+.thread-dot[data-tone="persona"] {
+  color: var(--gold-text);
+}
+
+.thread-frame[data-tone="person"],
+.thread-dot[data-tone="person"] {
+  color: var(--teal-text);
+}
+
+.thread-frame > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 2px;
+  background: currentColor;
+  transform-origin: 0 0;
+}
+
+.thread-frame > i[data-side="left"],
+.thread-frame > i[data-side="right"] {
+  width: 2px;
+  height: 100px;
+}
+
+/* The dot that runs a line: its middle is on the point the script puts it at. */
+i.thread-dot {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: currentColor;
+  box-shadow: 0 0 0 2px var(--surface-2);
+  pointer-events: none;
+}
+
+circle.thread-dot {
+  fill: currentColor;
+  stroke: var(--surface-2);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* A sheet in the air: its shadow is a box of its own under it, the size of the pane and with the pane's own
+   square corners, which the script moves with the sheet. A sheet floats while it travels, and only then.
+   The script lets the box of a sheet that leaves take the pointer, so nothing under what is still drawn of
+   it is pressed. */
+.thread-edge {
+  position: absolute;
+  inset: 0;
+  outline: 1px solid var(--line-2);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-pop);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* ───────────── a part the model is reading ───────────── */
+
+/* A ring around the part's card, in the model's gold, which the script shows whole on the part being read and
+   faint on the ones read before it. It stands beside the card, as the card's badges do. The script gives it
+   the card's own place and size, and it stands out of that by its line and a line's breadth of air on every
+   side: its margin takes it as far up and left as its padding and its border make it larger. */
+.part-ring {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -4px;
+  padding: 2px;
+  border: 2px solid var(--gold-text);
+  border-radius: var(--r-lg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ───────────── the lines already heard ───────────── */
+
+/* The lines of the stops already heard, in the file: a thin bar and numbers in the model's gold, with no wash.
+   The wash is the stop in play's alone. */
+.ln.went:not(.lit):not(.picked) .no {
+  border-left-color: var(--gold);
+  color: var(--gold-text);
+}
+
+/* ───────────── the seat ───────────── */
+
+/* The card of the part in focus, at the head of its files: the block the file on screen came out of, as the
+   map draws a part (map.css): the board's ground, a hairline, its name over how many files make it. It is a
+   button: a press goes up to the map, into that part. */
+.seat {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  width: calc(100% - 2 * var(--sp-2));
+  min-width: 0;
+  margin: var(--sp-2) var(--sp-2) 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-weight: var(--w-regular);
+  text-align: left;
+  cursor: pointer;
+}
+
+.seat:active {
+  background: var(--surface-3);
+}
+
+.seat-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seat-note {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* What stands over the seat (the person's own files) ends with room under it, as over any other heading. */
+.files-groups > .files + .seat {
+  margin-top: var(--sp-3);
+}
+
+/* It wears the mark the map gives its part, in the map's own order: the tint where the person stands, the
+   gold of the stop in play, the teal of what the person picked. */
+.seat[data-mark="place"],
+.seat[data-mark="place"]:active {
+  border-color: var(--accent);
+  background: linear-gradient(var(--accent-surface), var(--accent-surface)), var(--surface-2);
+}
+
+/* On the tint the line under the name takes the tint's own ink: the second ink does not hold 4.5:1 there. */
+.seat[data-mark="place"] .seat-note {
+  color: var(--accent-text);
+}
+
+.seat[data-mark="play"],
+.seat[data-mark="play"]:active {
+  border-color: var(--gold-text);
+  background: linear-gradient(var(--gold-surface), var(--gold-surface)), var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--gold-text);
+}
+
+.seat[data-mark="pick"],
+.seat[data-mark="pick"]:active {
+  border-color: var(--teal-text);
+  background: linear-gradient(var(--pick-surface), var(--pick-surface)), var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--teal-text);
+}
+
+/* The part's files hang under its card: set in from the other rows, with a stem down their left in the ink of
+   the card's mark. */
+.files.files-part {
+  margin-left: calc(var(--sp-2) + var(--sp-1));
+  padding: 0 var(--sp-2) 0 calc(var(--sp-2) - 2px);
+  border-left: 2px solid var(--line-2);
+}
+
+.files-part[data-mark="place"] {
+  border-left-color: var(--accent);
+}
+
+.files-part[data-mark="play"] {
+  border-left-color: var(--gold-text);
+}
+
+.files-part[data-mark="pick"] {
+  border-left-color: var(--teal-text);
+}
+
+@media (hover: hover) {
+  .seat:hover:not(:active):not([data-mark]) {
+    background: var(--surface-1);
+  }
+}
+
+/* Where the system draws its own colours the washes go: a marked seat keeps an outline in its highlight colour. */
+@media (forced-colors: active) {
+  .seat[data-mark] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

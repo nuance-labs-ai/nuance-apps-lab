@@ -1,0 +1,14 @@
+{
+  "name": "@nuance-app-library/say-box",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The typed-turn box every app provides: #say, #say-text, #say-send",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

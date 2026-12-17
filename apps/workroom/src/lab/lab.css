@@ -1,0 +1,604 @@
+/* The lab: a panel that floats on the right of the room. It hangs under the bar's Lab button and stops short
+   of the page's bottom-right corner, which is another tool's. Its ground is solid: it lies over the floor's
+   mirror image of live video, and a blur behind it would have to read that video back every frame. */
+
+.lab {
+  --lab-clear: 64px;           /* the height of the corner the lab keeps out of */
+  --lab-top: calc(var(--stage-head) / 2 + 18px + var(--sp-2));  /* just under a button centred in the bar */
+  --lab-pad: var(--sp-4);
+  --lab-thumb: 18px;
+
+  position: absolute;
+  inset-block: var(--lab-top) calc(var(--lab-clear) + var(--sp-2));
+  inset-inline-end: var(--sp-4);
+  z-index: 3;
+  container: lab / size;
+  inline-size: min(400px, 100% - 2 * var(--sp-4));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-lg);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-pop);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-icon {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- The parts' tabs ----------------------------------------------------------- */
+
+.lab-tabs {
+  flex: none;
+  display: flex;
+  margin: var(--sp-3) var(--lab-pad) 0;
+}
+
+.lab-tabs .lab-tab {
+  flex: 1 1 auto;
+  padding-inline: var(--sp-2);
+}
+
+/* --- The chart and the model's reason: in view over every part ------------------- */
+
+.lab-live {
+  flex: none;
+  padding: var(--sp-4) var(--lab-pad) var(--sp-3);
+  border-block-end: 1px solid var(--line-1);
+}
+
+/* The chart draws all its lanes when it is tall enough and the pose and the pull alone when it is not. A
+   short lab keeps the full chart for the Trace part, so the sliders and the timelines have room. */
+.lab-chart {
+  display: block;
+  inline-size: 100%;
+  block-size: 120px;
+  font-family: var(--font-ui);
+}
+
+.lab[data-part="trace"] .lab-chart {
+  block-size: clamp(236px, 36cqb, 420px);
+}
+
+@container lab (min-height: 920px) {
+  .lab-chart {
+    block-size: 236px;
+  }
+}
+
+/* Two lines are kept for the reason, so the parts below do not move as it changes. */
+.lab-why {
+  min-block-size: calc(2 * 1.35em);
+  margin-block-start: var(--sp-3);
+  font-size: var(--fs-lg);
+}
+
+/* --- A part: it scrolls by itself, under the chart ------------------------------- */
+
+.lab-part {
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--lab-pad) var(--sp-4);
+}
+
+.lab-part:focus-visible {
+  outline-offset: -2px;
+}
+
+.lab-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-block: var(--sp-4) var(--sp-1);
+}
+
+.lab-empty,
+.lab-hint,
+.lab-note {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.lab-empty {
+  margin-block-start: var(--sp-3);
+}
+
+.lab-hint {
+  margin-block: var(--sp-3);
+}
+
+/* The head of a part: what the thresholds now cost, and the way back. It stays put while the part scrolls. */
+.lab-tools {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-inline: calc(-1 * var(--lab-pad));
+  padding: var(--sp-3) var(--lab-pad);
+  border-block-end: 1px solid var(--line-1);
+  background: var(--surface-1);
+}
+
+.lab-tools-text {
+  min-inline-size: 0;
+}
+
+.lab-tally {
+  font-size: var(--fs-xl);
+}
+
+.lab-tally-pass {
+  font-weight: var(--w-medium);
+}
+
+.lab-tally[data-ok="false"] .lab-tally-pass {
+  color: var(--amber-text);
+}
+
+.lab .lab-defaults {
+  flex: none;
+  min-block-size: 28px;
+  padding-inline: var(--sp-3);
+  font-size: var(--fs-md);
+}
+
+/* --- Trace ------------------------------------------------------------------------ */
+
+.lab-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+}
+
+.lab-tile {
+  min-inline-size: 0;
+  padding: var(--sp-2);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.lab-tile-name {
+  display: block;
+}
+
+.lab-tile-value {
+  margin: 2px 0 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+}
+
+.lab-tile[data-state="depth"] .lab-tile-value,
+.lab-tile[data-state="full"] .lab-tile-value {
+  color: var(--accent-text);
+}
+
+.lab-tile[data-state="held"] .lab-tile-value {
+  color: var(--amber-text);
+}
+
+.lab-tile[data-state="idle"] .lab-tile-value {
+  color: var(--text-2);
+}
+
+/* What the chart's marks mean, in the chart's own colours. */
+.lab-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.lab-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lab-swatch {
+  inline-size: 14px;
+  block-size: 10px;
+  background: var(--surface-3);
+}
+
+.lab-swatch[data-kind="depth"] {
+  background: var(--accent-strong);
+}
+
+.lab-swatch[data-kind="held"] {
+  background: repeating-linear-gradient(135deg, var(--amber) 0 1.5px, transparent 1.5px 4.5px) var(--surface-3);
+}
+
+.lab-swatch[data-kind="flip"],
+.lab-swatch[data-kind="step"] {
+  inline-size: 2px;
+  margin-inline: 3px;
+  background: var(--text-2);
+}
+
+.lab-swatch[data-kind="step"] {
+  background: var(--gold);
+}
+
+.lab-heard-kind {
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--text-1);
+  font-weight: var(--w-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lab-heard-words {
+  min-block-size: calc(2 * 1.35em);
+}
+
+.lab-heard-words[data-empty="true"] {
+  color: var(--text-2);
+}
+
+.lab-flips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-flip {
+  display: grid;
+  grid-template-columns: 52px 44px minmax(0, 1fr);
+  column-gap: var(--sp-2);
+  align-items: baseline;
+  padding-block: var(--sp-2);
+  border-block-start: 1px solid var(--line-1);
+}
+
+.lab-flip:first-child {
+  border-block-start: 0;
+}
+
+.lab-flip-time {
+  color: var(--text-2);
+  text-align: end;
+}
+
+.lab-flip-to {
+  font-weight: var(--w-medium);
+}
+
+.lab-flip[data-to="depth"] .lab-flip-to {
+  color: var(--accent-text);
+}
+
+.lab-flip-why {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+/* --- A knob: label and value, the slider, what raising it does ------------------------ */
+
+.lab-knob {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 20px;
+  column-gap: var(--sp-2);
+  align-items: start;
+  padding-block: var(--sp-3);
+  border-block-start: 1px solid var(--line-1);
+}
+
+.lab-heading + .lab-knob {
+  border-block-start: 0;
+  padding-block-start: var(--sp-2);
+}
+
+/* The mark on a knob that differs from its default: a dot in the margin, and the slider in the tint. */
+.lab-knob[data-changed="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--sp-3) + 0.675em - 3px);
+  inset-inline-start: -11px;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+.lab-heading + .lab-knob[data-changed="true"]::before {
+  inset-block-start: calc(var(--sp-2) + 0.675em - 3px);
+}
+
+.lab-knob-label {
+  grid-column: 1;
+}
+
+/* The figures end on one line down the column and the units start on the next, whatever the unit is. */
+.lab-knob-value {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: minmax(40px, auto) 20px;
+  column-gap: 3px;
+  font-weight: var(--w-medium);
+}
+
+.lab-knob-figure {
+  text-align: end;
+}
+
+.lab-knob-unit {
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+}
+
+.lab-knob[data-changed="true"] .lab-knob-figure {
+  color: var(--accent-text);
+}
+
+.lab-knob-reset {
+  grid-column: 3;
+  display: grid;
+  place-items: center;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: -1px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.lab-knob-reset:hover {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+/* The place is kept when there is nothing to put back, so the values do not move. */
+.lab-knob-reset:disabled {
+  visibility: hidden;
+}
+
+.lab-knob-track {
+  grid-column: 1 / -1;
+  position: relative;
+  margin-block-start: var(--sp-1);
+}
+
+/* Where the default is, under the track of a slider that has left it. */
+.lab-knob[data-changed="true"] .lab-knob-track::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-start: calc(var(--lab-thumb) / 2 + var(--lab-default) * (100% - var(--lab-thumb)) - 0.5px);
+  inline-size: 1px;
+  block-size: 4px;
+  background: var(--text-3);
+  pointer-events: none;
+}
+
+.lab-knob-range {
+  --lab-ink: var(--text-3);
+  --lab-knob: var(--text-2);
+
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: 24px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lab-knob[data-changed="true"] .lab-knob-range {
+  --lab-ink: var(--accent);
+  --lab-knob: var(--accent);
+}
+
+.lab-knob-range::-webkit-slider-runnable-track {
+  block-size: 4px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(
+    to right,
+    var(--lab-ink) 0,
+    var(--lab-ink) calc(var(--lab-thumb) / 2 + var(--lab-fill, 0) * (100% - var(--lab-thumb))),
+    var(--surface-3) 0
+  );
+}
+
+.lab-knob-range::-moz-range-track {
+  block-size: 4px;
+  border-radius: var(--r-pill);
+  background: var(--surface-3);
+}
+
+.lab-knob-range::-moz-range-progress {
+  block-size: 4px;
+  border-radius: var(--r-pill);
+  background: var(--lab-ink);
+}
+
+/* The thumb's ink may be translucent, so it is laid on the panel's own ground: the track does not show
+   through it. The ring in that ground's colour parts it from the track. */
+.lab-knob-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: var(--lab-thumb);
+  block-size: var(--lab-thumb);
+  margin-block-start: calc((4px - var(--lab-thumb)) / 2);
+  border: 2px solid var(--surface-1);
+  border-radius: var(--r-pill);
+  background: linear-gradient(var(--lab-knob), var(--lab-knob)) var(--surface-1);
+}
+
+.lab-knob-range::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--lab-thumb);
+  block-size: var(--lab-thumb);
+  border: 2px solid var(--surface-1);
+  border-radius: var(--r-pill);
+  background: linear-gradient(var(--lab-knob), var(--lab-knob)) var(--surface-1);
+}
+
+.lab-knob-range:hover {
+  --lab-knob: var(--text-1);
+}
+
+.lab-knob[data-changed="true"] .lab-knob-range:hover {
+  --lab-knob: var(--accent-strong);
+}
+
+.lab-knob-hint {
+  grid-column: 1 / -1;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+/* --- Timelines --------------------------------------------------------------------- */
+
+.lab-set-count {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lab-timelines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  column-gap: var(--sp-2);
+  align-items: start;
+  padding-block: var(--sp-3);
+  border-block-start: 1px solid var(--line-1);
+}
+
+.lab-timeline:first-child {
+  border-block-start: 0;
+  padding-block-start: var(--sp-2);
+}
+
+.lab-mark {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  block-size: 1.35em;
+  place-items: center;
+  color: var(--text-3);
+}
+
+.lab-timeline[data-grade="pass"] .lab-mark {
+  color: var(--green-text);
+}
+
+.lab-timeline[data-grade="miss"] .lab-mark {
+  color: var(--amber-text);
+}
+
+/* The title opens the timeline's reason: what it tests. Its arrow follows the last word. */
+.lab-timeline-title {
+  grid-column: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lab-timeline-last {
+  white-space: nowrap;
+}
+
+.lab-timeline-title .lab-icon {
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-start: var(--sp-1);
+  vertical-align: -1px;
+  color: var(--text-3);
+}
+
+.lab-timeline-title[aria-expanded="true"] .lab-icon {
+  transform: rotate(90deg);
+}
+
+.lab-timeline[data-playing="true"] .lab-timeline-title {
+  color: var(--accent-text);
+}
+
+.lab-timeline-facts {
+  grid-column: 2;
+  margin-block-start: 2px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.lab-timeline[data-grade="miss"] .lab-timeline-facts {
+  color: var(--amber-text);
+}
+
+.lab .lab-play {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  min-block-size: 28px;
+  min-inline-size: 56px;
+  padding-inline: var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+.lab-timeline-why {
+  grid-column: 2 / -1;
+  margin-block-start: var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+/* How far the timeline that is playing has got, along the row's foot. */
+.lab-progress {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  block-size: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--lab-progress, 0));
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lab-knob-reset,
+  .lab-timeline-title .lab-icon {
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+}

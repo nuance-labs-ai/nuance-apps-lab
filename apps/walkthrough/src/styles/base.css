@@ -1,0 +1,218 @@
+/*
+ * The ground every other stylesheet stands on: element defaults, the type
+ * roles, focus, and the page's one animation. Cupertino 7 in short: flat
+ * grounds, thin type, one blue tint, hairlines instead of chrome. Every value
+ * here is a token (tokens.css).
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  /* A phone turned on its side must not blow the type up. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* No double-tap zoom anywhere on the page: a second tap on a line's number, on her picture or beside a
+     control is a tap, and the page stays the size it is laid out at. A pinch still zooms. */
+  touch-action: manipulation;
+  /* No grey flash under a tap, which a browser draws on whatever hears a press: the code and the notebook
+     do, and are no buttons. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xl);
+  font-weight: var(--w-light);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--w-light);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+/* The tint as text is its text grade: --accent itself is 4.02:1 on a card. */
+a {
+  border-radius: var(--r-sm);
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+}
+
+a:active {
+  background: var(--accent-surface);
+}
+
+b,
+strong {
+  font-weight: var(--w-medium);
+}
+
+/* Code is in the code face wherever it is written, at the size of what is around it. */
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-size: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* No double-tap zoom: a second tap must not land on the next control. The grey tap flash is switched off because
+   every pressable has its own :active look (app.js registers the touch listener iOS needs for it). */
+button,
+a,
+input,
+select,
+textarea,
+summary,
+[role="tab"],
+[role="radio"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-weight: var(--w-medium);
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ───────────── focus ───────────── */
+
+/* One ring, in the tint, for everything. A strip or a group that clips its children draws it inside (offset -2px,
+   set where the strip is); a field swaps it for the field treatment (controls.css). Nothing suppresses it. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ───────────── type roles ───────────── */
+
+/* Thin type is for the first ink. Text in the second ink, or in a caution's, is regular at every size: on a
+   screen with one pixel to the point a thin stroke in a grey or an amber does not reach its colour. */
+
+/* The page's one headline: what it promises, under her picture. It is a size larger where her column has the
+   room (the wide layout, in a window that is not short). */
+.promise {
+  font-size: 20px;
+  font-weight: var(--w-light);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* A caps label over a group or a control. 12px is kept for these and for paths; other text is 13px and up. */
+.label {
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* A note or a hint. Its grey reaches 4.5:1 on a bar, a panel or a card only, never on the page ground. */
+.fine {
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+/* Code, paths and file names. Sentences and counters are set in the interface face. */
+.mono {
+  font-family: var(--font-mono);
+  font-weight: var(--w-regular);
+}
+
+/* A number that counts: its digits keep their places. */
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Said, not shown: text for assistive technology only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────────── motion ───────────── */
+
+/* The one animation: a mark that says something is going on. It is applied only where the person has not asked
+   for less motion (each use sits inside prefers-reduced-motion: no-preference), so the steady mark is the base
+   style and a signal is never absent. Chrome moves in var(--dur) var(--ease); state signals do not move at all. */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (min-width: 860.1px) and (min-height: 720.1px) {
+  .promise {
+    font-size: 28px;
+  }
+}

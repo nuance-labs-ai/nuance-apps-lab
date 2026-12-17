@@ -1,0 +1,953 @@
+/*
+ * The page's shells: where the call, the notebook, the board and the composer
+ * sit, wide and narrow, and the bar over them. One page, three arrangements,
+ * and only this sheet places the page's four sections (and, where her column
+ * is taken apart, its children too). The look of each part is its own
+ * sheet's.
+ *
+ *   One column (the base): a fixed shell of three rows that never scrolls:
+ *   her strip, one pane (the board or the notebook), and the bottom bar with
+ *   the composer over the call's action. It is every screen 860px wide and
+ *   under that is taller than wide.
+ *
+ *   Sideways (wider than tall, and 500px tall or less or 860px wide or less):
+ *   the board with the composer under it, and a narrow rail on the right.
+ *
+ *   Wide (wider than 860px and taller than 500px): the board on the left with
+ *   the composer as a bar under it; on the right her column, a panel, with the
+ *   notebook filling what is left under it.
+ *
+ * One column is written without a media query and the other two override it,
+ * so a browser that cannot read this sheet's width queries still gets a page
+ * that works: the build writes them in the range form, which Safari reads
+ * from 16.4 only. The queries, for the other sheets to repeat exactly:
+ *
+ *   wide      (min-width: 860.1px) and (min-height: 500.1px)
+ *   sideways  (orientation: landscape) and (min-width: 560.1px) and (max-height: 500px),
+ *             (orientation: landscape) and (min-width: 560.1px) and (max-width: 860px)
+ *
+ * The two sides of a breakpoint stand a tenth of a pixel apart, and no closer:
+ * browsers compare a query's length to within 1/64px, so a lower bound a
+ * hundredth of a pixel past 860 holds at 860px wide, where `max-width: 860px`
+ * holds too, and two arrangements would be laid over each other there.
+ *
+ * Nothing here scrolls the page itself, except in a window too small for any
+ * shell, where the one-column page is let go and scrolls.
+ *
+ * This sheet owns three things, which the sheets after it leave alone: the
+ * grid placement, margins and padding of the page's parts, and `display` on
+ * the two columns, the call's section, her frame and the action, which each
+ * arrangement makes a box or takes apart.
+ *
+ * Two things that belong to the page and to none of its parts are drawn here
+ * as well: the links that skip ahead, and the mark on the way to a pane that
+ * is out of sight.
+ */
+
+:root {
+  /* The page asks for the whole screen, so every edge keeps clear of a notch or a home bar. */
+  --inset-t: env(safe-area-inset-top, 0px);
+  --inset-b: env(safe-area-inset-bottom, 0px);
+  --gutter-l: max(var(--sp-4), env(safe-area-inset-left, 0px));
+  --gutter-r: max(var(--sp-4), env(safe-area-inset-right, 0px));
+  /* Her picture on one column: a third of the width, never under 112px, and never so tall that it crowds a
+     short screen. */
+  --her: clamp(112px, calc(33.333 * var(--vw)), max(112px, calc(20 * var(--vh))));
+  /* The room over her strip, and the height of the pane: the rest of the screen. */
+  --strip-top: var(--sp-2);
+  --pane: minmax(0, 1fr);
+  /* Her column on a wide screen: 320 to 376px for her things, inside 16px of padding on each side. */
+  --rail: clamp(352px, calc(28 * var(--vw)), 408px);
+  /* The widest the content gets is 1848px, which is the widest a page drawn larger is laid out (the page's
+     scale, at the end of this sheet): past that the grounds still reach the window's edges and what is on them
+     stays in the middle. A live call lifts the limit (below). */
+  --edge: max(0px, calc((100 * var(--vw) - 1848px) / 2));
+  /* How many times its own size the page is drawn: 1 on a window the design fits, and more, by tenths up to
+     4.5, on a larger one (the page's scale, at the end of this sheet). */
+  --page-scale: 1;
+  /* A hundredth of the window's width and of its height, in the page's own px: under the page's scale a
+     viewport unit is as many times larger as the page is drawn, so every one of them is divided by it here
+     and nowhere else. */
+  --vw: calc(1vw / var(--page-scale));
+  --vh: calc(1dvh / var(--page-scale));
+}
+
+/* In a call the board is read from across a room, and has all the window gives it: the content reaches the
+   window's edges, so the board is the window's width less her column and the gutters. */
+body[data-call="live"] {
+  --edge: 0px;
+}
+
+/* With no bar above it, her strip is the page's top edge and keeps clear of a notch. */
+body[data-call="joining"],
+body[data-call="live"] {
+  --strip-top: max(var(--sp-2), var(--inset-t));
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: calc(100 * var(--vh));
+  overflow: hidden;
+  overscroll-behavior: none;
+  zoom: var(--page-scale);
+}
+
+/* ───────────── the bar ───────────── */
+
+.bar {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: calc(48px + var(--inset-t));
+  padding: calc(var(--sp-2) + var(--inset-t)) calc(var(--gutter-r) + var(--edge)) var(--sp-2) calc(var(--gutter-l) + var(--edge));
+  border-bottom: 1px solid var(--line-2);
+  background: var(--surface-1);
+}
+
+/* In a call the bar gives its row to the board: the title is kept for assistive technology and not drawn. */
+body[data-call="joining"] .bar,
+body[data-call="live"] .bar {
+  position: absolute;
+  clip: rect(0 0 0 0);
+}
+
+.mark {
+  font-size: var(--fs-xl);
+  font-weight: var(--w-medium);
+  letter-spacing: 0;
+}
+
+/* ───────────── the page: one column ───────────── */
+
+/* The shell. Columns: a gutter, her picture, her words (with the clock at their right end), a gutter. Rows: her
+   strip (the line that names the model, her captions, the state line, the picker, then a row that takes
+   whatever height her picture has left over), the notices, the pane, the composer, the action. The rows of her
+   strip are min-content with a fixed ceiling, so that none of them is stretched to share her picture's height
+   (an auto row would be); the row after them has no ceiling, and takes all of it. */
+.page {
+  grid-row: 2;
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    [edge-start] var(--gutter-l)
+    [her-start] var(--her)
+    [her-end words-start] minmax(0, 1fr)
+    [clock-start] auto
+    [clock-end words-end] var(--gutter-r)
+    [edge-end];
+  grid-template-rows:
+    [strip-start] var(--strip-top)
+    [credit] minmax(min-content, 0px)
+    [captions] minmax(min-content, 0px)
+    [words] minmax(min-content, 0px)
+    [picker] minmax(min-content, 0px)
+    [fill] minmax(min-content, auto)
+    [strip-pad] var(--sp-2)
+    [notices] auto
+    [pane] var(--pane)
+    [composer] auto
+    [action] auto
+    [page-end];
+  min-height: 0;
+}
+
+.side,
+.notebook-pane,
+.board,
+.composer {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The two columns of a wide screen are boxes only there: here the page places what is in them. */
+.col {
+  display: contents;
+}
+
+/* The grounds of the two bars: her strip at the top, and the composer with the action at the bottom. They are
+   drawn first, under what stands on them. */
+.page::before,
+.page::after {
+  content: "";
+  grid-column: edge-start / edge-end;
+  order: -1;
+  background: var(--surface-1);
+}
+
+.page::before {
+  grid-row: strip-start / pane;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.page::after {
+  grid-row: composer / page-end;
+  border-top: 1px solid var(--line-2);
+}
+
+/* Her column and her picture's frame are taken apart, and the page places their parts. */
+.side,
+.stage {
+  display: contents;
+}
+
+.picture {
+  grid-column: her-start / her-end;
+  grid-row: credit / strip-pad;
+  align-self: start;
+  width: min(var(--her), calc(var(--her) * var(--aspect, 1.1)));
+}
+
+.nameplate {
+  grid-column: words-start / clock-start;
+  grid-row: credit;
+  margin-left: var(--sp-3);
+}
+
+.clock {
+  grid-column: clock-start / clock-end;
+  grid-row: credit;
+  align-self: start;
+  margin-left: var(--sp-2);
+}
+
+.captions,
+.words,
+.picker {
+  grid-column: words-start / words-end;
+  margin-left: var(--sp-3);
+}
+
+.captions {
+  grid-row: captions;
+}
+
+.words {
+  grid-row: words;
+}
+
+.picker {
+  grid-row: picker;
+}
+
+/* The call's notices take the full width under her strip, not the narrow column beside her picture. */
+.notices {
+  grid-column: her-start / words-end;
+  grid-row: notices;
+}
+
+.notices:not(:empty) {
+  padding-bottom: var(--sp-2);
+}
+
+/* One pane at a time. The other keeps its place and its scroll, unseen, so it comes back as it was left. */
+.board,
+.notebook-pane {
+  grid-column: edge-start / edge-end;
+  grid-row: pane;
+}
+
+body[data-view="board"] .notebook-pane,
+body[data-view="notebook"] .board {
+  visibility: hidden;
+}
+
+/* The button that leads to the pane out of sight wears a dot while something new is there. The dot stands at
+   the button's upper corner, over its own padding, so the label does not move when it comes and goes. */
+[data-show] {
+  position: relative;
+}
+
+.pane-news {
+  position: absolute;
+  top: var(--sp-2);
+  right: 0;
+  display: flex;
+}
+
+/* ───────────── the links that skip ahead ───────────── */
+
+/* A link for the keyboard, out of sight until the keyboard is on it: then it stands over the page's top corner
+   as a plate. */
+.skip:focus {
+  position: fixed;
+  top: max(var(--sp-2), var(--inset-t));
+  left: var(--gutter-l);
+  z-index: 2;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  overflow: visible;
+  clip: auto;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-medium);
+  text-decoration: none;
+}
+
+/* In a call on one column there is no bar, and the page's top corner is her picture, which nothing is ever drawn
+   over: there the link stands directly under her picture, which is never taller than it is wide. The other two
+   arrangements keep the bar or the board in that corner, and put the link back (below). */
+body[data-call="joining"] .skip:focus,
+body[data-call="live"] .skip:focus {
+  top: calc(var(--strip-top) + var(--her) + var(--sp-2));
+}
+
+/* Where one pane shows at a time, the notebook's link to the board has nowhere to lead: the board is the pane
+   that is hidden. */
+@media (max-width: 860px), (max-height: 500px) {
+  .notebook-pane .skip {
+    display: none;
+  }
+}
+
+.composer {
+  grid-column: edge-start / edge-end;
+  grid-row: composer;
+  padding: var(--sp-2) var(--gutter-r) 0 var(--gutter-l);
+}
+
+.action {
+  grid-column: edge-start / edge-end;
+  grid-row: action;
+  display: flex;
+  padding: var(--sp-2) var(--gutter-r) calc(var(--sp-2) + var(--inset-b)) var(--gutter-l);
+}
+
+/* ───────────── one column on a tablet held upright ───────────── */
+
+/* The board stands as a card, and with the board up the newest lines of the notebook show in a third column
+   of her strip. The notebook's own size is kept out of the strip's, so the strip stays as tall as her picture.
+   Her picture may be 24 hundredths of the height here, where a phone's stops at 20: the whole screen of an
+   11-inch tablet gives her the third of its width. */
+@media (min-width: 600px) and (max-width: 860px) and (orientation: portrait) {
+  :root {
+    --her: clamp(112px, calc(33.333 * var(--vw)), max(112px, calc(24 * var(--vh))));
+  }
+
+  .board,
+  .notebook-pane {
+    margin: var(--sp-2) var(--gutter-r) var(--sp-2) var(--gutter-l);
+  }
+}
+
+@media (min-width: 720px) and (max-width: 860px) and (orientation: portrait) {
+  body[data-view="board"] .page {
+    grid-template-columns:
+      [edge-start] var(--gutter-l)
+      [her-start] var(--her)
+      [her-end words-start] minmax(0, 1fr)
+      [clock-start] auto
+      [clock-end words-end] var(--sp-4)
+      [mini-start] minmax(0, 1fr)
+      [mini-end] var(--gutter-r)
+      [edge-end];
+  }
+
+  body[data-view="board"] .notebook-pane {
+    grid-column: mini-start / mini-end;
+    grid-row: credit / strip-pad;
+    margin: 0;
+    contain: size;
+    visibility: visible;
+  }
+
+  body[data-view="board"] .notices {
+    grid-column: her-start / mini-end;
+  }
+}
+
+/* ───────────── a window too small for a shell ───────────── */
+
+/* A phone-sized window on its side, or 400% zoom: the one-column page stops being a fixed shell and scrolls,
+   with a board tall enough to read code in. */
+@media (max-width: 560px) and (orientation: landscape), (max-width: 860px) and (max-height: 400px) and (orientation: portrait) {
+  :root {
+    --pane: auto;
+  }
+
+  html,
+  body {
+    height: auto;
+  }
+
+  body {
+    min-height: calc(100 * var(--vh));
+    overflow: visible;
+  }
+
+  .board,
+  .notebook-pane {
+    height: max(calc(76 * var(--vh)), 420px);
+  }
+}
+
+/* ───────────── sideways ───────────── */
+
+@media (orientation: landscape) and (min-width: 560.1px) and (max-height: 500px), (orientation: landscape) and (min-width: 560.1px) and (max-width: 860px) {
+  :root {
+    --rail: clamp(200px, calc(26 * var(--vw)), 220px);
+    --her: clamp(96px, calc(30 * var(--vh)), 112px);
+    --gutter-l: max(var(--sp-3), env(safe-area-inset-left, 0px));
+    --gutter-r: max(var(--sp-3), env(safe-area-inset-right, 0px));
+  }
+
+  /* No bar in any state: the height is the board's. */
+  .bar {
+    position: absolute;
+    clip: rect(0 0 0 0);
+  }
+
+  /* The page's top corner is the board's here, in a call too: her picture is in the rail. */
+  body[data-call] .skip:focus {
+    top: max(var(--sp-2), var(--inset-t));
+  }
+
+  .page {
+    grid-template-columns: minmax(0, 1fr) calc(var(--rail) + var(--gutter-r));
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .page::before,
+  .page::after {
+    content: none;
+  }
+
+  .board,
+  .notebook-pane {
+    grid-column: 1;
+    grid-row: 1;
+    margin: max(var(--sp-2), var(--inset-t)) var(--sp-2) var(--sp-2) var(--gutter-l);
+  }
+
+  .composer {
+    grid-column: 1;
+    grid-row: 2;
+    padding: var(--sp-2) var(--sp-2) calc(var(--sp-2) + var(--inset-b)) var(--gutter-l);
+    border-top: 1px solid var(--line-2);
+    background: var(--surface-1);
+  }
+
+  /* The rail: the line that names the model with the clock, her picture, her words, and the action at its foot.
+     If the window is too short for all of it the rail scrolls, as the last resort. */
+  .side {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows:
+      [credit] min-content [picture] min-content [captions] min-content [words] min-content [picker] min-content
+      [notices] min-content [fill] minmax(0, 1fr) [action] min-content;
+    column-gap: var(--sp-2);
+    overflow-y: auto;
+    padding: max(var(--sp-2), var(--inset-t)) var(--gutter-r) 0 var(--sp-3);
+    border-left: 1px solid var(--line-2);
+    background: var(--surface-1);
+  }
+
+  .nameplate {
+    grid-column: 1;
+    margin-left: 0;
+  }
+
+  .clock {
+    grid-column: 2;
+    margin-left: 0;
+  }
+
+  .picture,
+  .captions,
+  .words,
+  .picker,
+  .notices,
+  .action {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+
+  .picture {
+    grid-row: picture;
+    margin-top: var(--sp-1);
+  }
+
+  .action {
+    grid-row: action;
+    padding: var(--sp-2) 0 calc(var(--sp-2) + var(--inset-b));
+  }
+}
+
+/* ───────────── wide ───────────── */
+
+@media (min-width: 860.1px) and (min-height: 500.1px) {
+  /* The bar stays in every state, but for a call in a short window (below). */
+  body[data-call] .bar {
+    position: static;
+    clip: auto;
+  }
+
+  /* So the page's top corner is the bar's in a call too, or the board's where the bar has gone, and the link
+     that skips ahead stands on it. */
+  body[data-call] .skip:focus {
+    top: max(var(--sp-2), var(--inset-t));
+  }
+
+  /* Two columns, each a box of its own, so neither's rows are tied to the other's: the board over the composer,
+     and her column, a panel, over the notebook. */
+  .page {
+    grid-template-columns: minmax(0, 1fr) calc(var(--rail) + var(--edge));
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .page::before,
+  .page::after {
+    content: none;
+  }
+
+  .col {
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .col-board {
+    grid-column: 1;
+  }
+
+  .col-her {
+    grid-column: 2;
+    border-left: 1px solid var(--line-2);
+    background: var(--surface-1);
+  }
+
+  .board {
+    flex: 1;
+    margin: var(--sp-4) var(--sp-4) var(--sp-3) calc(var(--gutter-l) + var(--edge));
+  }
+
+  .composer {
+    flex: none;
+    padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + var(--inset-b)) calc(var(--gutter-l) + var(--edge));
+    border-top: 1px solid var(--line-2);
+    background: var(--surface-1);
+  }
+
+  /* Her column, top to bottom: her picture with the line that names the model, the lines under her, the call's
+     notices, her captions, the picker, then the one action. It is as tall as what is in it, and the notebook
+     has the rest. Its rows are named, and each is as tall as its part (min-content: an auto row would be
+     squeezed where a part clips itself); a row with nothing in it takes no room. The action's own row has four
+     columns, so the clock can sit in it between Camera and End. If a window is too short for all of it the
+     column scrolls, as the last resort: nothing in it is ever cut. */
+  .side {
+    flex: 0 1 auto;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-rows:
+      [stage] min-content [words] min-content [notices] min-content [captions] min-content [picker] min-content
+      [action] min-content [note] min-content;
+    column-gap: var(--sp-2);
+    align-content: start;
+    overflow-y: auto;
+    padding: var(--sp-4) calc(var(--gutter-r) + var(--edge)) 0 var(--sp-4);
+  }
+
+  /* Out of a call, what the page has to say about starting one (why the last try failed, that the page did not
+     finish loading) stands directly above the button it is about, under the picker. */
+  body[data-call="idle"] .side,
+  body[data-call="ended"] .side {
+    grid-template-rows:
+      [stage] min-content [words] min-content [captions] min-content [picker] min-content [notices] min-content
+      [action] min-content [note] min-content;
+  }
+
+  .stage,
+  .words,
+  .notices,
+  .captions,
+  .picker,
+  .note,
+  #start {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+
+  /* The frame is whole again: a card as wide as the column, until the picture would pass two fifths of the
+     window's height. */
+  .stage {
+    grid-row: stage;
+    display: block;
+    justify-self: center;
+    width: min(100%, calc(40 * var(--vh) * var(--aspect, 1.1)));
+  }
+
+  .picture {
+    width: auto;
+  }
+
+  .nameplate {
+    margin-left: 0;
+  }
+
+  .notices {
+    grid-row: notices;
+  }
+
+  .notices:not(:empty) {
+    padding-bottom: 0;
+  }
+
+  .action {
+    display: contents;
+  }
+
+  #start,
+  #mic,
+  #camera,
+  #end,
+  .clock {
+    grid-row: action;
+  }
+
+  #mic {
+    grid-column: 1;
+  }
+
+  #camera {
+    grid-column: 2;
+  }
+
+  .clock {
+    grid-column: 3;
+    justify-self: end;
+    align-self: center;
+    margin-left: 0;
+  }
+
+  #end {
+    grid-column: 4;
+  }
+
+  /* While the call is joining, End is Cancel and has the row to itself. */
+  body[data-call="joining"] #end {
+    grid-column: 1 / -1;
+  }
+
+  .note {
+    grid-row: note;
+  }
+
+  /* The notebook takes what her column leaves, down to the window's foot. Both panes show at once. */
+  .notebook-pane {
+    flex: 1 1 0;
+    padding: var(--sp-3) calc(var(--gutter-r) + var(--edge)) calc(var(--sp-4) + var(--inset-b)) var(--sp-4);
+  }
+
+  body[data-view] .board,
+  body[data-view] .notebook-pane {
+    visibility: visible;
+  }
+
+  .to-notebook {
+    display: none;
+  }
+}
+
+/* From 780px of height her picture may reach 44% of it, so the frame is as wide as the column at every width
+   of it (376px at most), and its edges meet the picker's and the button's. */
+@media (min-width: 860.1px) and (min-height: 780.1px) {
+  .stage {
+    width: min(100%, calc(44 * var(--vh) * var(--aspect, 1.1)));
+  }
+}
+
+/* A wide window that is short: her picture gives way first, then the note under Start. */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (max-height: 720px) {
+  .stage {
+    width: min(100%, calc(30 * var(--vh) * var(--aspect, 1.1)));
+  }
+}
+
+/* Once a call is over her picture steps back on a laptop, so the notebook, which holds what the call left,
+   has the room: at 1180x760 it gains about 60px. */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (max-height: 800px) {
+  body[data-call="ended"] .stage {
+    width: min(100%, calc(30 * var(--vh) * var(--aspect, 1.1)));
+  }
+}
+
+/* In a call on a wide window 800px tall or less the bar gives its row to the board, as it does on one column:
+   the title is kept for assistive technology and not drawn. The board and her column are then the page's top
+   edge, and keep clear of a notch as the bar did. */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (max-height: 800px) {
+  body[data-call="joining"] .bar,
+  body[data-call="live"] .bar {
+    position: absolute;
+    clip: rect(0 0 0 0);
+  }
+
+  body[data-call="joining"] .board,
+  body[data-call="live"] .board {
+    margin-top: max(var(--sp-4), var(--inset-t));
+  }
+
+  body[data-call="joining"] .side,
+  body[data-call="live"] .side {
+    padding-top: max(var(--sp-4), var(--inset-t));
+  }
+}
+
+/* In the few pixels of height just above the short arrangement, her column out of a call is a little taller
+   than the window where a finger's controls are drawn: her picture gives up 8px there, in every state, so the
+   note under the button is whole and the column has nothing to scroll. */
+@media (min-width: 860.1px) and (min-height: 720.1px) and (max-height: 728px) {
+  .stage {
+    width: min(100%, calc((40 * var(--vh) - var(--sp-2)) * var(--aspect, 1.1)));
+  }
+}
+
+/* A start that failed, in a window just taller than the short arrangement: the reason stands over the button,
+   and her picture steps back as it does once a call is over, so the note under the button stays whole. */
+@media (min-width: 860.1px) and (min-height: 720.1px) and (max-height: 752px) {
+  body[data-call="idle"] .side:has(.notices .banner) .stage {
+    width: min(100%, calc(30 * var(--vh) * var(--aspect, 1.1)));
+  }
+}
+
+@media (min-width: 860.1px) and (min-height: 500.1px) and (max-height: 600px) {
+  .note {
+    display: none;
+  }
+}
+
+/* ───────────── the page's scale ───────────── */
+
+/* A window larger than the design's largest shows the whole page larger: the page is laid out as it is for a
+   window 1680 to 1848px wide and 860px tall or more, and drawn so many times that size. The scale is the lesser
+   of the window's width over 1680 and its height over 860, in tenths, from 1.1 to 4.5: each step holds from the
+   window that is 168px wider and 86px taller than the step before. 860 and not the height of a whole screen, so
+   that a browser's window, with its bars, keeps the step its screen has. They are media queries and no script,
+   so the scale and the layout change in one step, and paper, which is narrower than any of them, is printed at
+   1. Only a root that wears `data-scales` takes a scale (index.html says which browsers). */
+@media (min-width: 1848px) and (min-height: 946px) {
+  :root[data-scales] {
+    --page-scale: 1.1;
+  }
+}
+
+@media (min-width: 2016px) and (min-height: 1032px) {
+  :root[data-scales] {
+    --page-scale: 1.2;
+  }
+}
+
+@media (min-width: 2184px) and (min-height: 1118px) {
+  :root[data-scales] {
+    --page-scale: 1.3;
+  }
+}
+
+@media (min-width: 2352px) and (min-height: 1204px) {
+  :root[data-scales] {
+    --page-scale: 1.4;
+  }
+}
+
+@media (min-width: 2520px) and (min-height: 1290px) {
+  :root[data-scales] {
+    --page-scale: 1.5;
+  }
+}
+
+@media (min-width: 2688px) and (min-height: 1376px) {
+  :root[data-scales] {
+    --page-scale: 1.6;
+  }
+}
+
+@media (min-width: 2856px) and (min-height: 1462px) {
+  :root[data-scales] {
+    --page-scale: 1.7;
+  }
+}
+
+@media (min-width: 3024px) and (min-height: 1548px) {
+  :root[data-scales] {
+    --page-scale: 1.8;
+  }
+}
+
+@media (min-width: 3192px) and (min-height: 1634px) {
+  :root[data-scales] {
+    --page-scale: 1.9;
+  }
+}
+
+@media (min-width: 3360px) and (min-height: 1720px) {
+  :root[data-scales] {
+    --page-scale: 2;
+  }
+}
+
+@media (min-width: 3528px) and (min-height: 1806px) {
+  :root[data-scales] {
+    --page-scale: 2.1;
+  }
+}
+
+@media (min-width: 3696px) and (min-height: 1892px) {
+  :root[data-scales] {
+    --page-scale: 2.2;
+  }
+}
+
+@media (min-width: 3864px) and (min-height: 1978px) {
+  :root[data-scales] {
+    --page-scale: 2.3;
+  }
+}
+
+@media (min-width: 4032px) and (min-height: 2064px) {
+  :root[data-scales] {
+    --page-scale: 2.4;
+  }
+}
+
+@media (min-width: 4200px) and (min-height: 2150px) {
+  :root[data-scales] {
+    --page-scale: 2.5;
+  }
+}
+
+@media (min-width: 4368px) and (min-height: 2236px) {
+  :root[data-scales] {
+    --page-scale: 2.6;
+  }
+}
+
+@media (min-width: 4536px) and (min-height: 2322px) {
+  :root[data-scales] {
+    --page-scale: 2.7;
+  }
+}
+
+@media (min-width: 4704px) and (min-height: 2408px) {
+  :root[data-scales] {
+    --page-scale: 2.8;
+  }
+}
+
+@media (min-width: 4872px) and (min-height: 2494px) {
+  :root[data-scales] {
+    --page-scale: 2.9;
+  }
+}
+
+@media (min-width: 5040px) and (min-height: 2580px) {
+  :root[data-scales] {
+    --page-scale: 3;
+  }
+}
+
+@media (min-width: 5208px) and (min-height: 2666px) {
+  :root[data-scales] {
+    --page-scale: 3.1;
+  }
+}
+
+@media (min-width: 5376px) and (min-height: 2752px) {
+  :root[data-scales] {
+    --page-scale: 3.2;
+  }
+}
+
+@media (min-width: 5544px) and (min-height: 2838px) {
+  :root[data-scales] {
+    --page-scale: 3.3;
+  }
+}
+
+@media (min-width: 5712px) and (min-height: 2924px) {
+  :root[data-scales] {
+    --page-scale: 3.4;
+  }
+}
+
+@media (min-width: 5880px) and (min-height: 3010px) {
+  :root[data-scales] {
+    --page-scale: 3.5;
+  }
+}
+
+@media (min-width: 6048px) and (min-height: 3096px) {
+  :root[data-scales] {
+    --page-scale: 3.6;
+  }
+}
+
+@media (min-width: 6216px) and (min-height: 3182px) {
+  :root[data-scales] {
+    --page-scale: 3.7;
+  }
+}
+
+@media (min-width: 6384px) and (min-height: 3268px) {
+  :root[data-scales] {
+    --page-scale: 3.8;
+  }
+}
+
+@media (min-width: 6552px) and (min-height: 3354px) {
+  :root[data-scales] {
+    --page-scale: 3.9;
+  }
+}
+
+@media (min-width: 6720px) and (min-height: 3440px) {
+  :root[data-scales] {
+    --page-scale: 4;
+  }
+}
+
+@media (min-width: 6888px) and (min-height: 3526px) {
+  :root[data-scales] {
+    --page-scale: 4.1;
+  }
+}
+
+@media (min-width: 7056px) and (min-height: 3612px) {
+  :root[data-scales] {
+    --page-scale: 4.2;
+  }
+}
+
+@media (min-width: 7224px) and (min-height: 3698px) {
+  :root[data-scales] {
+    --page-scale: 4.3;
+  }
+}
+
+@media (min-width: 7392px) and (min-height: 3784px) {
+  :root[data-scales] {
+    --page-scale: 4.4;
+  }
+}
+
+@media (min-width: 7560px) and (min-height: 3870px) {
+  :root[data-scales] {
+    --page-scale: 4.5;
+  }
+}

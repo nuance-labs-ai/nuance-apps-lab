@@ -1,0 +1,180 @@
+/* ============================================================================
+   The room and the stage.
+
+   The room is the whole page: a wall lit from the upper left and a floor.
+   The stage stands two panels in it, the persona's on the left and the
+   canvas on the right, and places each from two numbers that stage.js
+   writes on it:
+
+     --depth   0 flat on the screen … 1 folded back around the seam
+     --glance  0 … 1, the persona's panel alone turning back toward the person
+
+   The numbers change with every frame of a turn, so they stop at the panel:
+   what stands inside one is not restyled when they move.
+
+   Flat, the panels are plain boxes. In depth, both move back by the same
+   distance and each turns about the seam edge, so their outer edges come
+   toward the viewer and the two face each other. One camera looks at both
+   (the stage's `perspective`), so the picture stays true while it moves.
+
+   The floor's mirror image is `-webkit-box-reflect`: it is painted in the
+   panel's own plane, which is where a mirror under a standing panel puts it,
+   and it follows live video and anything drawn on the canvas for free.
+   Browsers without it show the room with no mirror image. Whatever lies on
+   the floor over a mirror image without touching its panel must be a layer
+   of its own, as the dock is: a browser that draws the mirror image of a
+   panel as a layer draws it above what is not one.
+   ============================================================================ */
+
+.room {
+  /* The camera. Distances are in hundredths of the room's width, so the picture is the same at any size.
+     The lens is about the distance a person sits from a large desktop screen, measured in screen widths:
+     the picture then tapers as real things at that distance do, and nothing looks stretched. */
+  --stage-lens: 100;           /* how far the camera stands from the screen: lower is a wider lens, steeper edges */
+  --stage-eye-x: 50%;          /* where the camera looks, across the room: the person sits in front of its middle */
+  --stage-eye-y: 41%;          /* and down it: a little above the panels' middle, so the floor shows under them */
+  --stage-recede: 21;          /* how far back the seam goes at full depth */
+  --stage-shift: -1.3;         /* how far the pair slides sideways at full depth, to stay in the middle of the room */
+  /* The two turns are chosen together. The canvas is three times her width, so it turns far less than she
+     does: both outer edges then come about equally far forward and stand about equally tall, and the pair
+     reads as one balanced fold instead of a wall beside a door. */
+  --stage-turn-persona: 32;    /* degrees the persona's panel turns toward the canvas */
+  --stage-turn-canvas: 13;     /* degrees the canvas turns toward the persona */
+  --stage-glance-share: 0.62;  /* how much of her turn a full glance gives back */
+  /* The measures below that hold shares of a container (the headroom, the margin, the seam) come to these
+     lengths only for what stands directly in the room: read inside another container (the lab, an
+     instrument) they would be shares of that one. */
+  /* The room's height, in hundredths: 7 of headroom, where the bar stands, 71 for the panels, 22 of floor.
+     The bar is one line of small controls, so the headroom is slim and the panels stand large and close.
+     It is never under 56px, the least the bar's controls want: in a room under 800px tall it is held there,
+     and the panels and the floor share what it leaves as 71 to 22. */
+  --stage-head: max(56px, 7cqh);
+  /* The panels together are never wider than this many times their height: on a wide window the room
+     grows around them and they keep their shape. Their height is the middle row's: 71 parts in 93 of what
+     the headroom leaves, which is 71 hundredths of the room wherever the headroom is at its 7. The pair
+     reaches this shape only in a room wider than about 1.9 times its height: in a narrower one the margin's
+     least, 4 hundredths of the width, decides. */
+  --stage-widest: 2.45;
+  --stage-margin: max(4cqw, (100cqw - (100cqh - var(--stage-head)) * 71 / 93 * var(--stage-widest)) / 2);
+  --stage-seam: clamp(6px, 0.52cqw, 12px);
+
+  container-type: size;
+  position: relative;
+  block-size: 100dvh;
+  min-block-size: 520px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 72% at 0% 0%, var(--room-light) 0%, transparent 72%),
+    linear-gradient(to bottom, var(--room-wall) 0%, var(--room-wall) 44%, var(--room-floor) 80%);
+}
+
+.stage {
+  /* Where a panel stands until stage.js has written on it, and on a page with no stage.js that sets a pose here. */
+  --depth: 0;
+  --glance: 0;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* A quarter for her, three for the work. The headroom, then the panels and the floor, which share what
+     is left as 71 to 22. */
+  grid-template-columns: minmax(0, 25fr) minmax(0, 75fr);
+  grid-template-rows: var(--stage-head) minmax(0, 71fr) minmax(0, 22fr);
+  column-gap: var(--stage-seam);
+  padding-inline: var(--stage-margin);
+  perspective: calc(var(--stage-lens) * 1cqw);
+  perspective-origin: var(--stage-eye-x) var(--stage-eye-y);
+}
+
+.panel {
+  --turn: 0deg;
+  --shine: var(--floor-shine);
+
+  grid-row: 2;
+  min-inline-size: 0;
+  min-block-size: 0;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--r-lg);
+  transform-origin: var(--hinge) 50%;
+  transform:
+    translate3d(calc(var(--depth) * var(--stage-shift) * 1cqw), 0, calc(var(--depth) * var(--stage-recede) * -1cqw))
+    rotateY(var(--turn));
+  /* The mask is laid on the panel before it is mirrored: clear at the panel's head, strongest at its foot. */
+  -webkit-box-reflect: below var(--floor-gap)
+    linear-gradient(to bottom, transparent 0%, transparent var(--floor-fade-from), rgba(0, 0, 0, var(--shine)) 100%);
+}
+
+/* In depth, less light reaches each panel toward the seam, as on the pages of an open book. The shade is
+   faint enough that nothing under it is hidden, the notice in her picture included. */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: var(--depth);
+  background: linear-gradient(var(--toward-seam), transparent 30%, var(--fold-shadow));
+}
+
+/* The numbers stop here. A custom property is inherited, and one that changes restyles everything that
+   inherits it: without this, each frame of a turn would restyle every cell on the canvas. --turn is made from
+   the numbers, so it stops with them. */
+.panel > * {
+  --depth: initial;
+  --glance: initial;
+  --turn: initial;
+}
+
+/* She turns about her right edge, the canvas about its left: the seam goes back, the outer edges stay near. */
+.panel.persona {
+  --hinge: 100%;
+  --toward-seam: to right;
+  --turn: calc(var(--depth) * var(--stage-turn-persona) * 1deg * (1 - var(--glance) * var(--stage-glance-share)));
+  grid-column: 1;
+}
+
+.panel.canvas {
+  --hinge: 0%;
+  --toward-seam: to left;
+  --turn: calc(var(--depth) * var(--stage-turn-canvas) * -1deg);
+  /* A light panel on a light floor gives back less to the eye than a dark one, so the floor is asked for more. */
+  --shine: var(--floor-shine-light);
+  grid-column: 2;
+}
+
+/* While the stage moves, each panel is its own layer. At rest in flat it has no transform at all, so its text
+   is drawn on the pixel grid like the rest of the page. */
+.stage[data-moving="true"] .panel {
+  will-change: transform;
+}
+
+.stage[data-rest="flat"] .panel {
+  transform: none;
+}
+
+/* The person asked for less motion. The tilted pose is not motion; the travel between poses is. So the pose
+   still changes, in one step (stage.js), and the panels dissolve into their new places instead of flying
+   there. A different animation name for each pose is what starts the dissolve again on every change. */
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-pose="flat"] .panel {
+    animation: stage-arrive-flat 180ms var(--ease);
+  }
+
+  .stage[data-pose="depth"] .panel {
+    animation: stage-arrive-depth 180ms var(--ease);
+  }
+}
+
+@keyframes stage-arrive-flat {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@keyframes stage-arrive-depth {
+  from {
+    opacity: 0.25;
+  }
+}

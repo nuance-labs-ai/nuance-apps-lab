@@ -1,0 +1,723 @@
+/* The board: one drawing that fills the surface. Every colour is a token; an item's own colour is one of the
+   system's hues, laid over the card ground as a wash and drawn round it as an edge. */
+
+.board-root {
+  /* The hue an item is washed and edged with, and how strong the wash is. */
+  --board-hue: var(--text-2);
+  --board-wash: 0;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.board-svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+
+/* The camera: the whole board, moved and scaled to fit the panel. view.js writes the transform, frame by frame
+   when the camera travels. */
+.board-world {
+  transform-origin: 0 0;
+}
+
+.board-dot {
+  fill: var(--line-2);
+}
+
+/* --- Type ----------------------------------------------------------------------
+   Regular weight, not the page's light: the board is read turned and made smaller in the depth pose. */
+
+.board-text {
+  fill: var(--text-1);
+  font-family: var(--font-ui);
+  pointer-events: none;
+}
+
+.board-text-strong {
+  fill: var(--text-1);
+}
+
+.board-text-quiet {
+  fill: var(--text-2);
+}
+
+.board-title {
+  fill: var(--text-1);
+  letter-spacing: 0.01em;
+}
+
+/* --- Items ---------------------------------------------------------------------- */
+
+.board-item[data-color="gray"] {
+  --board-hue: var(--text-3);
+  --board-wash: 0.16;
+}
+
+.board-item[data-color="red"] {
+  --board-hue: var(--red);
+  --board-wash: 0.14;
+}
+
+.board-item[data-color="orange"] {
+  --board-hue: var(--amber);
+  --board-wash: 0.16;
+}
+
+.board-item[data-color="yellow"] {
+  --board-hue: var(--gold);
+  --board-wash: 0.16;
+}
+
+.board-item[data-color="green"] {
+  --board-hue: var(--green-line);
+  --board-wash: 0.14;
+}
+
+.board-item[data-color="teal"] {
+  --board-hue: var(--teal);
+  --board-wash: 0.18;
+}
+
+.board-item[data-color="blue"] {
+  --board-hue: var(--accent);
+  --board-wash: 0.12;
+}
+
+.board-item[data-color="purple"] {
+  --board-hue: var(--violet);
+  --board-wash: 0.14;
+}
+
+/* Pink is not a hue the system names: it is its red and its violet, mixed. Where a browser cannot mix, red. */
+.board-item[data-color="pink"] {
+  --board-hue: var(--red);
+  --board-wash: 0.14;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .board-item[data-color="pink"] {
+    --board-hue: color-mix(in srgb, var(--red) 52%, var(--violet));
+  }
+}
+
+.board-base {
+  fill: var(--surface-2);
+}
+
+.board-wash {
+  fill: var(--board-hue);
+  fill-opacity: var(--board-wash);
+  transition: fill var(--dur) var(--ease), fill-opacity var(--dur) var(--ease), stroke var(--dur) var(--ease);
+}
+
+/* A sticky note is more colour than line. */
+.board-wash-strong {
+  fill-opacity: calc(var(--board-wash) * 1.6);
+}
+
+.board-edge {
+  stroke: var(--board-hue);
+  stroke-width: 1.5;
+}
+
+.board-edge-soft {
+  stroke: var(--board-hue);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+}
+
+.board-item[data-color="none"] .board-edge-soft {
+  stroke: var(--line-2);
+  stroke-opacity: 1;
+}
+
+.board-edge-line {
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+
+/* A card's colour is a small bar at its left edge. */
+.board-tag {
+  stroke: var(--board-hue);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke var(--dur) var(--ease);
+}
+
+.board-item[data-color="none"] .board-tag {
+  stroke: var(--line-2);
+}
+
+/* Text has no shape of its own; this gives the pointer something to hold. */
+.board-hold {
+  fill: none;
+}
+
+.board-frame {
+  fill: var(--board-hue);
+  fill-opacity: calc(var(--board-wash) * 0.4);
+  stroke: var(--board-hue);
+  stroke-width: 1;
+  stroke-dasharray: 6 5;
+}
+
+.board-item[data-color="none"] .board-frame {
+  stroke: var(--line-2);
+}
+
+.board-picture {
+  fill: var(--surface-3);
+  stroke: var(--board-hue);
+  stroke-width: 1;
+}
+
+.board-item[data-color="none"] .board-picture {
+  stroke: var(--line-2);
+}
+
+.board-glyph {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.board-arrow-line {
+  fill: none;
+  stroke: var(--board-hue);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke var(--dur) var(--ease);
+}
+
+.board-arrow-head {
+  fill: var(--board-hue);
+  transition: fill var(--dur) var(--ease);
+}
+
+/* The band an arrow is marked with, along its line: unseen until the arrow is touched or selected. */
+.board-arrow-glow {
+  fill: none;
+  stroke: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.board-item[data-lit] .board-arrow-glow {
+  stroke: var(--gold-surface);
+}
+
+.board-item[data-lit] .board-arrow-line {
+  stroke: var(--violet);
+}
+
+.board-item[data-lit] .board-arrow-head {
+  fill: var(--violet);
+}
+
+.board-item[data-picked] .board-arrow-glow {
+  stroke: var(--teal-surface);
+}
+
+.board-item[data-picked] .board-arrow-line {
+  stroke: var(--teal);
+}
+
+.board-item[data-picked] .board-arrow-head {
+  fill: var(--teal);
+}
+
+/* An arrow's label sits on its line, on a little ground of its own. */
+.board-arrow-label {
+  fill: var(--text-2);
+  stroke: var(--surface-2);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.board-item[data-hidden] {
+  visibility: hidden;
+}
+
+.board-item[data-editing] .board-text {
+  visibility: hidden;
+}
+
+/* --- Coming, going, being held -------------------------------------------------- */
+
+.board-body {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.board-item-in .board-body {
+  animation: board-in calc(var(--dur) * 1.4) var(--ease) both;
+}
+
+.board-item-in[data-kind="arrow"] .board-body {
+  animation: none;
+}
+
+/* An arrow is drawn from its start to its end; its head arrives with the line. */
+.board-item-in .board-arrow-line {
+  stroke-dasharray: 1;
+  animation: board-draw calc(var(--dur) * 1.6) var(--ease) both;
+}
+
+.board-item-in .board-arrow-head,
+.board-item-in .board-arrow-label {
+  animation: board-fade var(--dur) var(--ease) calc(var(--dur) * 1.2) both;
+}
+
+.board-item[data-out] .board-body {
+  animation: board-out var(--dur) var(--ease) both;
+}
+
+.board-item[data-held] .board-wash,
+.board-item[data-held] .board-edge-line,
+.board-item[data-held] .board-picture {
+  stroke: var(--teal);
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+
+@keyframes board-in {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes board-out {
+  to {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes board-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes board-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* --- Ink: what is drawn on the board ---------------------------------------------------
+   A line of the person's is in one of four inks: the page's own, a red, a green, a gold. None is the accent
+   (the vanishing pen's), the violet (hers) or the teal (the person's selection). What she draws is in her
+   violet: a ring and a word of her own hand, never a box these styles put round a thing. Ink is measured in
+   the board's units, as the items are: it turns with the panel and moves and zooms with the view. It comes
+   and goes with no motion of the stylesheet's. */
+
+.board-ink-line {
+  --board-ink: var(--text-1);
+
+  fill: none;
+  stroke: var(--board-ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.board-ink-line[data-color="red"] {
+  --board-ink: var(--red);
+}
+
+.board-ink-line[data-color="green"] {
+  --board-ink: var(--green-line);
+}
+
+.board-ink-line[data-color="yellow"] {
+  --board-ink: var(--gold);
+}
+
+.board-ink-line[data-by="persona"] {
+  --board-ink: var(--violet);
+}
+
+.board-ink-word[data-by="persona"] {
+  fill: var(--violet-text);
+}
+
+/* Not drawn yet: a thing of hers that is on the board with none of its length drawn. */
+.board-ink [data-hidden] {
+  visibility: hidden;
+}
+
+/* Under the eraser, before the lift: what the stroke will take is drawn faint. */
+.board-ink [data-rubbed] {
+  opacity: 0.25;
+}
+
+/* --- What the persona is touching, and what the person has selected ------------------ */
+
+.board-touch,
+.board-pick {
+  fill: none;
+  opacity: 0;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+  transition: opacity var(--dur) var(--ease);
+}
+
+/* Gold where the worker's hand is, ringed in the persona's violet. */
+.board-touch {
+  fill: var(--gold-surface);
+  stroke: var(--violet);
+  stroke-width: 2px;
+}
+
+.board-touch[data-on] {
+  opacity: 1;
+}
+
+.board-touch[data-fresh] {
+  animation: board-land calc(var(--dur) * 2) var(--ease);
+}
+
+/* Going somewhere, before anything is there: the place is outlined, not filled. */
+.board-touch[data-kind="aim"] {
+  fill: none;
+  stroke-dasharray: 6 6;
+}
+
+@keyframes board-land {
+  from {
+    stroke-width: 6px;
+    stroke-opacity: 0.2;
+  }
+}
+
+/* Teal is the person. */
+.board-pick {
+  stroke: var(--teal);
+  stroke-width: 2px;
+}
+
+.board-pick[data-on] {
+  opacity: 1;
+}
+
+/* --- The person's hands ---------------------------------------------------------- */
+
+/* The board takes the pointer whether or not the person may edit: moving and zooming the view is theirs either way. */
+.board-hit {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: default;
+}
+
+.board-hit[data-panning] {
+  cursor: grabbing;
+}
+
+.board-root[data-interactive] .board-hit[data-over] {
+  cursor: grab;
+}
+
+.board-root[data-interactive] .board-hit[data-dragging] {
+  cursor: grabbing;
+}
+
+.board-hit:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--r-sm);
+}
+
+/* With the board's pen up the pointer is a cross, its middle where the ink goes. While the view is dragged
+   with the middle button it is the hand that drags, as ever. */
+.board-root[data-tool="draw"] .board-hit:not([data-panning]) {
+  cursor: crosshair;
+}
+
+/* With the eraser up it is a ring as wide as the eraser rubs. A pointer's picture cannot read the page's
+   tokens: its grey is written out in it, with a light line round it for a dark board. */
+.board-root[data-tool="rub"] .board-hit:not([data-panning]) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13.5' fill='none' stroke='white' stroke-opacity='0.8' stroke-width='2.5'/%3E%3Ccircle cx='15' cy='15' r='13.5' fill='none' stroke='%23555' stroke-width='1.25'/%3E%3C/svg%3E") 15 15, cell;
+}
+
+/* With a tool up a double press makes no note: the empty board's hint does not say it would. */
+.board-root[data-tool="draw"] .board-empty-hint,
+.board-root[data-tool="rub"] .board-empty-hint {
+  visibility: hidden;
+}
+
+/* --- The view's controls: zoom out, the scale, zoom in, the whole board ----------------------------------------- */
+
+.board-tools,
+.board-zoom {
+  position: absolute;
+  inset: auto var(--sp-3) var(--sp-3) auto;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-pop);
+}
+
+.board-tools[hidden],
+.board-zoom[hidden] {
+  display: none;
+}
+
+.board-tool,
+.board-zoom-button {
+  position: relative;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  padding: 0 var(--sp-2);
+  border: 0;
+  border-radius: calc(var(--r-md) - 2px);
+  background: transparent;
+  color: var(--text-2-strong);
+  font: inherit;
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.board-tool:hover:not([aria-disabled="true"]),
+.board-zoom-button:hover:not([aria-disabled="true"]) {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+/* Turned off, a button stays where the keyboard can be: it is only drawn quiet, and takes no press. */
+.board-tool[aria-disabled="true"],
+.board-zoom-button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.board-zoom-says {
+  min-inline-size: 48px;
+}
+
+/* Under a finger the buttons are large enough to press. */
+@media (pointer: coarse) {
+  .board-tool,
+  .board-zoom-button {
+    min-inline-size: 40px;
+    min-block-size: 40px;
+  }
+
+  .board-zoom-says {
+    min-inline-size: 56px;
+  }
+}
+
+/* --- The person's tools: a pen whose ink stays, an eraser, four inks, undo, clearing the ink ---------------------
+   A strip of the board's own at the panel's upper right, dressed as the view's controls are. The framing
+   keeps no room for it: it stands where a board framed whole leaves its margin, and on a crowded board the
+   person's own view reaches what it lies over. */
+
+.board-tools {
+  inset: var(--sp-3) var(--sp-3) auto auto;
+}
+
+.board-tool {
+  padding: 0 6px;
+}
+
+/* The tool that is up is dressed as every pressed button of the page is, also under the pointer. */
+.board-tool[aria-pressed="true"],
+.board-tool[aria-pressed="true"]:hover {
+  background: var(--accent-surface);
+  color: var(--accent-text);
+}
+
+/* The inks stand together, a little apart from the tools on either side. */
+.board-inks {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-inline: var(--sp-1);
+}
+
+/* An ink is a dot of itself. The one chosen has a line round it. */
+.board-swatch {
+  --board-ink: var(--text-1);
+
+  min-inline-size: 20px;
+  padding: 0;
+}
+
+.board-swatch::before {
+  content: "";
+  display: block;
+  inline-size: 12px;
+  block-size: 12px;
+  margin: auto;
+  border-radius: var(--r-pill);
+  background: var(--board-ink);
+}
+
+.board-swatch[data-color="red"] {
+  --board-ink: var(--red);
+}
+
+.board-swatch[data-color="green"] {
+  --board-ink: var(--green-line);
+}
+
+.board-swatch[data-color="yellow"] {
+  --board-ink: var(--gold);
+}
+
+.board-swatch[aria-checked="true"]::before {
+  box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 3.5px var(--text-2);
+}
+
+/* On the copy of the canvas held in the hand the board is not drawn on: with no strip there, no tool can be
+   taken up, so no stroke begins. The big screen's canvas names no room `hand`, and shows it. */
+@container hand (min-width: 0) {
+  .board-tools {
+    display: none;
+  }
+}
+
+/* Her work is out of the person's view: the way back to the whole board carries her colour. */
+.board-zoom-fit[data-away]::after {
+  content: "";
+  position: absolute;
+  inset: 3px 3px auto auto;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+
+.board-editor {
+  position: absolute;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 2px solid var(--accent);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-weight: var(--w-regular);
+  line-height: 1.25;
+  text-align: center;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.board-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  margin: 0;
+  pointer-events: none;
+  color: var(--text-2);
+  font-size: var(--fs-xl);
+  font-weight: var(--w-regular);
+}
+
+/* Each line stands on a little ground of its own, so the board's dots do not run through the words. */
+.board-empty-line,
+.board-empty-hint {
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.board-empty-hint {
+  color: var(--text-3);
+  font-size: var(--fs-md);
+}
+
+.board-root:not([data-interactive]) .board-empty-hint {
+  visibility: hidden;
+}
+
+/* The hint in the words of the press the person has: a pointer's, or under a finger a finger's. */
+.board-empty-finger {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .board-empty-pointer {
+    display: none;
+  }
+
+  .board-empty-finger {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-wash,
+  .board-tag,
+  .board-arrow-line,
+  .board-arrow-head {
+    transition: none;
+  }
+
+  .board-item-in .board-body,
+  .board-item-in .board-arrow-line,
+  .board-item-in .board-arrow-head,
+  .board-item-in .board-arrow-label,
+  .board-item[data-out] .board-body,
+  .board-touch[data-fresh] {
+    animation: none;
+  }
+
+  /* With motion off, each change still shows: its light fades in. */
+  .board-touch,
+  .board-pick {
+    transition: opacity var(--dur) linear;
+  }
+}
+
+/* A line the view says to the person, in the panel's upper left corner for a few seconds. It stands on a ground
+   of its own, so that what lies under it does not run through the words. */
+.board-says {
+  position: absolute;
+  inset: var(--sp-3) auto auto var(--sp-3);
+  max-inline-size: calc(100% - var(--sp-3) * 2);
+  margin: 0;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-sm);
+  background: linear-gradient(var(--amber-surface), var(--amber-surface)), var(--surface-1);
+  color: var(--amber-text);
+  font-size: var(--fs-sm);
+  pointer-events: none;
+}
+
+.board-says[hidden] {
+  display: none;
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Workroom</title>
+    <link rel="icon" type="image/svg+xml" href="./src/icons/icon.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <!--
+    data-call: idle | connecting | live | ended | problem. The ids are the drivers' contract
+    (packages/live-driver and this app's scripts): #toggle, #status, #captions, #say-text, #say-send, and the
+    stage's own #stage, whose data-pose says flat or depth.
+  -->
+  <body data-call="idle">
+    <div class="room" id="room">
+      <header class="bar">
+        <h1 class="mark">Workroom</h1>
+        <div class="bar-tools">
+          <!-- A pen whose ink goes by itself. Pressed: it is up, and over the stage the pointer is a pen. Where its words do not fit it shows its sign alone; what it is called is the same at any width. -->
+          <button type="button" class="btn quiet" id="pen-toggle" aria-label="Vanishing pen" aria-pressed="false" title="Vanishing pen. A pen for pointing while you talk: its ink fades by itself. V takes it up and puts it away, Escape puts it away."><svg class="pen-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 16l1.2-4.4 8.2-8.2a2.3 2.3 0 0 1 3.2 3.2l-8.2 8.2z" /><path d="M4 20.5h4" /><path d="M10.5 20.5h3.5" opacity="0.55" /><path d="M16.5 20.5h3.5" opacity="0.25" /></svg><span class="pen-words">Vanishing pen</span></button>
+          <span class="label" id="pose-label">Stage</span>
+          <!-- One tab stop, on the choice made; the arrows, Home and End move between the three. -->
+          <div class="segmented" id="pose" role="radiogroup" aria-labelledby="pose-label">
+            <button type="button" role="radio" aria-checked="true" tabindex="0" data-pose="auto">Auto</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pose="flat">Flat</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-pose="depth">Depth</button>
+          </div>
+          <!-- Whether her panel turns toward you for talk while she works. Pressed: it does. It starts off. -->
+          <button type="button" class="btn quiet" id="turn-toggle" aria-pressed="false" title="On, she glances round at you while she works, as you speak and as she answers. Off, she keeps to the work, and still faces you when she asks you something.">Turns to you</button>
+          <button type="button" class="btn quiet" id="remote-toggle" aria-expanded="false" aria-controls="remote">Remote</button>
+          <button type="button" class="btn quiet" id="lab-toggle" aria-expanded="false" aria-controls="lab">Lab</button>
+        </div>
+      </header>
+
+      <!-- The two panels. stage.js writes --depth and --glance on each of them; stage.css places each from those. -->
+      <main class="stage" id="stage" data-pose="flat" data-rest="flat" data-moving="false">
+        <!-- Her side: her picture, whole and uncovered, then her words. -->
+        <section class="panel persona island" id="persona" aria-labelledby="persona-title">
+          <h2 class="visually-hidden" id="persona-title">Mira</h2>
+          <div class="picture">
+            <img id="still" src="./src/stills/mira.webp" alt="Mira, an AI" />
+            <video id="video" playsinline autoplay muted aria-hidden="true"></video>
+            <audio id="audio" autoplay></audio>
+          </div>
+          <div class="persona-body">
+            <p class="who">
+              <strong>Mira</strong>
+              <span class="status" id="status" role="status">Press Start to talk to Mira.</span>
+            </p>
+            <!-- Before a call: what she can be asked for. In a call its place is taken by her words. -->
+            <div class="asks" id="asks">
+              <p class="label">Ask her to</p>
+              <ul>
+                <li>build a budget in the sheet</li>
+                <li>draft a deck for a meeting</li>
+                <li>lay out ideas on the board</li>
+                <li>write a small web page and run it</li>
+              </ul>
+            </div>
+            <p class="captions" id="captions"></p>
+            <p class="heard" id="heard" hidden>
+              <span class="tag">You</span><span class="heard-words"><bdi id="heard-words"></bdi></span>
+            </p>
+          </div>
+        </section>
+
+        <!-- The work's side: the instruments' tabs, what the worker is doing, and the surface they share. -->
+        <section class="panel canvas" id="canvas" aria-labelledby="canvas-title">
+          <h2 class="visually-hidden" id="canvas-title">The canvas</h2>
+          <div class="canvas-bar">
+            <div class="segmented" id="instruments" role="tablist" aria-label="Instruments"></div>
+            <p class="work" id="work" data-state="idle">
+              <span class="dot on breathes" aria-hidden="true"></span><span id="work-words"></span>
+            </p>
+          </div>
+          <div class="surface" id="surface"></div>
+        </section>
+      </main>
+
+      <!-- The vanishing pen's ink: over both panels and the floor, in the window's measure. Not drawn while the pen is away and no ink is left. -->
+      <div class="pen-ink" id="pen-ink" aria-hidden="true" hidden></div>
+
+      <!-- The call's controls, on the floor in front of the panels: they stay put and upright in either pose. -->
+      <footer class="dock" id="dock" aria-label="The call">
+        <!-- Which call Start begins: a real one, or one played from a script with nobody on the other end. -->
+        <label class="visually-hidden" for="source">The call to start</label>
+        <select class="pick" id="source">
+          <option value="live">Live call</option>
+        </select>
+        <button type="button" class="btn primary" id="toggle" data-state="idle">Start</button>
+        <button type="button" class="btn quiet" id="mic" aria-pressed="false" hidden>Mic on</button>
+        <form class="say" id="say" aria-label="Type to Mira">
+          <input type="text" id="say-text" autocomplete="off" enterkeyhint="send" placeholder="Or type to Mira…" aria-label="Type to Mira" disabled />
+          <button type="submit" class="btn" id="say-send" disabled>Send</button>
+        </form>
+      </footer>
+
+      <!-- The lab: the attention model's trace and thresholds, and the stage's camera. Drawn when first opened. -->
+      <aside id="lab" aria-label="Lab" hidden></aside>
+
+      <!-- The remote canvas: a code that puts a copy of the canvas on a phone or tablet. Drawn when first opened. -->
+      <aside id="remote" aria-label="Remote canvas" hidden></aside>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

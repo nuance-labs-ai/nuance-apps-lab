@@ -1,0 +1,11 @@
+// Copy to Signing.xcconfig (gitignored) and set your Apple developer team id.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+// A bundle id of your own, needed on an iPhone: the default belongs to another
+// team. The widgets, the tests and the keychain group follow it.
+// ASSISTANT_BUNDLE_ID = com.example.assistant
+
+// The side button: sign the app with com.apple.developer.side-button-access.allow
+// as well as the keychain group. Xcode's automatic signing puts it in a development
+// profile; Apple offers the side button to other assistants on retail iPhones in
+// Japan only.
+// ASSISTANT_ENTITLEMENTS = Assistant/SideButton.entitlements

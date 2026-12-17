@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#efefe8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151612" media="(prefers-color-scheme: dark)" />
+    <title>Rehearse · Practise the hard conversation out loud</title>
+    <meta
+      name="description"
+      content="Practise a hard conversation out loud with Mira, an AI rehearsal partner. She plays the other person, pushes back, then shows you what worked in your own words."
+    />
+    <meta property="og:title" content="Rehearse · Say the hard thing out loud, before it counts" />
+    <meta
+      property="og:description"
+      content="Ask for a raise, return a faulty item, say no to a friend or give hard feedback. Mira plays the other person, then debriefs you."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231c1c1e'/%3E%3Cpath d='M7 22c3-8 15-8 18 0' stroke='%23e07a5f' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='11' r='3.5' fill='%23f4e4c8'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    />
+  </head>
+  <body data-state="idle">
+    <header id="top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#56671a" />
+          <path d="M7 22c3-8 15-8 18 0" stroke="#e4ebc4" stroke-width="3" fill="none" stroke-linecap="round" />
+          <circle cx="16" cy="11" r="3.5" fill="#ffffff" />
+        </svg>
+        <h1>Rehearse</h1>
+        <span class="with">with Mira</span>
+      </div>
+    </header>
+
+    <main id="room">
+      <!-- First in reading and Tab order: choose, then start. The stylesheet puts her on the left. -->
+      <section id="side" aria-label="The rehearsal">
+        <div id="intro">
+          <h2><b>Say the hard thing out loud,</b> before it counts.</h2>
+          <p>Mira plays the other person and pushes back like they would. Then she shows you what worked, in your own words.</p>
+        </div>
+
+        <div id="picker">
+          <div class="field">
+            <h3 class="label" id="scenarios-label">Choose a conversation</h3>
+            <div id="scenarios" role="radiogroup" aria-labelledby="scenarios-label"></div>
+          </div>
+          <div class="field">
+            <h3 class="label" id="levels-label">How hard they push back</h3>
+            <div class="levels" role="radiogroup" aria-labelledby="levels-label">
+              <button id="level-gentle" type="button" class="level" role="radio" data-level="gentle">Gentle</button>
+              <button id="level-tough" type="button" class="level" role="radio" data-level="tough">Tough</button>
+            </div>
+            <p id="level-blurb"></p>
+          </div>
+        </div>
+
+        <div id="scene" class="card" hidden>
+          <div class="scene-head">
+            <div>
+              <p class="label" id="scene-title"></p>
+              <h2 id="scene-who"></h2>
+              <p id="scene-role"></p>
+            </div>
+            <div id="mood" class="mood" data-mood="waiting">Waiting…</div>
+          </div>
+          <div id="meter" role="meter" aria-label="How hard they push back" aria-valuemin="0" aria-valuemax="10">
+            <div class="meter-track"><div id="meter-fill"></div></div>
+            <div class="meter-ends"><span>Agrees</span><span>Flat no</span></div>
+          </div>
+          <ol id="beats" aria-label="How it has gone"></ol>
+          <!-- A second run in the same call: the tip from the first, to try now. -->
+          <p id="last-tip" hidden></p>
+          <p id="mood-news" class="sr-only" aria-live="polite"></p>
+          <div class="hint">
+            <p>Say <b>“How did I do?”</b> any time for your debrief.</p>
+            <button id="ask-debrief" type="button" hidden>Ask now</button>
+          </div>
+        </div>
+
+        <div id="debrief" class="card paper" hidden>
+          <div class="debrief-head">
+            <span id="outcome" class="outcome"></span>
+            <span id="heard-count"></span>
+          </div>
+          <p id="headline"></p>
+          <!-- Right under the headline, so it is on screen when the call ends; the card it saves, small, beside it. -->
+          <div class="share">
+            <canvas id="share-preview" width="144" height="180" aria-hidden="true"></canvas>
+            <div class="share-do">
+              <label class="check"><input type="checkbox" id="share-quote" /> <span>Add Mira’s headline and one of my lines</span></label>
+              <button id="share-btn" type="button">Save the result card</button>
+            </div>
+          </div>
+          <h3 class="label">What worked</h3>
+          <ul id="went-well"></ul>
+          <h3 class="label">Try next time</h3>
+          <ul id="try-next"></ul>
+        </div>
+
+        <!-- The label stays put; the lines scroll under it. Shown once there is something in it. -->
+        <div id="transcript-card" class="card" hidden>
+          <p class="label" id="transcript-label">What was said</p>
+          <div id="transcript" role="region" aria-labelledby="transcript-label"></div>
+        </div>
+      </section>
+
+      <section id="stage-col" aria-label="Mira">
+        <div id="frame-box">
+          <div id="stage">
+            <!-- Her office, out of focus as a camera focused on her would see it, and her still in it until her video plays. -->
+            <img id="office" src="/src/assets/office.webp" alt="" width="768" height="768" decoding="async" fetchpriority="high" />
+            <img id="still" src="/src/assets/mira.webp" alt="" width="704" height="640" decoding="async" fetchpriority="high" />
+            <!-- Muted: her voice comes from the <audio> below, and a muted video may autoplay. Over the green, it is
+                 never shown itself: the canvas draws her from it, keyed, in her office. -->
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="keyed" aria-hidden="true"></canvas>
+            <!-- On the top edge only: the bottom of her video carries the notice that she is an AI. -->
+            <div class="chips">
+              <p id="nameplate" class="chip"><span id="plate-name">Mira</span> <span id="plate-role">your rehearsal partner</span></p>
+              <p id="clock" class="chip" hidden></p>
+            </div>
+          </div>
+        </div>
+        <audio id="audio" autoplay></audio>
+        <div id="under">
+          <p id="status" role="status" aria-live="polite">Choose a conversation, then press Start rehearsal.</p>
+          <div id="caption-card">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="you-badge" aria-hidden="true">You</span>
+            <div id="captions"></div>
+          </div>
+          <div id="call-bar">
+            <div id="call-actions">
+              <button id="ask-bar" type="button" hidden>How did I do?</button>
+              <button id="toggle" type="button" data-state="idle">Start rehearsal</button>
+            </div>
+            <div id="controls"></div>
+          </div>
+          <p id="fine">Mira is an AI. Your mic is on only while you rehearse.</p>
+        </div>
+      </section>
+    </main>
+
+    <canvas id="share-canvas" width="1080" height="1350" hidden></canvas>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

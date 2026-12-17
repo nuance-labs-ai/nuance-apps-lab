@@ -1,0 +1,847 @@
+/* The sheet: an edit line, a grid of cells with a rail of charts beside it, and the sheets' tabs. Colours, type,
+   spacing, shape and motion are tokens.css's. The grid's own measures are multiples of its 4px step and are
+   named once, here; view.js reads them back from the probe at the foot of this file.
+
+   The canvas is turned in depth and drawn smaller there, so cells are regular weight, 13px, on 28px rows,
+   and the column letters and row numbers stay quiet. Nothing here blurs, blends or casts a shadow. */
+
+.sheet-view {
+  --sheet-row: calc(var(--sp-1) * 7);
+  --sheet-head: calc(var(--sp-1) * 7);
+  --sheet-gutter: calc(var(--sp-1) * 11);
+  --sheet-col: calc(var(--sp-1) * 26);
+  --sheet-bar: calc(var(--sp-1) * 10);
+  --sheet-foot: calc(var(--sp-1) * 9);
+  /* What is meant to be watched, a touch fading or a chart growing, takes three of the page's quick steps. */
+  --sheet-slow: calc(var(--dur) * 3);
+
+  /* The palette a look may name, as washes that keep text readable in both schemes. */
+  --sheet-fill-gray: var(--surface-3);
+  --sheet-fill-red: var(--red-surface);
+  --sheet-fill-orange: var(--amber-surface);
+  --sheet-fill-yellow: var(--gold-surface);
+  --sheet-fill-green: var(--green-deep);
+  --sheet-fill-teal: var(--teal-surface);
+  --sheet-fill-blue: var(--accent-surface);
+  --sheet-fill-purple: var(--violet-surface);
+  --sheet-fill-pink: var(--red-surface);
+  --sheet-ink-pink: var(--red-text);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 1.2;
+}
+
+/* Pink is a colour of its own where the browser can mix it from the tokens. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  .sheet-view {
+    --sheet-fill-pink: color-mix(in srgb, color-mix(in srgb, var(--red), var(--violet)) 18%, transparent);
+    --sheet-ink-pink: color-mix(in srgb, var(--red-text), var(--violet-text));
+  }
+}
+
+/* In depth the sheet is the persona's: nothing in it takes a press, a key or a selection. */
+.sheet-view[data-interactive="false"] {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Where the person may look round it, the sheet is scrolled and its sheets are chosen; nothing in it is edited. */
+.sheet-view[data-interactive="false"][data-looking="true"] {
+  pointer-events: auto;
+}
+
+/* --- The edit line: where the place is named and what the cell holds is shown as written ------------------ */
+
+.sheet-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  block-size: var(--sheet-bar);
+  padding-inline: var(--sp-2);
+  border-block-end: 1px solid var(--line-1);
+  background: var(--surface-2);
+}
+
+.sheet-name {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-inline-size: calc(var(--sp-1) * 22);
+  block-size: calc(var(--sp-1) * 7);
+  padding-inline: var(--sp-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--line-1);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+/* While the persona is on the sheet the edit line follows her: her place, and what she is writing there. */
+.sheet-bar[data-by="persona"] .sheet-name {
+  background: var(--violet-surface);
+  box-shadow: none;
+  color: var(--violet-text);
+}
+
+.sheet-bar[data-by="persona"] .sheet-name::before {
+  content: "";
+  flex: none;
+  inline-size: var(--sp-2);
+  block-size: var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--violet);
+}
+
+.sheet-fx {
+  flex: none;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-style: italic;
+}
+
+.sheet-line {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: calc(var(--sp-1) * 7);
+  padding: 0 var(--sp-2);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  text-overflow: ellipsis;
+}
+
+.sheet-line:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: var(--text-1);
+}
+
+.sheet-line:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.sheet-looks {
+  flex: none;
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.sheet-look {
+  inline-size: calc(var(--sp-1) * 7);
+  block-size: calc(var(--sp-1) * 7);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.sheet-look:hover {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+.sheet-look[aria-pressed="true"] {
+  background: var(--accent-surface);
+  color: var(--accent-text);
+}
+
+.sheet-look:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* --- The grid and the charts beside it ---------------------------------------------------------------------- */
+
+.sheet-work {
+  flex: 1 1 0;
+  min-block-size: 0;
+  display: flex;
+}
+
+.sheet-pane {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+/* A layer of its own, so the letters, numbers and frozen rows that stay in view are stacked inside it and the
+   marks lie over them all. */
+.sheet-scroll {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  background: var(--surface-1);
+}
+
+.sheet-grid {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface-2);
+}
+
+.sheet-col-gutter {
+  inline-size: var(--sheet-gutter);
+}
+
+.sheet-cell,
+.sheet-col-head,
+.sheet-row-head,
+.sheet-corner {
+  box-sizing: border-box;
+  block-size: var(--sheet-row);
+  padding: 0 var(--sp-2);
+  border: 0 solid var(--line-1);
+  border-inline-end-width: 1px;
+  border-block-end-width: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A cell's ground is laid in three: the sheet's white, the look's fill over it, and the persona's touch over
+   both. The fill and the touch are washes, so a frozen row keeps a solid ground under what slides beneath. */
+.sheet-cell {
+  --sheet-fill: transparent;
+
+  background-color: var(--surface-2);
+  background-image: linear-gradient(var(--sheet-fill), var(--sheet-fill));
+  box-shadow: inset 0 0 0 0 transparent;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  cursor: cell;
+  transition: box-shadow var(--sheet-slow) var(--ease);
+}
+
+.sheet-right {
+  text-align: end;
+}
+
+.sheet-center {
+  text-align: center;
+}
+
+.sheet-bold {
+  font-weight: var(--w-medium);
+}
+
+.sheet-italic {
+  font-style: italic;
+}
+
+.sheet-error {
+  color: var(--amber-text);
+  font-size: var(--fs-sm);
+}
+
+/* What the persona wrote, until she lets go: the worker's gold. It comes at once and leaves slowly. */
+.sheet-cell.sheet-lit {
+  box-shadow: inset 0 0 0 calc(var(--sheet-col) * 5) var(--gold-surface);
+  transition-duration: 0s;
+}
+
+.sheet-cell.sheet-typing {
+  color: var(--violet-text);
+}
+
+/* A text that runs on past its cell lies over the empty cells to its right; a press there is still theirs. */
+.sheet-cell.sheet-runs {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+.sheet-run {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.sheet-cell.sheet-fill-gray { --sheet-fill: var(--sheet-fill-gray); }
+.sheet-cell.sheet-fill-red { --sheet-fill: var(--sheet-fill-red); }
+.sheet-cell.sheet-fill-orange { --sheet-fill: var(--sheet-fill-orange); }
+/* Yellow is the worker's gold laid twice, so a yellow cell is deeper than the wash her touch leaves. */
+.sheet-cell.sheet-fill-yellow {
+  --sheet-fill: var(--sheet-fill-yellow);
+
+  background-image: linear-gradient(var(--sheet-fill), var(--sheet-fill)), linear-gradient(var(--sheet-fill), var(--sheet-fill));
+}
+.sheet-cell.sheet-fill-green { --sheet-fill: var(--sheet-fill-green); }
+.sheet-cell.sheet-fill-teal { --sheet-fill: var(--sheet-fill-teal); }
+.sheet-cell.sheet-fill-blue { --sheet-fill: var(--sheet-fill-blue); }
+.sheet-cell.sheet-fill-purple { --sheet-fill: var(--sheet-fill-purple); }
+.sheet-cell.sheet-fill-pink { --sheet-fill: var(--sheet-fill-pink); }
+
+.sheet-ink-gray { color: var(--text-2); }
+.sheet-ink-red { color: var(--red-text); }
+.sheet-ink-orange { color: var(--amber-text); }
+.sheet-ink-yellow { color: var(--gold-text); }
+.sheet-ink-green { color: var(--green-text); }
+.sheet-ink-teal { color: var(--teal-text); }
+.sheet-ink-blue { color: var(--accent-text); }
+.sheet-ink-purple { color: var(--violet-text); }
+.sheet-ink-pink { color: var(--sheet-ink-pink); }
+
+/* The column letters and row numbers: quiet, and always in view. */
+.sheet-col-head,
+.sheet-row-head,
+.sheet-corner {
+  position: sticky;
+  background: var(--surface-1);
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  text-align: center;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+/* What stays in view is stacked over what slides beneath it: a text that runs on (1), the row numbers (2), a
+   frozen row (3, and 4 where its text runs on), its row number (5), the column letters (6), their corner (7). */
+.sheet-col-head,
+.sheet-corner {
+  inset-block-start: 0;
+  z-index: 6;
+  block-size: var(--sheet-head);
+}
+
+.sheet-row-head {
+  inset-inline-start: 0;
+  z-index: 2;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-corner {
+  inset-inline-start: 0;
+  z-index: 7;
+}
+
+.sheet-head-on {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+/* Frozen rows stay under the column letters; --sheet-r is the row's number from 0, written by view.js. */
+.sheet-frozen > *,
+.sheet-frozen > .sheet-cell.sheet-runs {
+  position: sticky;
+  inset-block-start: calc(var(--sheet-head) + var(--sheet-row) * var(--sheet-r));
+  z-index: 3;
+}
+
+.sheet-frozen > .sheet-cell.sheet-runs {
+  z-index: 4;
+}
+
+.sheet-frozen > .sheet-row-head {
+  z-index: 5;
+}
+
+.sheet-frozen-last > * {
+  border-block-end-color: var(--line-2);
+}
+
+/* --- What is drawn over the cells: the person's selection, the persona's ring --------------------------------- */
+
+.sheet-marks {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sheet-pick,
+.sheet-cursor,
+.sheet-touch,
+.sheet-wash {
+  position: absolute;
+}
+
+/* A mark's box is its cells' box; its line is drawn on the hairlines round them, so it never covers a digit.
+   A side that runs out of view is left open, so a range reads as going on. */
+.sheet-pick::after,
+.sheet-cursor::after,
+.sheet-touch::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+}
+
+/* The person's colour is teal: a wash over the cells chosen, a firmer line round the one that takes typing. */
+.sheet-pick::after {
+  inset: -1px 0 0 -1px;
+  border: 1px solid var(--teal-text);
+  background: var(--teal-surface);
+}
+
+.sheet-cursor::after {
+  inset: -2px -1px -1px -2px;
+  border: 2px solid var(--teal-text);
+}
+
+.sheet-view[data-interactive="false"] .sheet-pick,
+.sheet-view[data-interactive="false"] .sheet-cursor {
+  opacity: 0.45;
+}
+
+/* The persona's ring: where she is, in her colour. */
+.sheet-touch::after {
+  inset: -2px -1px -1px -2px;
+  border: 2px solid var(--violet);
+  border-radius: calc(var(--r-sm) / 3);
+}
+
+.sheet-marks[data-glide="true"] .sheet-touch {
+  transition:
+    left var(--dur) var(--ease),
+    top var(--dur) var(--ease),
+    width var(--dur) var(--ease),
+    height var(--dur) var(--ease);
+}
+
+[data-cut~="top"]::after {
+  inset-block-start: 0;
+  border-block-start-color: transparent;
+}
+
+[data-cut~="bottom"]::after {
+  inset-block-end: 0;
+  border-block-end-color: transparent;
+}
+
+[data-cut~="left"]::after {
+  inset-inline-start: 0;
+  border-inline-start-color: transparent;
+}
+
+[data-cut~="right"]::after {
+  inset-inline-end: 0;
+  border-inline-end-color: transparent;
+}
+
+/* A change of look or of order passes down its range once, in the worker's gold; a read passes a soft band
+   of her colour over it. --sheet-ms is the beat's length, written by view.js. */
+.sheet-wash-fill {
+  background: var(--gold-surface);
+  animation: sheet-sweep var(--sheet-ms, var(--sheet-slow)) var(--ease) both;
+}
+
+.sheet-wash-scan {
+  background: linear-gradient(to bottom, transparent, var(--violet-surface) 40%, var(--violet-surface) 60%, transparent) no-repeat;
+  background-size: 100% calc(var(--sheet-row) * 3);
+  animation: sheet-scan var(--sheet-ms, var(--sheet-slow)) linear both;
+}
+
+@keyframes sheet-sweep {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  60% {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-scan {
+  from {
+    background-position: 0 calc(var(--sheet-row) * -3);
+  }
+  to {
+    background-position: 0 calc(100% + var(--sheet-row) * 3);
+  }
+}
+
+/* The cell being typed in, over its cell. */
+.sheet-edit {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  max-inline-size: calc(100% - var(--sheet-gutter));
+  padding: 0 var(--sp-2);
+  border: 2px solid var(--accent);
+  border-radius: 0;
+  outline: none;
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+}
+
+/* --- The charts ------------------------------------------------------------------------------------------------- */
+
+.sheet-charts {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  inline-size: clamp(calc(var(--sp-1) * 66), 26%, calc(var(--sp-1) * 104));
+  padding: var(--sp-3);
+  border-inline-start: 1px solid var(--line-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-1);
+}
+
+/* A canvas held in the hand names its room `hand`. In a narrow room that is not much wider than it is high
+   (a phone held upright) the charts lie under the grid, side by side, and the grid keeps the width. A phone
+   on its side has a wide, low room, and keeps the charts beside the grid. */
+@container hand (max-width: 640px) and (max-aspect-ratio: 3/2) {
+  .sheet-work {
+    flex-direction: column;
+  }
+
+  .sheet-pane {
+    min-block-size: 0;
+  }
+
+  .sheet-charts {
+    flex-direction: row;
+    inline-size: auto;
+    max-block-size: 44%;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line-1);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .sheet-charts .sheet-chart {
+    inline-size: min(280px, 78%);
+  }
+}
+
+.sheet-chart {
+  flex: none;
+  margin: 0;
+  padding: var(--sp-3);
+  border: 1px solid var(--line-1);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.sheet-chart-live {
+  border-color: var(--violet);
+  outline: 1px solid var(--violet);
+}
+
+.sheet-chart-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-block-end: var(--sp-2);
+}
+
+.sheet-chart-name {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheet-chart-of {
+  flex: none;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-chart-art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.sheet-chart-rule {
+  stroke: var(--line-1);
+  stroke-width: 1;
+}
+
+.sheet-chart-base {
+  stroke: var(--line-2);
+  stroke-width: 1;
+}
+
+.sheet-chart-tick {
+  fill: var(--text-2);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A chart's colours, one a series: the tint first, then the persona's, the person's, the signals, and two quiet ones. */
+.sheet-series-0 { --sheet-series: var(--accent); }
+.sheet-series-1 { --sheet-series: var(--violet); }
+.sheet-series-2 { --sheet-series: var(--teal); }
+.sheet-series-3 { --sheet-series: var(--amber); }
+.sheet-series-4 { --sheet-series: var(--green); }
+.sheet-series-5 { --sheet-series: var(--red); }
+.sheet-series-6 { --sheet-series: var(--gold); }
+.sheet-series-7 { --sheet-series: var(--text-3); }
+
+.sheet-chart-bar,
+.sheet-chart-dot,
+.sheet-chart-slice {
+  fill: var(--sheet-series);
+}
+
+.sheet-chart-slice {
+  stroke: var(--surface-2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.sheet-chart-line {
+  fill: none;
+  stroke: var(--sheet-series);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.sheet-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  white-space: nowrap;
+}
+
+.sheet-legend-mark {
+  flex: none;
+  inline-size: var(--sp-2);
+  block-size: var(--sp-2);
+  border-radius: calc(var(--sp-1) / 2);
+  background: var(--sheet-series);
+}
+
+/* A chart the persona has just drawn grows in: bars from the floor, a line along its length, a round outward. */
+.sheet-chart-fresh .sheet-chart-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sheet-rise var(--sheet-slow) var(--ease) both;
+  animation-delay: calc(var(--sheet-i, 0) * var(--dur) / 4);
+}
+
+.sheet-chart-fresh .sheet-chart-line {
+  stroke-dasharray: 1;
+  animation: sheet-trace calc(var(--dur) * 4) var(--ease) both;
+}
+
+.sheet-chart-fresh .sheet-chart-dot {
+  animation: sheet-show var(--dur) var(--ease) var(--sheet-slow) both;
+}
+
+.sheet-chart-fresh .sheet-chart-round {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: sheet-open var(--sheet-slow) var(--ease) both;
+}
+
+@keyframes sheet-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes sheet-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sheet-show {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-open {
+  from {
+    transform: scale(0.6) rotate(-40deg);
+    opacity: 0;
+  }
+}
+
+/* --- The foot: the sheets' tabs, and a line on what is chosen ------------------------------------------------------ */
+
+/* The foot is stacked over the grid, so that a press on it is the foot's whatever the grid keeps in view beside it. */
+.sheet-foot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  block-size: var(--sheet-foot);
+  padding-inline: var(--sp-2) var(--sp-3);
+  border-block-start: 1px solid var(--line-1);
+  background: var(--surface-1);
+}
+
+.sheet-tabs {
+  flex: none;
+  display: flex;
+  gap: var(--sp-1);
+  min-inline-size: 0;
+}
+
+.sheet-tab {
+  max-inline-size: calc(var(--sp-1) * 40);
+  block-size: calc(var(--sp-1) * 7);
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.sheet-tab:hover {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+.sheet-tab[aria-selected="true"] {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--text-1);
+}
+
+.sheet-tab:disabled {
+  cursor: default;
+}
+
+.sheet-note {
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheet-note[data-kind="said"] {
+  color: var(--amber-text);
+}
+
+/* Sized by the grid's measures and never seen: view.js reads the column, the row, the gutter and the head
+   from its box. */
+.sheet-probe {
+  position: absolute;
+  visibility: hidden;
+  box-sizing: border-box;
+  inline-size: var(--sheet-col);
+  block-size: var(--sheet-row);
+  padding: var(--sheet-head) 0 0 var(--sheet-gutter);
+  pointer-events: none;
+}
+
+/* Less motion: no glide, no sweep, no growing chart. A change shows with a short fade of its mark. */
+@media (prefers-reduced-motion: reduce) {
+  .sheet-marks[data-glide="true"] .sheet-touch,
+  .sheet-cell,
+  .sheet-name,
+  .sheet-look,
+  .sheet-tab,
+  .sheet-col-head,
+  .sheet-row-head {
+    transition: none;
+  }
+
+  .sheet-wash-fill,
+  .sheet-wash-scan {
+    background: var(--gold-surface);
+    animation: sheet-show var(--dur) linear reverse both;
+  }
+
+  .sheet-chart-fresh .sheet-chart-bar,
+  .sheet-chart-fresh .sheet-chart-line,
+  .sheet-chart-fresh .sheet-chart-dot,
+  .sheet-chart-fresh .sheet-chart-round {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+/* In the hand, under a finger: the sheets' tabs and the buttons beside the edit line are 40px high. Where
+   the pointer is fine, and on the big screen, whose canvas names no room `hand`, nothing changes. After the
+   rules it sets aside, so that it holds where the two meet. */
+@media (pointer: coarse) {
+  @container hand (min-width: 0) {
+    .sheet-view {
+      --sheet-bar: calc(var(--sp-1) * 11);
+      --sheet-foot: calc(var(--sp-1) * 11);
+    }
+
+    .sheet-tab,
+    .sheet-look {
+      block-size: calc(var(--sp-1) * 10);
+    }
+
+    .sheet-look {
+      inline-size: calc(var(--sp-1) * 10);
+    }
+  }
+}

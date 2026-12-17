@@ -1,0 +1,25 @@
+{
+  "name": "@nuance-app-library/workroom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Workroom: a persona works a canvas of instruments beside you, on a stage that turns to the work and back to you",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "start": "node --env-file-if-exists=.env server.mjs"
+  },
+  "dependencies": {
+    "@nuance-app-library/avatar-media": "0.1.0",
+    "@nuance-app-library/dev-panel": "0.1.0",
+    "@nuance-app-library/live-driver": "0.1.0",
+    "@nuance-app-library/token-server": "0.1.0",
+    "@nuancelabs/js-sdk": "0.44.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

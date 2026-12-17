@@ -1,0 +1,316 @@
+/*
+ * The shell of the board alone, on a phone or a tablet: her line, under it
+ * the board, which has the rest of the screen, and under that, only while
+ * something is pointed at, the line that says it goes with the next
+ * question.
+ *
+ * One arrangement at every size. On a phone the board runs from edge to
+ * edge under her line; from 600px of width it stands as a card inside the
+ * gutters. On a phone on its side her line gives its row to the board and
+ * stands at the tabs' end in a few words, unless it has something to warn of
+ * or a button to press.
+ *
+ * This page is read in the hand, never from across a room: it is drawn at
+ * its own size whatever the window, and takes no page scale.
+ */
+
+:root {
+  --inset-t: env(safe-area-inset-top, 0px);
+  --inset-b: env(safe-area-inset-bottom, 0px);
+  --gutter-l: max(var(--sp-4), env(safe-area-inset-left, 0px));
+  --gutter-r: max(var(--sp-4), env(safe-area-inset-right, 0px));
+  /* The board's sheets count the window in these two, which the call's page divides by its scale: here a
+     hundredth of the window is a hundredth of the window. */
+  --page-scale: 1;
+  --vw: 1vw;
+  --vh: 1dvh;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+body {
+  display: grid;
+  grid-template-rows: [head] auto [page] minmax(0, 1fr) [pick] auto;
+  height: calc(100 * var(--vh));
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* ───────────── her line ───────────── */
+
+/* What stands under her picture on the other screen, in one line: how the call stands, where she is when the
+   board here does not show it, and what is wrong with the way to her. One row, as tall as a finger's control,
+   on the bar's ground, with at most one button at its end. */
+.hand-head {
+  grid-row: head;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: calc(44px + var(--inset-t));
+  padding: var(--inset-t) calc(var(--gutter-r) - var(--sp-2)) 0 var(--gutter-l);
+  border-bottom: 1px solid var(--line-2);
+  background: var(--surface-1);
+}
+
+/* Her mark: a hollow ring while no call is on, her violet while one is. */
+.hand-dot[data-on="true"] {
+  border-color: var(--violet);
+  background: var(--violet);
+}
+
+.hand-line {
+  flex: 1;
+  min-width: 0;
+  padding: var(--sp-1) 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--w-light);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* A caution's words are regular, in the caution's ink, on its wash over the bar's ground (5.04:1 or better). */
+.hand-head[data-tone="caution"] {
+  background: linear-gradient(var(--amber-surface), var(--amber-surface)), var(--surface-1);
+}
+
+.hand-head[data-tone="caution"] .hand-line {
+  color: var(--amber-text);
+  font-weight: var(--w-regular);
+}
+
+.hand-head[data-tone="caution"] .hand-dot {
+  border-color: var(--amber);
+  background: none;
+}
+
+.hand-act {
+  flex: none;
+}
+
+/* ───────────── the board ───────────── */
+
+.hand-page {
+  grid-row: page;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  padding-bottom: var(--inset-b);
+  background: var(--surface-2);
+}
+
+.hand-page > .board {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (min-width: 600px) {
+  .hand-page {
+    padding: var(--sp-2) var(--gutter-r) calc(var(--sp-2) + var(--inset-b)) var(--gutter-l);
+    background: none;
+  }
+}
+
+/* Her line at the tabs' end, for a phone on its side. */
+.hand-chip {
+  display: none;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-left: var(--sp-2);
+  padding-right: var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  white-space: nowrap;
+}
+
+.hand-chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+}
+
+body[data-call="live"] .hand-chip::before {
+  border-color: var(--violet);
+  background: var(--violet);
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* The line keeps its row while it warns or holds a button; otherwise it is kept for whoever cannot see the
+     page, and not drawn. */
+  .hand-head[data-tone="plain"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+  }
+
+  .hand-head[data-tone="plain"]:has(.hand-act:not([hidden])) {
+    position: static;
+    width: auto;
+    height: auto;
+    min-height: calc(44px + var(--inset-t));
+    padding: var(--inset-t) calc(var(--gutter-r) - var(--sp-2)) 0 var(--gutter-l);
+    overflow: visible;
+    clip: auto;
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  .hand-chip:not(:empty) {
+    display: inline-flex;
+  }
+
+  /* While the line has its row back for a button, it is said there, and not at the tabs' end as well. */
+  body:has(.hand-head .hand-act:not([hidden])) .hand-chip:not(:empty) {
+    display: none;
+  }
+
+  /* The line of a build or a change at work keeps its row (its tone is no plain one), and is said there alone. */
+  body:has(.hand-head[data-tone="work"]) .hand-chip:not(:empty) {
+    display: none;
+  }
+
+  /* With no line over it, the board keeps clear of a notch itself. */
+  .hand-page {
+    padding-top: max(var(--sp-1), var(--inset-t));
+  }
+}
+
+/* ───────────── no board to show ───────────── */
+
+/* What stands in the board's place while there is none to show: the way in, that the board is being opened,
+   or that it is shown here no more and how to open it again. It covers the board whole, on the board's own
+   ground, and scrolls where a short screen has no room for it. */
+.hand-away {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: safe center;
+  justify-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-4);
+  overflow-y: auto;
+  background: var(--surface-2);
+  text-align: center;
+}
+
+.hand-away-title {
+  font-size: 20px;
+  font-weight: var(--w-light);
+  line-height: 1.2;
+}
+
+.hand-away-words {
+  max-width: 36ch;
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-regular);
+  line-height: 20px;
+}
+
+.hand-away-words:empty {
+  display: none;
+}
+
+/* The way in: the code's field over the one button that gives it. */
+.hand-way {
+  display: grid;
+  gap: var(--sp-2);
+  width: 100%;
+  max-width: 320px;
+  margin-top: var(--sp-2);
+  text-align: left;
+}
+
+/* Six digits, set large and apart in the code's face, where a thumb types them. */
+.hand-code {
+  min-height: 56px;
+  font-size: 28px;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+/* While a code is on its way the button takes no second press, and keeps the focus it may hold. */
+.hand-way .btn[aria-disabled="true"],
+.hand-way .btn[aria-disabled="true"]:active {
+  opacity: 0.45;
+  filter: none;
+  cursor: default;
+}
+
+/* Why a code did not open the board, under the field, in the caution's ink (6.00:1 on the board's ground in
+   light, 9.19:1 in dark), regular as a caution's text is at every size. */
+.hand-problem {
+  color: var(--amber-text);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.hand-problem:empty {
+  display: none;
+}
+
+/* ───────────── what goes with the next question ───────────── */
+
+/* Where the box to type in stands on the other screen, and only while something is pointed at: its name on a
+   chip in the person's teal, the button that lets it go, and how to ask. On the bar's ground, over a hairline. */
+.hand-pick {
+  grid-row: pick;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: calc(52px + var(--inset-b));
+  padding: 0 var(--gutter-r) var(--inset-b) var(--gutter-l);
+  border-top: 1px solid var(--line-2);
+  background: var(--surface-1);
+}
+
+.hand-pick .label {
+  flex: none;
+  max-width: 104px;
+}
+
+.hand-pick .chip {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.hand-pick-how {
+  flex: none;
+  margin-left: auto;
+}
+
+/* A phone has no room for the hint beside a long name: the label and the chip stay. */
+@media (max-width: 420px) {
+  .hand-pick-how {
+    display: none;
+  }
+}
+
+/* With the pick's line under it, the board keeps clear of the home bar by that line, not by its own foot. */
+body:has(.hand-pick:not([hidden])) .hand-page {
+  padding-bottom: 0;
+}
+
+@media (min-width: 600px) {
+  body:has(.hand-pick:not([hidden])) .hand-page {
+    padding-bottom: var(--sp-2);
+  }
+}

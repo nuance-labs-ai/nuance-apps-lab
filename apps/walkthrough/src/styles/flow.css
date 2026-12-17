@@ -1,0 +1,484 @@
+/*
+ * The Flow level: one walkthrough as a chart of its stops. Each stop is a
+ * step, a card on a thread; the thread says what leads to each, a bar says
+ * where the ways part or meet, and the words on it say the condition a way
+ * is taken on and the part of the map a stop enters. The script places every
+ * card, thread and word (src/map/chart.js); this sheet draws them.
+ *
+ * A step has the stop list's three states, none told by colour alone: heard
+ * (a tick, its name in the secondary ink), in play (its number on a gold
+ * disc, on the gold wash with a gold edge) and to come (its number in a
+ * ring). The step the person picked wears their teal over any of them, and
+ * keeps its disc. States change at once.
+ *
+ * While a call is on, on a board 600px wide or more, the script draws the
+ * chart larger than it lays it out, by one scale for everything in it, to be
+ * read from across a room. Every size in this sheet is the chart's as it is
+ * laid out; nothing here grows by itself, and nothing moves as the scale
+ * changes. The person's own zoom is one more factor in that scale
+ * (zoom.css).
+ *
+ * Also here: the stops of a walkthrough that is still being made, and the
+ * page the level shows with no walkthrough laid on.
+ */
+
+/* ───────────── the stop's disc ───────────── */
+
+/* A stop's number in a ring: the sign a step wears on the chart, and the stop's card under the pane (walk.css). */
+.stop-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* ───────────── the level ───────────── */
+
+/* The level fills what the place gives it, and its pane scrolls: down a chart taller than the board, and
+   sideways across one whose lanes cannot be narrower. */
+.flow {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.flow-pane {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--sp-4);
+  overflow: auto;
+}
+
+.flow-pane:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The room the chart takes: as big as the script draws it, in the middle of a pane that is wider. */
+.flow-world {
+  position: relative;
+  margin: var(--sp-4) auto;
+}
+
+/* The chart, at the size the script laid it out. In a call the script draws it larger from its top left
+   corner, into the room above: one scale for its cards, its type, its threads and its words, so a press, the
+   pointer and the keyboard's ring land on what is drawn. */
+.flow-chart {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.flow-steps {
+  list-style: none;
+}
+
+.flow-lines,
+.flow-words {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flow-lines {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ───────────── a step ───────────── */
+
+/* A stop as a card on the thread: its disc, its name and, at its end, where it is. The disc's middle is 21px in
+   from the card's left edge, which is where the script runs the thread. Every rule of a step names the chart's
+   list: the notebook has rows of the same class (notebook.css), and neither is to dress the other. */
+.flow-steps .step {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--sp-2);
+  margin: 0;
+  padding: 0 var(--sp-3) 0 var(--sp-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.flow-steps .step:active {
+  background: var(--surface-3);
+}
+
+/* The script gives a card one row only where its name fits whole beside where it is, so nothing is cut there;
+   the ellipsis is for a face that sets the words wider than they were measured. */
+.step-label {
+  overflow: hidden;
+  font-size: var(--fs-md);
+  font-weight: var(--w-medium);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Where the stop is: a file and its lines in the code's face, whole. Where a card has no room for both, the
+   script writes the lines alone under their own word ("line 258"): the file's name gives way first. */
+.step-where {
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* "On the map" is the page's own words, not code. */
+.step-where.on-map {
+  font-family: var(--font-ui);
+}
+
+/* Two rows where a lane is narrow: the name, on two lines at most, over where the stop is. */
+.flow-steps .step[data-rows="2"] {
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-content: center;
+}
+
+.flow-steps .step[data-rows="2"] .stop-n {
+  grid-row: 1 / span 2;
+}
+
+.flow-steps .step[data-rows="2"] .step-label {
+  display: -webkit-box;
+  line-height: 16px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.flow-steps .step[data-rows="2"] .step-where {
+  grid-column: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Heard: a tick where the number was, and the name in the secondary ink, which is never set medium. */
+.flow-steps .step[data-state="heard"] .stop-n {
+  border-color: transparent;
+  font-size: var(--fs-lg);
+}
+
+.flow-steps .step[data-state="heard"] .step-label {
+  color: var(--text-2);
+  font-weight: var(--w-regular);
+}
+
+/* In play: the gold wash, a gold edge with a ring inside it, and the number on a gold disc. Its ground is its
+   state, and it keeps it under a press. */
+.flow-steps .step[data-state="current"],
+.flow-steps .step[data-state="current"]:active {
+  border-color: var(--gold-text);
+  background: linear-gradient(var(--gold-surface), var(--gold-surface)), var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--gold-text);
+  transition: none;
+}
+
+.flow-steps .step[data-state="current"] .stop-n {
+  border-color: var(--gold-text);
+  background: var(--gold-text);
+  color: var(--surface-2);
+  font-weight: var(--w-medium);
+}
+
+/* Picked: the person's teal, over any other wash. A step that is picked and in play keeps its gold disc. */
+.flow-steps .step[aria-pressed="true"],
+.flow-steps .step[aria-pressed="true"]:active {
+  border-color: var(--teal-text);
+  background: linear-gradient(var(--pick-surface), var(--pick-surface)), var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--teal-text);
+  transition: none;
+}
+
+/* ───────────── the thread ───────────── */
+
+/* A way to come is a hairline in the third ink; one that was heard is gold; the one in play is the heaviest. */
+.thread-line {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1.5;
+}
+
+.thread-head {
+  fill: var(--text-3);
+}
+
+.thread[data-move="heard"] .thread-line {
+  stroke: var(--gold-text);
+  stroke-width: 2;
+}
+
+.thread[data-move="current"] .thread-line {
+  stroke: var(--gold-text);
+  stroke-width: 3;
+}
+
+.thread[data-move="heard"] .thread-head,
+.thread[data-move="current"] .thread-head {
+  fill: var(--gold-text);
+}
+
+/* ───────────── the words on the thread ───────────── */
+
+/* A condition is never cut: the script gives it the lines its words need, and it stands on the last of them,
+   just over the card its way drops into or beside the lane its way takes. */
+.flow-when {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  color: var(--text-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Drawn at 14px or more, as the script says when it draws the chart larger, a condition is set light: the
+   weight of the page's own words in the first ink at that size. */
+.flow-chart[data-light="true"] .flow-when {
+  font-weight: var(--w-light);
+}
+
+/* Beside a lane that passes the cards, on the cards' side: its words end where the lane stands. */
+.flow-when[data-align="end"] {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* The part a stop enters, as a caps label. A name too long for its line takes a second, and ends in an
+   ellipsis after that. */
+.flow-enter {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+}
+
+.flow-enter-words {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ───────────── a walkthrough that is still being made ───────────── */
+
+/* Its stops' names, each a card on a straight thread, as they are settled on. The one being settled now is in
+   the first ink and the ones before it step back, by ink alone, so no card changes height as the next arrives. */
+.flow-making {
+  width: min(440px, 100%);
+  margin: var(--sp-4) auto;
+  list-style: none;
+}
+
+.flow-made {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.flow-made + .flow-made {
+  margin-top: 20px;
+}
+
+/* The thread from the card before, down the discs' column. */
+.flow-made + .flow-made::before {
+  content: "";
+  position: absolute;
+  top: -21px;
+  left: 19px;
+  height: 20px;
+  border-left: 1.5px solid var(--text-3);
+}
+
+.flow-made .step-label {
+  font-weight: var(--w-regular);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.flow-made.settled .step-label {
+  color: var(--text-2);
+}
+
+/* ───────────── with no walkthrough laid on ───────────── */
+
+/* What the altitude is for, the walkthroughs there are, and questions that lead to one: the welcome's column. */
+.flow-none {
+  max-width: 512px;
+  margin: 0 auto;
+  padding: var(--sp-6) 0;
+}
+
+.flow-none-title {
+  font-size: 20px; /* the size of the page's one headline (base.css) */
+  font-weight: var(--w-light);
+}
+
+.flow-none-title:focus-visible {
+  outline-offset: 4px;
+}
+
+.flow-none-about {
+  margin-top: var(--sp-2);
+}
+
+.flow-none-label {
+  margin: var(--sp-5) 0 var(--sp-2);
+}
+
+/* A walkthrough's row says how many stops it has, beside the mark that it can be pressed. */
+.cell-sub {
+  margin-left: auto;
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  white-space: nowrap;
+}
+
+.cell-sub + .cell-go {
+  margin-left: 0;
+}
+
+.flow-answer:not(:empty) {
+  margin-top: var(--sp-2);
+}
+
+/* What a press on a question is answered with before a call: the sentence that is true of the call's state. */
+.flow-answer-joining,
+body[data-call="joining"] .flow-answer-rest {
+  display: none;
+}
+
+body[data-call="joining"] .flow-answer-joining {
+  display: inline;
+}
+
+/* ───────────── keeping the walkthrough ───────────── */
+
+/* Copy and Download, in the place's row at this altitude. */
+.flow-keep {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+/* "Copy" and "Copied" take one width, so Download does not move. */
+.flow-copy {
+  min-width: 56px;
+}
+
+/* Why a copy did not happen: a caution over the pane, for as long as it has something to say. */
+.flow-notice {
+  flex: none;
+}
+
+.flow-notice .banner {
+  margin: var(--sp-2) var(--sp-2) 0;
+}
+
+@media (hover: hover) {
+  .flow-steps .step:hover:not(:active):not([aria-pressed="true"]):not([data-state="current"]) {
+    background: var(--surface-1);
+  }
+}
+
+/* ───────────── a narrow board ───────────── */
+
+@container board (max-width: 699px) {
+  /* Keeping a walkthrough waits for the call to be over: in one, the row has the altitude and the stop to hold. */
+  body[data-call="live"] .flow-keep {
+    display: none;
+  }
+}
+
+/* While the cue to her stop stands in the row, a board a little wider than a narrow one has not the width
+   for the size control, the two that keep a walkthrough, the cue and the stop's name whole. The two give way
+   to the name, and are back once her stop is in sight. Where the row's buttons are a finger tall
+   (controls.css: every window but a wide one under a mouse) the control is wider, and so is such a board. */
+@container board (min-width: 600px) and (max-width: 735px) {
+  .place-tools:has(> .cue:not([hidden])) .flow-keep {
+    display: none;
+  }
+}
+
+@media (max-width: 860px), (max-height: 500px), (pointer: coarse), (pointer: none), (any-pointer: coarse) {
+  @container board (min-width: 736px) and (max-width: 759px) {
+    .place-tools:has(> .cue:not([hidden])) .flow-keep {
+      display: none;
+    }
+  }
+}
+
+@container board (max-width: 599px) {
+  .flow-none {
+    padding: var(--sp-5) 0;
+  }
+
+  /* The row holds the altitude and the stop as well: the two buttons stand closer. */
+  .flow-keep {
+    gap: 0;
+  }
+
+  .flow-keep .btn {
+    padding: 0 var(--sp-1);
+  }
+}
+
+/* ───────────── forced colours ───────────── */
+
+/* A system that paints its own colours drops the washes: the picked step takes a solid edge, the one in play a
+   double one, and the thread is drawn in the system's ink. */
+@media (forced-colors: active) {
+  .flow-steps .step[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .flow-steps .step[data-state="current"] {
+    outline: 4px double Highlight;
+    outline-offset: -4px;
+  }
+
+  .thread-line {
+    stroke: CanvasText;
+  }
+
+  .thread-head {
+    fill: CanvasText;
+  }
+}

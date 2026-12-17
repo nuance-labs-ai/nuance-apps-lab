@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>The Concept Store</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <!-- The ids are the drivers' contract: #toggle, #status, #say-text, #say-send, #captions. -->
+  <body data-phase="idle">
+    <p id="notice">A concept, not a shop: nothing is sold here. The pieces and their photos belong to the brands, and you check out at each brand's own store.</p>
+
+    <header id="top">
+      <button id="home" type="button" class="logo">The Concept Store</button>
+      <nav id="brands" aria-label="Brands"></nav>
+      <button id="bag-open" type="button" class="link">Bag <span id="bag-count">0</span></button>
+    </header>
+    <nav id="departments" aria-label="Departments"></nav>
+
+    <main id="main">
+      <section id="door" aria-label="Welcome">
+        <p class="kicker">Kept by Mira</p>
+        <h1 id="door-title">Come in.</h1>
+        <p id="door-text">Mira keeps this floor. Step in and she will say hello, show you round, and find the right piece with you.</p>
+        <div class="door-actions">
+          <button id="door-enter" type="button" class="btn primary">Come in · talk to Mira</button>
+          <a id="door-browse" class="btn ghost" href="#floor">Just browse</a>
+        </div>
+      </section>
+
+      <section id="picks" aria-label="Mira's picks" hidden>
+        <h2><span class="kicker">Mira's picks</span> <span id="picks-heading"></span></h2>
+        <ul id="picks-items" class="cards"></ul>
+      </section>
+
+      <section id="floor" aria-label="The floor">
+        <div class="floor-head">
+          <h2 id="floor-title">The floor</h2>
+          <div id="audiences" role="group" aria-label="Who for"></div>
+        </div>
+        <ul id="rack" class="cards"></ul>
+        <button id="more" type="button" class="btn ghost" hidden>Show more</button>
+      </section>
+    </main>
+
+    <aside id="persona" aria-label="Mira, the retailer">
+      <div id="face">
+        <span class="initial" aria-hidden="true">M</span>
+        <video id="video" playsinline autoplay muted></video>
+        <span id="working" hidden>On the floor…</span>
+      </div>
+      <div id="dock-body">
+        <p id="captions" aria-live="polite"></p>
+        <p id="status" role="status">Stocking the floor…</p>
+        <div id="say-here"></div>
+        <button id="toggle" type="button" class="btn primary" data-state="idle">Talk to Mira</button>
+      </div>
+    </aside>
+
+    <div id="shade" hidden></div>
+
+    <section id="piece" class="sheet" aria-label="A piece" hidden>
+      <button id="piece-close" type="button" class="link close" aria-label="Close">Close</button>
+      <div id="piece-gallery"></div>
+      <div class="piece-body">
+        <p id="piece-brand" class="brand"></p>
+        <h2 id="piece-title"></h2>
+        <p id="piece-meta"></p>
+        <div id="piece-sizes" aria-label="Sizes in stock"></div>
+        <p id="piece-description"></p>
+        <div class="piece-actions">
+          <button id="piece-bag" type="button" class="btn primary"></button>
+          <button id="piece-ask" type="button" class="btn ghost">Ask Mira about this</button>
+          <a id="piece-link" class="link" target="_blank" rel="noopener noreferrer">See it at the brand's store</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="bag" class="sheet side" aria-label="Your bag" hidden>
+      <button id="bag-close" type="button" class="link close" aria-label="Close">Close</button>
+      <h2>Your bag <span id="bag-total"></span></h2>
+      <p id="bag-empty">Your bag is empty. Add a piece from its page, or ask Mira.</p>
+      <ul id="bag-items"></ul>
+      <div id="carts" aria-label="Checkout"></div>
+      <p id="carts-note" hidden></p>
+    </section>
+
+    <details id="debug" hidden>
+      <summary>debug</summary>
+      <div id="log"></div>
+    </details>
+
+    <audio id="audio" autoplay></audio>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

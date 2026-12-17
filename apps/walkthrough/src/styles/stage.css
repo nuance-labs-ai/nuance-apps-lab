@@ -1,0 +1,980 @@
+/*
+ * The call: her picture with the line that names the model, the lines under
+ * her, the call's notices, the captions, the picker, and the one action.
+ * Where each sits is layout.css; this is how each looks. The base rules are
+ * for the narrow arrangements (her strip on one column, the rail on a screen
+ * held sideways); the wide panel's are in the wide block near the end.
+ *
+ * Nothing here eases from one look to another: what this sheet draws are the
+ * call's signals (she is speaking, the microphone is off, a minute is left,
+ * a notice), and a signal changes at once. The one thing that moves is her
+ * still, which breathes while a call joins and holds steady where motion is
+ * not wanted.
+ */
+
+/* ───────────── her picture ───────────── */
+
+/* The frame is a dark island in both schemes, as tall and as wide as the picture's own shape (--aspect, set from
+   her still and then from her video), so the picture is never cropped and nothing is drawn over it. */
+.picture {
+  display: grid;
+  aspect-ratio: var(--aspect, 1.1);
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+}
+
+.picture img,
+.picture video {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* A still that did not load leaves its name, which says who she is and that she is an AI, as the island's
+   headline. A finger held on her still raises no menu to save or share it. */
+.picture img {
+  -webkit-touch-callout: none;
+  color: var(--text-1);
+  font-size: 20px;
+  font-weight: var(--w-light);
+  line-height: 1.2;
+}
+
+/* Her still shows until her video has a picture in a live call, and again once the call is over: the frame says
+   which (data-picture, set by stage.js). While her video shows the still is clear, not undrawn, as her video is
+   outside a call: neither picture is ever taken out of the page. */
+.stage[data-picture="video"] img {
+  opacity: 0;
+}
+
+/* Outside a live call her video is clear, so no frame of a call that is over stays in view. It is clear and not
+   undrawn because it starts to play while the call is still joining, and Safari on a phone holds back a video
+   with `autoplay` that is not drawn. */
+body:not([data-call="live"]) .picture video {
+  opacity: 0;
+}
+
+/* She is speaking: one flat ring in her own colour, outside the frame, on and off at once. It is the page's
+   violet, not an island's: the ring is seen against the page. */
+.stage[data-speaking="true"] .picture {
+  box-shadow: 0 0 0 2px var(--violet);
+}
+
+/* While the call is joining her still breathes; where motion is not wanted it holds steady. */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-call="joining"] .picture img {
+    animation: breathe 1.6s ease-in-out infinite;
+  }
+}
+
+/* ───────────── the line that names the model ───────────── */
+
+/* Plain words, never a control: "Thinking by" and the name the server gave, whole at every width. The dot is a
+   hollow ring at rest and the solid tint while the model is at work.
+
+   The line is inside her frame, an island, in the page's markup. Beside her picture it stands on a bar, not in
+   the island, so here it takes the page's values back (tokens.css keeps them under second names); the wide
+   layout, where it is the foot of her frame, lets the island's through again. */
+.nameplate {
+  --text-1: var(--page-text-1);
+  --text-2: var(--page-text-2);
+  --line-2: var(--page-line-2);
+  --accent: var(--page-accent);
+  --amber-surface: var(--page-amber-surface);
+  --amber-text: var(--page-amber-text);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--sp-2);
+  align-items: start;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+}
+
+.nameplate .dot {
+  margin-top: var(--sp-1);
+}
+
+/* The name keeps to one line: when the line folds, it folds before the name. */
+.nameplate strong {
+  color: var(--text-1);
+  font-weight: var(--w-medium);
+  white-space: nowrap;
+}
+
+.nameplate[data-state="working"] .dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nameplate[data-state="working"] .dot {
+    animation: breathe 1.6s ease-in-out infinite;
+  }
+}
+
+/* No model is connected: the line says so as a caution, in the page's words. It is one piece at every width:
+   where the line is too narrow for its words they fold inside it, whole, into lines of a like length. Its
+   padding hangs over the line above and below, so its first line stands where the line's own would. */
+.nameplate[data-live="false"] strong {
+  display: inline-block;
+  margin-block: -1px;
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--amber-surface);
+  color: var(--amber-text);
+  font-weight: var(--w-regular);
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* ───────────── the clock ───────────── */
+
+/* What is left of the call, with its noun. It shows only while a call is live, so the time a call ended on is
+   never the next call's. */
+.clock {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--w-regular);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.clock:empty,
+body:not([data-call="live"]) .clock {
+  display: none;
+}
+
+/* The last minute: a caution, at once, that holds. */
+.clock[data-low="true"] {
+  margin-block: -2px;
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--amber-surface);
+  color: var(--amber-text);
+  font-weight: var(--w-medium);
+}
+
+/* ───────────── the lines under her ───────────── */
+
+.promise {
+  margin-top: var(--sp-1);
+}
+
+.promise:empty,
+.sentence:empty {
+  display: none;
+}
+
+/* Before a call the sentence waits for the server to say which model thinks. Where the page's script runs, its
+   lines are kept until then (three beside her picture, two in her column), so the picker, the button and the
+   board do not move when it is written. A notice still takes its room (below). */
+@media (scripting: enabled) and (max-width: 599.9px) and (min-height: 600.1px) {
+  body[data-call="idle"] .sentence:empty {
+    display: block;
+    min-height: 60px;
+  }
+}
+
+@media (scripting: enabled) and (min-width: 860.1px) and (min-height: 600.1px) {
+  body[data-call="idle"] .sentence:empty {
+    display: block;
+    min-height: 44px;
+  }
+}
+
+/* Once a call is over the first line under her says why it ended, in the page's reading size and ink. It is
+   the state line that says it (a call can end by itself, and that line is read out); the promise takes the
+   same size when it comes back after a start that was cancelled. The headline is for before a first call. */
+body[data-call="ended"] .promise,
+body[data-call="ended"] .status {
+  color: var(--text-1);
+  font-size: var(--fs-xl);
+  font-weight: var(--w-light);
+  line-height: 22px;
+  letter-spacing: 0;
+}
+
+/* Who reads and who explains, under the promise. Its grey is for a bar or a panel, where it is 4.67:1. */
+.sentence {
+  margin-top: var(--sp-1);
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--w-regular);
+  line-height: 20px;
+}
+
+/* A notice about the call takes the sentence's room: what is wrong is read before who reads. */
+.words:has(~ .notices .banner) .sentence {
+  display: none;
+}
+
+/* Where one pane shows at a time, the board's notice that no model is connected stands directly under her
+   strip and says the same in full: the sentence gives it its lines. */
+@media (max-width: 860px), (max-height: 500px) {
+  .stage:has(.nameplate[data-live="false"]) ~ .words .sentence {
+    display: none;
+  }
+}
+
+/* The one state line. It stays in the page when it has nothing to say (it is a live region) and then takes no
+   room. Its grey is for a bar or a panel, as the sentence's is. */
+.status {
+  color: var(--text-2);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+}
+
+.status:not(:empty) {
+  margin-top: var(--sp-1);
+}
+
+/* The person's microphone is off: a caution, said where they look while they talk (5.04:1 on a bar or a panel). */
+.status[data-tone="caution"] {
+  color: var(--amber-text);
+}
+
+/* The promise, its sentence and the picker fill the strip beside her picture, and the button the resting line
+   names is the only filled one on the screen: the strip leaves the line out, as the rail does. It stays in the
+   page for a screen reader. */
+body[data-call="idle"] .status[data-resting="true"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ───────────── the call's notices ───────────── */
+
+/* Two notices show, what failed first; more fold behind one button. */
+.notices-all {
+  display: none;
+  justify-self: start;
+}
+
+.notices > .banner:nth-child(n + 3) ~ .notices-all {
+  display: inline-flex;
+}
+
+.notices:not([data-open="true"]) > .banner:nth-child(n + 3) {
+  display: none;
+}
+
+/* A notice shares its words between its lines, so the last never holds one word alone. */
+.notices .banner p {
+  text-wrap: balance;
+}
+
+/* A notice that was said once carries a button that puts it away. The button is as large as a press needs and
+   hangs over the banner's own padding, centred on the first line, so a banner of one line stays one line tall.
+   It wears the banner's ink. */
+.banner .banner-away {
+  margin: calc((20px - var(--h-sm)) / 2) calc(-1 * var(--sp-3)) calc((20px - var(--h-sm)) / 2) 0;
+  color: inherit;
+}
+
+.banner .banner-away:active:not(:disabled) {
+  background: var(--surface-3);
+}
+
+/* A notice that offers one thing to do carries its button the same way, so the notice keeps its height. */
+.banner .banner-act {
+  margin: calc((20px - var(--h-sm)) / 2) calc(-1 * var(--sp-2)) calc((20px - var(--h-sm)) / 2) 0;
+}
+
+/* A notice whose words ask for more of the row than its press (the offer of something new): where both do not fit
+   side by side at that width, as in the rail of a phone on its side, the press takes a row of its own under them
+   before the words wrap. Long words are cut to three lines; the notice keeps them whole for assistive technology
+   and in its title. Every other notice with a press keeps the grid of `.banner`. */
+.notices .banner[data-under="true"]:has(> .banner-act) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  row-gap: var(--sp-1);
+}
+
+.notices .banner[data-under="true"]:has(> .banner-act) > p {
+  flex: 1 1 min(100%, 16rem);
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.notices .banner[data-under="true"]:has(> .banner-act) > .banner-act {
+  margin-block: 0;
+  margin-left: auto;
+}
+
+/* The notice that the person is not heard can carry the choice of microphone: a field under its words, with
+   the mark of a menu at its end. Its label wears the notice's ink, which holds on the notice's ground. */
+.mic-pick {
+  display: grid;
+  grid-column: 2 / -1;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+}
+
+.mic-pick .label {
+  color: inherit;
+}
+
+.mic-menu {
+  position: relative;
+  display: block;
+}
+
+.mic-menu::after {
+  content: "▾";
+  position: absolute;
+  top: 50%;
+  right: var(--sp-3);
+  transform: translateY(-50%);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.mic-menu select {
+  padding-right: var(--sp-6);
+  text-overflow: ellipsis;
+}
+
+/* ───────────── the captions ───────────── */
+
+.captions {
+  display: none;
+}
+
+body[data-call="live"] .captions {
+  display: block;
+  margin-top: var(--sp-1);
+}
+
+/* Her words: a window of whole lines that always ends on her newest word. A line that fits sits at the top;
+   a longer one loses its oldest lines off the top. */
+.caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-height: 66px;
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: var(--fs-xl);
+  font-weight: var(--w-light);
+  line-height: 22px;
+}
+
+/* What she said last: a reply she has finished leaves her caption and stays here until her next one begins. It
+   shows only in her column on a wide screen, which keeps the room for her captions the whole call (below). */
+.caption-past {
+  display: none;
+}
+
+/* The person's words, in a row of their own behind their tag. The row shows only when it has words. */
+.heard {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+  color: var(--text-1);
+  font-size: var(--fs-md);
+  font-weight: var(--w-regular);
+  line-height: 18px;
+}
+
+.heard:has(.heard-words:empty) {
+  display: none;
+}
+
+/* One line that ends on the person's newest word: words that fit start beside the tag, and longer ones run out
+   under the window's leading edge, where they fade instead of being cut through a letter. The fade is the
+   words' own: as wide as the window (which is a container, so the words can measure it) and held to the
+   words' end, so it reaches their start only when they run past the window's. */
+.heard-window {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.heard-words {
+  flex: none;
+  margin-right: auto;
+  white-space: nowrap;
+  /* a mask's own black: it says where the words show, and paints nothing */
+  -webkit-mask: linear-gradient(to right, transparent, #000 var(--sp-5)) right center / 100cqw 100% no-repeat;
+  /* a mask's own black, as above */
+  mask: linear-gradient(to right, transparent, #000 var(--sp-5)) right center / 100cqw 100% no-repeat;
+}
+
+/* Beside her picture her caption has three lines, and gives one up to the person's row or to the state line
+   when either shows; the person's row gives way to the state line. */
+.captions:has(.heard-words:not(:empty)) .caption,
+.words:has(.status:not(:empty)) ~ .captions .caption {
+  max-height: 44px;
+}
+
+.words:has(.status:not(:empty)) ~ .captions .heard {
+  display: none;
+}
+
+/* ───────────── the picker ───────────── */
+
+.picker {
+  display: grid;
+  gap: var(--sp-1);
+  margin-top: var(--sp-2);
+}
+
+body[data-call="joining"] .picker,
+body[data-call="live"] .picker {
+  display: none;
+}
+
+/* ───────────── the action ───────────── */
+
+/* One home for the call's action in every state: Start, then Cancel alone, then Mic, Camera and End, then Talk
+   again. A button that does not apply is not drawn. Where the action is a row of its own it is a flex row
+   (layout.css says where that is). */
+.action {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+#start,
+.note {
+  flex: 1 0 100%;
+}
+
+/* The note under the button shares its words between its lines, so the last never holds one word alone. */
+.note {
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* What the press will clear is a caution, and it shows in every arrangement, the tightest too. */
+.note[data-tone="caution"] {
+  display: block;
+  color: var(--amber-text);
+}
+
+/* The two switches are signals: on and off change at once, both ways. */
+#mic,
+#camera {
+  transition: none;
+}
+
+/* End stands apart, at the far end of its row. */
+#end {
+  min-width: 88px;
+  margin-left: auto;
+}
+
+body[data-call="joining"] #end {
+  flex: 1 0 100%;
+}
+
+body[data-call="joining"] #start,
+body[data-call="live"] #start,
+body[data-call="live"] .note,
+.note:empty,
+body[data-call="idle"] #end,
+body[data-call="ended"] #end,
+body:not([data-call="live"]) #mic,
+body:not([data-call="live"]) #camera {
+  display: none;
+}
+
+/* ───────────── a short screen ───────────── */
+
+/* A screen that is not tall has room for one notice: it shows with the way to the rest beside it. */
+@media (max-height: 720px) {
+  .notices {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .notices > .banner {
+    grid-column: 1 / -1;
+  }
+
+  .notices:not([data-open="true"]) > .banner:first-child:has(~ .banner) {
+    grid-column: 1;
+  }
+
+  .notices > .banner:nth-child(n + 2) ~ .notices-all {
+    display: inline-flex;
+  }
+
+  .notices:not([data-open="true"]) > .banner:nth-child(n + 2) {
+    display: none;
+  }
+}
+
+/* On a shorter one the sentence under the promise gives its lines to the board. */
+@media (max-height: 600px) {
+  .sentence {
+    display: none;
+  }
+}
+
+/* ───────────── a tablet held upright ───────────── */
+
+@media (min-width: 600px) and (max-width: 860px) and (orientation: portrait) {
+  .sentence {
+    font-size: var(--fs-xl);
+    line-height: 22px;
+  }
+
+  .caption,
+  .captions:has(.heard-words:not(:empty)) .caption,
+  .words:has(.status:not(:empty)) ~ .captions .caption {
+    max-height: 72px;
+    font-size: var(--fs-2xl);
+    line-height: 24px;
+  }
+
+  .heard {
+    font-size: var(--fs-lg);
+    line-height: 20px;
+  }
+
+  /* Her strip has the room for the state line and the person's row together, and for the line that names
+     the button. */
+  .words:has(.status:not(:empty)) ~ .captions .heard:has(.heard-words:not(:empty)) {
+    display: flex;
+  }
+
+  body[data-call="idle"] .status[data-resting="true"] {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: var(--sp-1) 0 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+/* ───────────── sideways: the rail ───────────── */
+
+@media (orientation: landscape) and (min-width: 560.1px) and (max-height: 500px), (orientation: landscape) and (min-width: 560.1px) and (max-width: 860px) {
+  .promise {
+    font-size: var(--fs-xl);
+  }
+
+  /* The rail has room for the promise and the picker, not for the sentence or the note. */
+  .sentence,
+  .note {
+    display: none;
+  }
+
+  .caption {
+    max-height: 54px;
+    font-size: var(--fs-lg);
+    line-height: 18px;
+  }
+
+  .captions:has(.heard-words:not(:empty)) .caption,
+  .words:has(.status:not(:empty)) ~ .captions .caption {
+    max-height: 36px;
+  }
+
+  /* Mic and Camera share a row, and End has the one under it. */
+  #mic,
+  #camera {
+    flex: 1 1 auto;
+    padding: 0 var(--sp-2);
+  }
+
+  #end {
+    flex: 1 0 100%;
+  }
+
+  /* The rail has room for one notice at any height: the rest fold behind a button under it, which hangs over
+     the gaps around it. */
+  .notices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notices > .banner:nth-child(n + 2) ~ .notices-all {
+    display: inline-flex;
+    margin-block: calc(-1 * var(--sp-2));
+  }
+
+  .notices:not([data-open="true"]) > .banner:nth-child(n + 2) {
+    display: none;
+  }
+
+  .notices:not(:empty) {
+    margin-top: var(--sp-2);
+  }
+
+  /* While a notice shows, the rest of the rail gives it room: her caption keeps to one line, the person's row
+     goes, and the line that says the microphone is off is left to the switch under it, which says the same.
+     (Named from the call's section, so these outweigh the rules for the state line above.) */
+  .side .notices:has(.banner) ~ .captions .caption {
+    max-height: 18px;
+  }
+
+  .notices:has(.banner) ~ .captions .heard {
+    display: none;
+  }
+
+  .words:has(~ .notices .banner) .status[data-tone="caution"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Before a call, likewise: the promise gives way to the notice, and the picker goes without its label,
+     which still names it to assistive technology. */
+  .words:has(~ .notices .banner) .promise,
+  .notices:has(.banner) ~ .picker .label {
+    display: none;
+  }
+
+  .banner {
+    padding: var(--sp-2) var(--sp-3);
+    font-size: var(--fs-md);
+    line-height: 18px;
+  }
+
+  .banner .banner-away,
+  .banner .banner-act {
+    margin-block: calc((18px - var(--h-sm)) / 2);
+    margin-right: calc(-1 * var(--sp-2));
+  }
+}
+
+/* A rail that is tall enough to hold her picture and the action apart keeps the action at its foot when the
+   rest of it has to scroll, so End is never under the fold. A shorter rail lets the action scroll with the
+   rest: there it would stand over her picture. */
+@media (orientation: landscape) and (min-width: 560.1px) and (min-height: 320px) and (max-height: 500px), (orientation: landscape) and (min-width: 560.1px) and (min-height: 320px) and (max-width: 860px) {
+  .action {
+    position: sticky;
+    bottom: 0;
+    background: var(--surface-1);
+  }
+}
+
+/* ───────────── wide: her column, a panel ───────────── */
+
+@media (min-width: 860.1px) and (min-height: 500.1px) {
+  /* The frame is a card that holds her picture and, under it, the line that names the model. */
+  .stage {
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-lg);
+  }
+
+  .picture {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .stage[data-speaking="true"] {
+    box-shadow: 0 0 0 2px var(--violet);
+  }
+
+  .stage[data-speaking="true"] .picture {
+    box-shadow: none;
+  }
+
+  .nameplate {
+    --text-1: inherit;
+    --text-2: inherit;
+    --line-2: inherit;
+    --accent: inherit;
+    --amber-surface: inherit;
+    --amber-text: inherit;
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: var(--sp-1) var(--sp-3);
+    border-top: 1px solid var(--line-1);
+    background: var(--surface-1);
+    font-size: var(--fs-md);
+    line-height: 18px;
+  }
+
+  .nameplate .dot {
+    margin-top: 0;
+  }
+
+  .nameplate .credit {
+    min-width: 0;
+  }
+
+  .clock {
+    font-size: var(--fs-md);
+    line-height: 18px;
+  }
+
+  .clock[data-low="true"] {
+    margin-bottom: 0;
+  }
+
+  .promise {
+    margin-top: var(--sp-3);
+  }
+
+  .sentence {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-xl);
+    line-height: 22px;
+  }
+
+  .status {
+    font-size: var(--fs-lg);
+    line-height: 20px;
+  }
+
+  .status:not(:empty) {
+    margin-top: var(--sp-2);
+  }
+
+  /* The wait's one sentence is as large as the sentence under the promise, and keeps two lines, so Cancel
+     stands still as one wait gives way to the next. A sentence that takes both shares its words between
+     them, so the second never holds one word alone. */
+  body[data-call="joining"] .status {
+    min-height: 44px;
+    font-size: var(--fs-xl);
+    line-height: 22px;
+    text-wrap: balance;
+  }
+
+  /* Her column has the room to name the button. */
+  body[data-call="idle"] .status[data-resting="true"] {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: var(--sp-2) 0 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .notices:not(:empty) {
+    margin-top: var(--sp-2);
+  }
+
+  /* Out of a call the notices stand between the picker and the button (layout.css), a row's gap from each. */
+  body[data-call="idle"] .notices:not(:empty),
+  body[data-call="ended"] .notices:not(:empty) {
+    margin-top: var(--sp-3);
+  }
+
+  /* While the call is live the room for two lines of her caption and for the person's row is kept, so the
+     action under them stands still as words come and go. What she said last stays in it, so the room is not
+     bare while she is quiet: set as she said it, so no word moves when her caption hands it over. */
+  body[data-call="live"] .captions {
+    min-height: 72px;
+    margin-top: var(--sp-2);
+  }
+
+  .caption-past {
+    display: flex;
+  }
+
+  /* Once the person has answered, her words step back to the second ink, regular as that ink always is, over
+     theirs. The words may fall on other lines then; their own row arrives in the same moment. */
+  .captions:has(.heard-words:not(:empty)) .caption-past {
+    color: var(--text-2);
+    font-weight: var(--w-regular);
+  }
+
+  .caption,
+  .captions:has(.heard-words:not(:empty)) .caption,
+  .words:has(.status:not(:empty)) ~ .captions .caption {
+    max-height: 48px;
+    font-size: var(--fs-2xl);
+    line-height: 24px;
+  }
+
+  .heard {
+    font-size: var(--fs-lg);
+    line-height: 20px;
+  }
+
+  /* The state line of a live call (the microphone is off, her picture is on its way) takes the room of the
+     person's row, to the pixel: the action does not move when the microphone is switched. */
+  body[data-call="live"] .words:has(.status:not(:empty)) ~ .captions {
+    min-height: 48px;
+    margin-top: var(--sp-1);
+  }
+
+  .picker {
+    gap: var(--sp-2);
+    margin-top: var(--sp-3);
+  }
+
+  /* The action's row. The four of a live call fit her column at its narrowest (320px) with the low clock's pill:
+     72 + 98 + 56 for the buttons, 8px between, and the clock in what is left. */
+  #start,
+  #mic,
+  #camera,
+  #end,
+  .clock,
+  .clock[data-low="true"] {
+    margin-top: var(--sp-3);
+  }
+
+  #mic,
+  #camera,
+  body[data-call="live"] #end {
+    padding: 0 var(--sp-3);
+  }
+
+  #mic {
+    min-width: 72px;
+  }
+
+  #camera {
+    min-width: 98px;
+  }
+
+  #end {
+    min-width: 56px;
+    margin-left: 0;
+  }
+
+  .note {
+    margin-top: var(--sp-2);
+    text-align: left;
+  }
+}
+
+/* Until the page's script has drawn the state line (it marks the line as resting or not each time it does),
+   the line's room is kept in her column, so nothing under it moves when it is written. A notice that the page
+   did not load takes the room back. */
+@media (scripting: enabled) and (min-width: 860.1px) and (min-height: 500.1px) {
+  .words:not(:has(~ .notices .banner)) .status:not([data-resting]) {
+    min-height: 20px;
+    margin-top: var(--sp-2);
+  }
+}
+
+/* A laptop's window: with two notices up, her caption keeps to one line, so the action stays in view. (Named
+   from the call's section, so the rule outweighs the ones for the state line above.) */
+@media (min-width: 860.1px) and (min-height: 720.1px) and (max-height: 800px) {
+  .side .notices:has(.banner ~ .banner) ~ .captions .caption {
+    max-height: 24px;
+  }
+
+  body[data-call="live"] .notices:has(.banner ~ .banner) ~ .captions {
+    min-height: 48px;
+  }
+
+  body[data-call="live"] .words:has(.status:not(:empty)) ~ .notices:has(.banner ~ .banner) ~ .captions {
+    min-height: 24px;
+  }
+}
+
+/* A wide window that is short shows one notice and folds the rest behind a button, and her caption keeps its
+   two lines. Once the rest are unfolded it keeps to one, so the action stays in view. (Named from the call's
+   section, so the rule outweighs the ones for the state line above.) */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (max-height: 720px) {
+  .side .notices[data-open="true"]:has(.banner ~ .banner) ~ .captions .caption {
+    max-height: 24px;
+  }
+
+  body[data-call="live"] .notices[data-open="true"]:has(.banner ~ .banner) ~ .captions {
+    min-height: 48px;
+  }
+
+  body[data-call="live"] .words:has(.status:not(:empty)) ~ .notices[data-open="true"]:has(.banner ~ .banner) ~ .captions {
+    min-height: 24px;
+  }
+}
+
+/* The shortest wide window holds her picture, one notice, the picker and the action, and nothing else: the
+   promise and the line that says the microphone is off give way to a notice (the switch under it says the
+   same), and the picker goes without its label, which still names it to assistive technology. */
+@media (min-width: 860.1px) and (min-height: 500.1px) and (max-height: 600px) {
+  .words:has(~ .notices .banner) .promise,
+  .picker .label {
+    display: none;
+  }
+
+  .words:has(~ .notices .banner) .status[data-tone="caution"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* While its one notice shows, her caption keeps to a line. (Named from the call's section, so the rule
+     outweighs the ones for the state line above.) */
+  .side .notices:has(.banner) ~ .captions .caption {
+    max-height: 24px;
+  }
+
+  body[data-call="live"] .notices:has(.banner) ~ .captions {
+    min-height: 48px;
+  }
+
+  body[data-call="live"] .words:has(.status:not(:empty)) ~ .notices:has(.banner) ~ .captions {
+    min-height: 24px;
+  }
+
+  /* With the line out of the way the person's row has its room back. */
+  body[data-call="live"] .words:has(.status[data-tone="caution"]) ~ .notices:has(.banner) ~ .captions {
+    min-height: 48px;
+    margin-top: var(--sp-2);
+  }
+}
+
+/* ───────────── colours the person's system forces ───────────── */
+
+/* A forced palette drops fills and shadows, so what they said is drawn as an edge: the ring that says she is
+   speaking, a notice's box, and the two switches that are on. */
+@media (forced-colors: active) {
+  .stage[data-speaking="true"] .picture {
+    outline: 2px solid Highlight;
+  }
+
+  .banner {
+    border: 1px solid CanvasText;
+  }
+
+  .clock[data-low="true"],
+  #mic[data-tone],
+  #camera[data-tone] {
+    border: 2px solid Highlight;
+  }
+}
+
+@media (forced-colors: active) and (min-width: 860.1px) and (min-height: 500.1px) {
+  .stage[data-speaking="true"] {
+    outline: 2px solid Highlight;
+  }
+
+  .stage[data-speaking="true"] .picture {
+    outline: 0;
+  }
+}
